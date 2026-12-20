@@ -1,61 +1,85 @@
 <!doctype html>
 <html lang="ps" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123d73"><title>څاروان اکاډمي | Sarwan Academy</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d2d50"><title>څاروان اکاډمي | Sarwan Academy</title>
 <style>
-:root{--navy:#102f59;--blue:#1767b2;--sky:#eaf4ff;--gold:#f3bd4b;--ink:#183653;--muted:#657b91}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f2f6fb;color:var(--ink);height:100vh;overflow:hidden}
-.top{height:30px;background:var(--navy);color:#eaf4ff;padding:3px 5%;font-size:12px;display:flex;justify-content:space-between}
-header{background:#fff;box-shadow:0 3px 18px #163b6412;position:relative;z-index:2}
-.brandrow{max-width:1200px;margin:auto;padding:9px 18px;display:flex;align-items:center;gap:11px}
-.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,#0e376c,#2689d9);display:grid;place-items:center;color:#fff;font-size:22px;font-weight:bold}
-.brand{font-weight:bold;color:var(--navy);font-size:18px}.brand small{display:block;color:#71859a;font-size:10px;font-weight:normal}
-nav{background:#123d73;display:flex;justify-content:center;gap:7px;padding:8px 12px;flex-wrap:wrap}
-nav button{border:1px solid #ffffff42;background:transparent;color:white;border-radius:8px;padding:7px 14px;font-family:inherit;font-size:13px;cursor:pointer}
-nav button:hover,nav button.active{background:var(--gold);border-color:var(--gold);color:#17375a;font-weight:bold}
-main{height:calc(100vh - 125px);max-width:1200px;margin:auto;padding:16px 20px 20px;overflow:auto}
-.panel{display:none;background:#fff;border:1px solid #e1eaf4;border-radius:17px;min-height:100%;padding:clamp(18px,3vw,34px);box-shadow:0 8px 25px #15395e0b}
-.panel.active{display:block}.welcome{background:linear-gradient(115deg,#0e2f5d,#1767b2,#278bd4);color:white;border-radius:15px;padding:clamp(22px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:230px}
-h1{font-size:clamp(25px,4vw,40px);margin:8px 0}.welcome p{color:#e2efff;max-width:650px}.book{font-size:90px;min-width:140px;text-align:center}
-.tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff55;border-radius:30px;padding:3px 12px;font-size:12px}
-h2{color:var(--navy);margin:0 0 14px;font-size:25px}.lead{color:var(--muted);margin-top:-8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
-.card{background:#f8fbff;border:1px solid #e0eaf5;border-radius:13px;padding:17px}.ico{font-size:28px}.card h3{margin:4px 0;color:var(--navy);font-size:17px}.card p{color:var(--muted);font-size:13px;margin:5px 0 12px}
-.btn{display:inline-block;background:var(--blue);color:white;padding:8px 15px;border-radius:8px;text-decoration:none;font-size:13px;border:0;font-family:inherit;cursor:pointer}.btn.gold{background:var(--gold);color:#17375a}
-.notice{background:#eaf4ff;border-right:4px solid var(--blue);padding:13px 16px;border-radius:9px;margin-top:16px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#0d294d;color:#c8daed;text-align:center;font-size:11px;padding:5px}
-@media(max-width:600px){.top{justify-content:center}.top span:first-child{display:none}nav{gap:5px;padding:7px 5px}nav button{font-size:11px;padding:6px 9px}main{height:calc(100vh - 160px);padding:10px}.welcome{min-height:190px}.book{font-size:55px;min-width:60px}.brand{font-size:16px}}
+:root{--navy:#0d2d50;--orange:#f36c35;--cream:#fff4ef;--ink:#17324d;--muted:#687d91}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);height:100vh;overflow:hidden}
+.top{height:37px;background:#092440;color:#e8f1fb;padding:5px max(4%,calc((100% - 1200px)/2));display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:10px}
+.top span{white-space:nowrap}.social{letter-spacing:7px}
+header{background:var(--navy);color:white;position:relative;z-index:5;border-top:1px solid #ffffff22}
+.navrow{height:82px;max-width:1200px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:white;font-weight:800;font-size:20px;white-space:nowrap}.brandmark{height:43px;width:43px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:24px;border:3px solid #ffffff55}.brand small{display:block;font-size:10px;letter-spacing:2px;color:#c8d6e4}
+nav{display:flex;align-items:center;gap:clamp(8px,1.5vw,22px);flex-wrap:wrap;justify-content:center}
+nav button{background:none;border:0;color:#e7edf5;font-family:inherit;font-weight:bold;font-size:13px;padding:10px 2px;cursor:pointer;white-space:nowrap}
+nav button:hover,nav button.active{color:var(--orange)}
+.apply{background:var(--orange)!important;color:white!important;padding:11px 22px!important;border-radius:30px!important}
+main{height:calc(100vh - 119px);position:relative;overflow:hidden}
+.panel{display:none;height:100%;overflow:auto}.panel.active{display:block}
+.home{background:var(--navy);color:white;position:relative;overflow:hidden;border-radius:0 0 48% 4% / 0 0 10% 4%;height:100%;padding-bottom:85px}
+.home:before{content:"";position:absolute;width:470px;height:470px;border:2px solid #ffffff0d;border-radius:50%;left:7%;top:12%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+.hero{max-width:1200px;margin:auto;height:100%;min-height:480px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:20px 25px 90px;position:relative;z-index:1;gap:25px}
+.hero-copy{direction:ltr;text-align:left;padding:10px 3%}.hero-copy h1{font-size:clamp(34px,4.2vw,58px);line-height:1.15;margin:15px 0;color:white;max-width:560px}.hero-copy p{color:#c8d8e8;line-height:1.9;font-size:15px;max-width:540px}
+.hero-copy .eyebrow{color:#ff9b70;font-weight:bold;letter-spacing:1px}.hero-actions{display:flex;gap:14px;margin-top:25px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;border-radius:30px;padding:12px 25px;font-family:inherit;font-weight:bold;font-size:13px;cursor:pointer;text-decoration:none;background:var(--orange);color:white}
+.btn.light{background:#fff;color:#142c46}
+.student{display:grid;place-items:center;position:relative;min-height:360px}
+.student-circle{height:min(37vw,390px);width:min(37vw,390px);border-radius:48% 48% 12% 12%;background:linear-gradient(145deg,#9db8d1,#4d7599);border:12px solid #ffffff15;display:grid;place-items:center;box-shadow:0 0 0 25px #ffffff0a;position:relative}
+.student-emoji{font-size:clamp(130px,19vw,240px);filter:drop-shadow(10px 12px 5px #071a2b55);transform:translateY(-6px)}
+.floating{position:absolute;bottom:0;left:0;right:0;max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;padding:0 18px;z-index:3;align-items:start}
+.tile{background:white;color:#162f49;min-height:128px;border-radius:24px;padding:18px 8px 13px;text-align:center;box-shadow:0 8px 25px #061b3220;cursor:pointer;border:0;font-family:inherit;transform:translateY(0);transition:.2s}
+.tile:nth-child(even){transform:translateY(25px)}.tile:hover{transform:translateY(-5px)}.tile .ico{font-size:35px;display:block;margin-bottom:3px}.tile b{font-size:16px}
+.content-panel{background:#fff4ef;min-height:100%;padding:34px 22px 55px}
+.panel-head{text-align:center;margin:0 auto 25px;max-width:750px}.panel-head .kicker{font-weight:bold;color:var(--orange);font-size:13px}.panel-head h2{color:var(--navy);font-size:30px;margin:5px 0}.panel-head p{color:var(--muted);margin:0}
+.cards{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:white;border-radius:17px;padding:22px;border:1px solid #f0e5df;box-shadow:0 8px 24px #203c5610;min-height:155px}
+.card .icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:27px;margin-bottom:10px;background:var(--tint);color:var(--accent)}
+.card h3{color:var(--navy);margin:4px 0;font-size:18px}.card p{color:var(--muted);font-size:13px;margin:4px 0 13px}
+.card a{color:var(--accent);font-weight:bold;font-size:13px;text-decoration:none}
+.notice{max-width:1100px;margin:18px auto;background:#fff;border-right:5px solid var(--orange);border-radius:10px;padding:15px 18px;color:#596f83}
+footer{background:#092440;color:#c8d8e8;text-align:center;padding:7px;font-size:11px;position:fixed;bottom:0;left:0;right:0;z-index:6}
+@media(max-width:850px){.navrow{height:auto;min-height:75px;flex-wrap:wrap;justify-content:center;padding:9px}.brand{margin:auto}nav{width:100%;gap:12px}nav button{font-size:11px}.apply{padding:7px 12px!important}.hero{grid-template-columns:1fr 1fr}.hero-copy h1{font-size:34px}.student-circle{height:260px;width:260px}.floating{gap:9px}.tile{min-height:95px;padding:10px 4px;border-radius:16px}.tile .ico{font-size:26px}.tile b{font-size:12px}main{height:calc(100vh - 145px)}}
+@media(max-width:560px){.top{font-size:10px;justify-content:center}.social{display:none}.navrow{gap:5px}nav{gap:5px 11px}nav button{padding:5px 0}.hero{grid-template-columns:1fr;padding:25px 20px 115px;min-height:0}.hero-copy{grid-row:1;text-align:center;padding:0}.hero-copy h1{font-size:32px;margin:9px auto}.hero-copy p{font-size:12px;margin:8px auto}.hero-actions{justify-content:center;margin-top:13px}.btn{padding:9px 16px}.student{display:none}.home{padding-bottom:80px}.floating{grid-template-columns:repeat(5,1fr);gap:5px;padding:0 7px}.tile{min-height:77px;padding:7px 2px;border-radius:13px}.tile .ico{font-size:22px}.tile b{font-size:10px}.content-panel{padding:22px 12px 55px}.panel-head h2{font-size:24px}.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px;min-height:145px}.card h3{font-size:15px}.card p{font-size:12px}}
 </style></head>
 <body>
-<div class="top"><span>📚 زده کړه د روښانه راتلونکي لار ده</span><span>Welcome to Sarwan Academy</span></div>
-<header>
-<div class="brandrow"><div class="logo">س</div><div class="brand">څاروان اکاډمي<small>SARWAN ACADEMY</small></div></div>
-<nav aria-label="اصلي برخې">
-<button class="active" data-page="home">کورپاڼه</button>
-<button data-page="exams">امتحانونه</button><button data-page="lottery">لاټري</button>
-<button data-page="announcements">اعلانات</button><button data-page="books">کتابونه</button>
-<button data-page="gallery">عکسونه</button><button data-page="apps">اپلېکېشنونه</button>
-<button data-page="videos">ویډیوګانې</button><button data-page="register">نوملیکنه</button>
-<button data-page="about">زموږ په اړه</button><button data-page="contact">اړیکې</button>
-</nav></header>
+<div class="top"><span>☎ +93 700 000 000　 ✉ info@sarwanacademy.com　⌖ Afghanistan</span><span class="social">f　◎　▶　♪　⌕</span></div>
+<header><div class="navrow">
+<a class="brand" href="#" data-go="home"><span class="brandmark">📚</span><span>څاروان اکاډمي<small>SARWAN ACADEMY</small></span></a>
+<nav>
+<button class="active" data-page="home">کورپاڼه</button><button data-page="about">زموږ په اړه</button><button data-page="courses">کورسونه</button><button data-page="pages">برخې ▾</button><button data-page="announcements">اعلانات</button><button data-page="contact">اړیکې</button><button class="apply" data-page="register">نوملیکنه</button>
+</nav></div></header>
 <main>
-<section class="panel active" id="home"><div class="welcome"><div><span class="tag">تعلیم • پرمختګ • روښانه راتلونکی</span><h1>څاروان اکاډمۍ ته ښه راغلاست</h1><p>د زده کړې، آنلاین ازموینو او تعلیمي سرچینو لپاره ستاسو ملګرې. د پورته تڼیو له لارې هره برخه خلاصه کړئ.</p><button class="btn gold" data-go="exams">امتحانونو ته لاړ شئ</button></div><div class="book">📖</div></div><div class="grid"><div class="card"><div class="ico">📝</div><h3>آنلاین امتحانونه</h3><p>خپله پوهه وارزوئ.</p><button class="btn" data-go="exams">خلاص کړئ</button></div><div class="card"><div class="ico">🎯</div><h3>لاټري</h3><p>د لاټري سیستم وګورئ.</p><button class="btn" data-go="lottery">خلاص کړئ</button></div><div class="card"><div class="ico">📢</div><h3>اعلانات</h3><p>تازه خبرتیاوې.</p><button class="btn" data-go="announcements">خلاص کړئ</button></div></div></section>
-<section class="panel" id="exams"><h2>📝 آنلاین امتحانونه</h2><p class="lead">د آنلاین ازموینو سیستم ته د ننوتلو لپاره لاندې تڼۍ ووهئ.</p><div class="grid"><div class="card"><div class="ico">💻</div><h3>د امتحانونو سیستم</h3><p>خپل آنلاین امتحانونه پیل کړئ.</p><a class="btn" href="https://sarwanacademy.github.io/" target="_blank" rel="noopener">امتحانونو ته داخل شئ</a></div></div></section>
-<section class="panel" id="lottery"><h2>🎯 لاټري سیستم</h2><p class="lead">د لاټري سیستم پاڼه په جلا ټب کې خلاصه کړئ.</p><div class="grid"><div class="card"><div class="ico">🎡</div><h3>څاروان لاټري</h3><p>د نومونو قرعه کشي او پایلې وګورئ.</p><a class="btn" href="https://sarwanlottery.pages.dev/" target="_blank" rel="noopener">لاټري خلاصه کړئ</a></div></div></section>
-<section class="panel" id="announcements"><h2>📢 اعلانات او خبرتیاوې</h2><p class="lead">د اکاډمۍ مهم خبرونه او تازه خبرتیاوې.</p><div class="notice">اوس مهال نوی اعلان نشته. نوي اعلانونه به په همدې برخه کې ښکاره شي.</div></section>
-<section class="panel" id="books"><h2>📚 کتابونه او درسي مواد</h2><p class="lead">ښوونیز کتابونه او د مطالعې سرچینې.</p><div class="notice">کتابونه لا نه دي پورته شوي. د کتابونو برخه به د موادو له زیاتېدو سره فعاله شي.</div></section>
-<section class="panel" id="gallery"><h2>🖼️ د عکسونو ګالري</h2><p class="lead">د اکاډمۍ فعالیتونه، پروګرامونه او تعلیمي انځورونه.</p><div class="notice">تر اوسه عکسونه نه دي اضافه شوي.</div></section>
-<section class="panel" id="apps"><h2>📱 اپلېکېشنونه</h2><p class="lead">د زده کړې لپاره ګټور اپلېکېشنونه.</p><div class="notice">د اپلېکېشنونو لینکونه به دلته اضافه شي.</div></section>
-<section class="panel" id="videos"><h2>🎬 ښوونیزې ویډیوګانې</h2><p class="lead">ویډیويي درسونه او د زده کړې لارښوونې.</p><div class="notice">ویډیوګانې لا نه دي اضافه شوي.</div></section>
-<section class="panel" id="register"><h2>🧑‍🎓 د زده کوونکو آنلاین نوملیکنه</h2><p class="lead">د نوملیکنې فورمه به په همدې برخه کې ښکاره شي.</p><div class="notice">د نوملیکنې خوندي سیستم لا تر اوسه نه دی فعال شوی.</div></section>
-<section class="panel" id="about"><h2>🏫 زموږ په اړه</h2><p>څاروان اکاډمي د زده کړې، علمي پرمختګ او ډیجیټلي تعلیمي خدمتونو د پراختیا لپاره جوړه شوې ده.</p></section>
-<section class="panel" id="contact"><h2>☎️ اړیکې</h2><p class="lead">د اړیکو معلومات به دلته خپاره شي.</p><div class="notice">د تلیفون، واټساپ او برېښنالیک معلومات لا نه دي اضافه شوي.</div></section>
-</main>
-<footer>© 2026 څاروان اکاډمي | Sarwan Academy</footer>
+<section class="panel active home" id="home">
+<div class="hero">
+<div class="student"><div class="student-circle"><span class="student-emoji">👩🏻‍🎓</span></div></div>
+<div class="hero-copy"><span class="eyebrow">SARWAN ACADEMY</span><h1>د زده کړې غوره آنلاین تعلیمي مرکز!</h1><p>د علم، مهارت او روښانه راتلونکي لپاره له څاروان اکاډمۍ سره یوځای شئ. آنلاین امتحانونه، درسي سرچینې او تعلیمي پروګرامونه په یوه ځای کې.</p><div class="hero-actions"><button class="btn" data-go="courses">کورسونه وګورئ</button><button class="btn light" data-go="register">نوملیکنه وکړئ</button></div></div>
+</div>
+<div class="floating">
+<button class="tile" data-go="courses"><span class="ico" style="color:#f36c35">📖</span><b>کورسونه</b></button>
+<button class="tile" data-go="announcements"><span class="ico" style="color:#17324d">📜</span><b>اعلانات</b></button>
+<button class="tile" data-go="programs"><span class="ico" style="color:#f36c35">🎓</span><b>پروګرامونه</b></button>
+<button class="tile" data-go="events"><span class="ico" style="color:#17324d">👥</span><b>فعالیتونه</b></button>
+<button class="tile" data-go="register"><span class="ico" style="color:#f36c35">🧑‍🎓</span><b>نوملیکنه</b></button>
+</div>
+</section>
+<section class="panel content-panel" id="about"><div class="panel-head"><span class="kicker">ABOUT US</span><h2>زموږ په اړه</h2><p>د پوهې، زده کړې او پرمختګ لپاره ستاسو ملګرې اکاډمي.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#f36c35;--tint:#fff0e9">🏫</div><h3>زموږ موخه</h3><p>زده کوونکو ته د زده کړې اسانه او ګټور فرصتونه برابرول.</p></article></div></section>
+<section class="panel content-panel" id="courses"><div class="panel-head"><span class="kicker">COURSES & LEARNING</span><h2>کورسونه او امتحانونه</h2><p>خپل مهارتونه پیاوړي او خپله پوهه وارزوئ.</p></div><div class="cards">
+<article class="card"><div class="icon" style="--accent:#f36c35;--tint:#fff0e9">📝</div><h3>آنلاین امتحانونه</h3><p>د آنلاین ازموینو سیستم ته داخل شئ.</p><a href="https://sarwanacademy.github.io/" target="_blank">امتحان پیل کړئ ←</a></article>
+<article class="card"><div class="icon" style="--accent:#2877c7;--tint:#eaf3ff">🎯</div><h3>لاټري سیستم</h3><p>د لاټري پاڼه او پایلې وګورئ.</p><a href="https://sarwanlottery.pages.dev/" target="_blank">لاټري خلاصه کړئ ←</a></article>
+</div></section>
+<section class="panel content-panel" id="pages"><div class="panel-head"><span class="kicker">ACADEMY SERVICES</span><h2>د اکاډمۍ ټولې برخې</h2><p>د خپلې خوښې برخه انتخاب کړئ.</p></div><div class="cards">
+<article class="card"><div class="icon" style="--accent:#e45b3b;--tint:#fff0e9">📚</div><h3>کتابونه</h3><p>درسي کتابونه او تعلیمي مواد.</p></article>
+<article class="card"><div class="icon" style="--accent:#2779bb;--tint:#eaf4ff">🖼️</div><h3>عکسونه</h3><p>د اکاډمۍ د فعالیتونو انځورونه.</p></article>
+<article class="card"><div class="icon" style="--accent:#25956f;--tint:#e8f8f1">📱</div><h3>اپلېکېشنونه</h3><p>ګټور تعلیمي اپلېکېشنونه.</p></article>
+<article class="card"><div class="icon" style="--accent:#8757bd;--tint:#f2eaff">🎬</div><h3>ویډیوګانې</h3><p>ښوونیز درسونه او ویډیوګانې.</p></article>
+</div></section>
+<section class="panel content-panel" id="announcements"><div class="panel-head"><span class="kicker">LATEST NEWS</span><h2>اعلانات او خبرتیاوې</h2><p>د اکاډمۍ تازه خبرونه او مهم معلومات.</p></div><div class="notice">اوس مهال نوی اعلان نشته. نوي اعلانونه به دلته ښکاره شي.</div></section>
+<section class="panel content-panel" id="programs"><div class="panel-head"><span class="kicker">PROGRAMS</span><h2>تعلیمي پروګرامونه</h2><p>د زده کړې او مهارتونو د ودې پروګرامونه.</p></div><div class="notice">پروګرامونه به وروسته دلته اضافه شي.</div></section>
+<section class="panel content-panel" id="events"><div class="panel-head"><span class="kicker">EVENTS</span><h2>فعالیتونه او غونډې</h2><p>د اکاډمۍ علمي او تعلیمي فعالیتونه.</p></div><div class="notice">فعالیتونه به وروسته دلته خپاره شي.</div></section>
+<section class="panel content-panel" id="register"><div class="panel-head"><span class="kicker">ADMISSIONS</span><h2>د زده کوونکو نوملیکنه</h2><p>د اکاډمۍ د نوملیکنې برخه.</p></div><div class="notice">د نوملیکنې خوندي فورمه لا تر اوسه نه ده فعاله شوې.</div></section>
+<section class="panel content-panel" id="contact"><div class="panel-head"><span class="kicker">CONTACT US</span><h2>اړیکې</h2><p>له څاروان اکاډمۍ سره اړیکه ونیسئ.</p></div><div class="notice">د اړیکو معلومات به دلته اضافه شي.</div></section>
+</main><footer>© 2026 څاروان اکاډمي | Sarwan Academy</footer>
 <script>
-function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.querySelector('main').scrollTop=0}
+function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
 document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-</script>
-</body></html>
+</script></body></html>

@@ -63,10 +63,7 @@ footer{background:#092440;color:#c8d8e8;text-align:center;padding:7px;font-size:
 </div>
 </section>
 <section class="panel content-panel" id="about"><div class="panel-head"><span class="kicker">ABOUT US</span><h2>زموږ په اړه</h2><p>د پوهې، زده کړې او پرمختګ لپاره ستاسو ملګرې اکاډمي.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#f36c35;--tint:#fff0e9">🏫</div><h3>زموږ موخه</h3><p>زده کوونکو ته د زده کړې اسانه او ګټور فرصتونه برابرول.</p></article></div></section>
-<section class="panel content-panel" id="courses"><div class="panel-head"><span class="kicker">COURSES & LEARNING</span><h2>کورسونه او امتحانونه</h2><p>خپل مهارتونه پیاوړي او خپله پوهه وارزوئ.</p></div><div class="cards">
-<article class="card"><div class="icon" style="--accent:#f36c35;--tint:#fff0e9">📝</div><h3>آنلاین امتحانونه</h3><p>د آنلاین ازموینو سیستم ته داخل شئ.</p><a href="https://sarwanacademy.github.io/" target="_blank">امتحان پیل کړئ ←</a></article>
-<article class="card"><div class="icon" style="--accent:#2877c7;--tint:#eaf3ff">🎯</div><h3>لاټري سیستم</h3><p>د لاټري پاڼه او پایلې وګورئ.</p><a href="https://sarwanacademy.mooo.com/" target="_blank">لاټري خلاصه کړئ ←</a></article>
-</div></section>
+<section class="panel content-panel" id="courses"><div class="panel-head"><span class="kicker">COURSES & LEARNING</span><h2>زموږ کورسونه</h2><p>دلته د اکاډمۍ د کورسونو اعلانونه، نومونه او معلومات خپرېږي.</p></div><div class="cards" id="courseList"><article class="card"><h3>کورسونه</h3><p>د کورسونو معلومات به د مدیر له خوا دلته اضافه شي.</p></article></div></section>
 <section class="panel content-panel" id="exam"><div class="panel-head"><span class="kicker">ONLINE EXAM</span><h2>آنلاین امتحانونه</h2><p>د آنلاین ازموینو سیستم ته د ننوتلو لپاره لاندې تڼۍ کېکاږئ.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#2877c7;--tint:#eaf3ff">📝</div><h3>د امتحانونو سیستم</h3><p>ازموینه پیل کړئ او خپلې پایلې وګورئ.</p><a href="https://sarwanacademy.github.io/" target="_blank" rel="noopener">امتحانونو ته داخل شئ ←</a></article></div></section>
 <section class="panel content-panel" id="lottery"><div class="panel-head"><span class="kicker">ONLINE LOTTERY</span><h2>آنلاین لاټري سیستم</h2><p>د لاټري پاڼه خلاصه کړئ او د پایلو ننداره وکړئ.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#d94343;--tint:#fff0ef">🎯</div><h3>د لاټري سیستم</h3><p>د نومونو قرعه‌کشي او پایلې وګورئ.</p><a href="https://sarwanacademy.mooo.com/" target="_blank" rel="noopener">لاټري سیستم خلاص کړئ ←</a></article></div></section>
 <section class="panel content-panel" id="pages"><div class="panel-head"><span class="kicker">ACADEMY SERVICES</span><h2>د اکاډمۍ ټولې برخې</h2><p>د خپلې خوښې برخه انتخاب کړئ.</p></div><div class="cards">
@@ -117,6 +114,8 @@ async function loadAcademyData(){
   }
   const makeCards=(items)=> (items||[]).map(x=>'<article class="card"><h3>'+esc(x.title||'')+'</h3><p>'+esc(x.description||'')+'</p>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">نور معلومات ←</a>':'')+'</article>').join('');
   const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  const courseWrap=document.querySelector('#courseList');
+  if(courseWrap){courseWrap.innerHTML=d.courses?.length?makeCards(d.courses):'<article class="card"><h3>اوس مهال کورس نشته</h3><p>نوي کورسونه به د مدیر له خوا دلته خپاره شي.</p></article>';}
   if(d.announcements?.length){const n=document.querySelector('#announcements .notice');if(n)n.remove();const wrap=document.querySelector('#announcements .cards')||document.querySelector('#announcements');if(wrap)wrap.insertAdjacentHTML('beforeend','<div class="cards">'+makeCards(d.announcements)+'</div>');}
   const page=document.querySelector('#pages .cards');
   if(page){

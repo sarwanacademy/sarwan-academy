@@ -46,7 +46,7 @@ footer{background:#092440;color:#c8d8e8;text-align:center;padding:7px;font-size:
 <header><div class="navrow">
 <a class="brand" href="#" data-go="home"><span class="brandmark">📚</span><span>څاروان اکاډمي<small>SARWAN ACADEMY</small></span></a>
 <nav>
-<button class="active" data-page="home">کورپاڼه</button><button data-page="about">زموږ په اړه</button><button data-page="courses">کورسونه</button><button data-page="pages">برخې ▾</button><button data-page="announcements">اعلانات</button><button data-page="contact">اړیکې</button><button class="apply" data-page="register">نوملیکنه</button>
+<button class="active" data-page="home">کورپاڼه</button><button data-page="about">زموږ په اړه</button><button data-page="courses">کورسونه</button><button data-page="exam">آنلاین امتحان</button><button data-page="lottery">لاټري</button><button data-page="pages">برخې ▾</button><button data-page="announcements">اعلانات</button><button data-page="contact">اړیکې</button><button class="apply" data-page="register">نوملیکنه</button>
 </nav><div class="lang-switch"><button data-lang="ps">پښتو</button><button data-lang="fa">دری</button><button data-lang="en">English</button></div></div></header>
 <main>
 <section class="panel active home" id="home">
@@ -67,6 +67,8 @@ footer{background:#092440;color:#c8d8e8;text-align:center;padding:7px;font-size:
 <article class="card"><div class="icon" style="--accent:#f36c35;--tint:#fff0e9">📝</div><h3>آنلاین امتحانونه</h3><p>د آنلاین ازموینو سیستم ته داخل شئ.</p><a href="https://sarwanacademy.github.io/" target="_blank">امتحان پیل کړئ ←</a></article>
 <article class="card"><div class="icon" style="--accent:#2877c7;--tint:#eaf3ff">🎯</div><h3>لاټري سیستم</h3><p>د لاټري پاڼه او پایلې وګورئ.</p><a href="https://sarwanlottery.pages.dev/" target="_blank">لاټري خلاصه کړئ ←</a></article>
 </div></section>
+<section class="panel content-panel" id="exam"><div class="panel-head"><span class="kicker">ONLINE EXAM</span><h2>آنلاین امتحانونه</h2><p>د آنلاین ازموینو سیستم ته د ننوتلو لپاره لاندې تڼۍ کېکاږئ.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#2877c7;--tint:#eaf3ff">📝</div><h3>د امتحانونو سیستم</h3><p>ازموینه پیل کړئ او خپلې پایلې وګورئ.</p><a href="https://sarwanacademy.github.io/" target="_blank" rel="noopener">امتحانونو ته داخل شئ ←</a></article></div></section>
+<section class="panel content-panel" id="lottery"><div class="panel-head"><span class="kicker">ONLINE LOTTERY</span><h2>آنلاین لاټري سیستم</h2><p>د لاټري پاڼه خلاصه کړئ او د پایلو ننداره وکړئ.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#d94343;--tint:#fff0ef">🎯</div><h3>د لاټري سیستم</h3><p>د نومونو قرعه‌کشي او پایلې وګورئ.</p><a href="https://sarwanlottery.pages.dev/" target="_blank" rel="noopener">لاټري سیستم خلاص کړئ ←</a></article></div></section>
 <section class="panel content-panel" id="pages"><div class="panel-head"><span class="kicker">ACADEMY SERVICES</span><h2>د اکاډمۍ ټولې برخې</h2><p>د خپلې خوښې برخه انتخاب کړئ.</p></div><div class="cards">
 <article class="card"><div class="icon" style="--accent:#e45b3b;--tint:#fff0e9">📚</div><h3>کتابونه</h3><p>درسي کتابونه او تعلیمي مواد.</p></article>
 <article class="card"><div class="icon" style="--accent:#2779bb;--tint:#eaf4ff">🖼️</div><h3>عکسونه</h3><p>د اکاډمۍ د فعالیتونو انځورونه.</p></article>
@@ -82,9 +84,9 @@ footer{background:#092440;color:#c8d8e8;text-align:center;padding:7px;font-size:
 <script>
 
 const langText={
-ps:{home:'کورپاڼه',about:'زموږ په اړه',courses:'کورسونه',pages:'برخې ▾',announcements:'اعلانات',contact:'اړیکې',register:'نوملیکنه',title:'د زده کړې غوره آنلاین تعلیمي مرکز!',desc:'د علم، مهارت او روښانه راتلونکي لپاره له څاروان اکاډمۍ سره یوځای شئ. آنلاین امتحانونه، درسي سرچینې او تعلیمي پروګرامونه په یوه ځای کې.',b1:'کورسونه وګورئ',b2:'نوملیکنه وکړئ'},
-fa:{home:'صفحه اصلی',about:'درباره ما',courses:'دوره‌ها',pages:'بخش‌ها',announcements:'اعلانات',contact:'تماس',register:'ثبت‌نام',title:'مرکز آنلاین برتر برای آموزش و یادگیری!',desc:'برای دانش، مهارت و آینده روشن با آکادمی سروان همراه شوید. امتحان‌های آنلاین و منابع آموزشی در یک مکان.',b1:'دیدن دوره‌ها',b2:'ثبت‌نام کنید'},
-en:{home:'Home',about:'About us',courses:'Courses',pages:'Sections',announcements:'Announcements',contact:'Contact',register:'Register',title:'Your Online Center for Learning and Growth!',desc:'Join Sarwan Academy for knowledge, skills, and a brighter future. Online exams and learning resources in one place.',b1:'Explore courses',b2:'Register now'}
+ps:{home:'کورپاڼه',about:'زموږ په اړه',courses:'کورسونه',exam:'آنلاین امتحان',lottery:'لاټري',pages:'برخې ▾',announcements:'اعلانات',contact:'اړیکې',register:'نوملیکنه',title:'د زده کړې غوره آنلاین تعلیمي مرکز!',desc:'د علم، مهارت او روښانه راتلونکي لپاره له څاروان اکاډمۍ سره یوځای شئ. آنلاین امتحانونه، درسي سرچینې او تعلیمي پروګرامونه په یوه ځای کې.',b1:'کورسونه وګورئ',b2:'نوملیکنه وکړئ'},
+fa:{home:'صفحه اصلی',about:'درباره ما',courses:'دوره‌ها',exam:'امتحان آنلاین',lottery:'قرعه‌کشی',pages:'بخش‌ها',announcements:'اعلانات',contact:'تماس',register:'ثبت‌نام',title:'مرکز آنلاین برتر برای آموزش و یادگیری!',desc:'برای دانش، مهارت و آینده روشن با آکادمی سروان همراه شوید. امتحان‌های آنلاین و منابع آموزشی در یک مکان.',b1:'دیدن دوره‌ها',b2:'ثبت‌نام کنید'},
+en:{home:'Home',about:'About us',courses:'Courses',exam:'Online Exam',lottery:'Lottery',pages:'Sections',announcements:'Announcements',contact:'Contact',register:'Register',title:'Your Online Center for Learning and Growth!',desc:'Join Sarwan Academy for knowledge, skills, and a brighter future. Online exams and learning resources in one place.',b1:'Explore courses',b2:'Register now'}
 };
 let activeLang='ps';
 function setLang(l){

@@ -9,6 +9,7 @@
 header{background:var(--navy);color:white;position:relative;z-index:5;border-top:1px solid #ffffff22}
 .navrow{height:82px;max-width:1200px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;color:white;font-weight:800;font-size:20px;white-space:nowrap}.brandmark{height:43px;width:43px;border-radius:50%;background:#d94343;display:grid;place-items:center;font-size:24px;border:3px solid #ffffff55}.brand small{display:block;font-size:10px;letter-spacing:2px;color:#c8d6e4}
+.lang-switch{display:flex;gap:5px;align-items:center}.lang-switch button{border:1px solid #ffffff66;border-radius:7px;padding:6px 9px;color:white;background:#ffffff18;font-size:12px}
 nav{display:flex;align-items:center;gap:clamp(8px,1.5vw,22px);flex-wrap:wrap;justify-content:center}
 nav button{background:none;border:0;color:#e7edf5;font-family:inherit;font-weight:bold;font-size:13px;padding:10px 2px;cursor:pointer;white-space:nowrap}
 nav button:hover,nav button.active{color:var(--orange)}
@@ -18,7 +19,7 @@ main{height:calc(100vh - 119px);position:relative;overflow:hidden}
 .home{background:linear-gradient(112deg,#0d513c 0%,#126448 55%,#a92f3d 100%);color:white;position:relative;overflow:hidden;border-radius:0 0 48% 4% / 0 0 10% 4%;height:100%;padding-bottom:85px}
 .home:before{content:"";position:absolute;width:470px;height:470px;border:2px solid #ffffff0d;border-radius:50%;left:7%;top:12%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
 .hero{max-width:1200px;margin:auto;height:100%;min-height:480px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:20px 25px 90px;position:relative;z-index:1;gap:25px}
-.hero-copy{direction:ltr;text-align:left;padding:10px 3%}.hero-copy h1{font-size:clamp(34px,4.2vw,58px);line-height:1.15;margin:15px 0;color:white;max-width:560px}.hero-copy p{color:#c8d8e8;line-height:1.9;font-size:15px;max-width:540px}
+.hero-copy{direction:rtl;text-align:right;padding:10px 3%}.hero-copy h1{font-size:clamp(34px,4.2vw,58px);line-height:1.15;margin:15px 0;color:white;max-width:560px}.hero-copy p{color:#c8d8e8;line-height:1.9;font-size:15px;max-width:540px}
 .hero-copy .eyebrow{color:#a8edc6;font-weight:bold;letter-spacing:1px}.hero-actions{display:flex;gap:14px;margin-top:25px;flex-wrap:wrap}
 .btn{display:inline-block;border:0;border-radius:30px;padding:12px 25px;font-family:inherit;font-weight:bold;font-size:13px;cursor:pointer;text-decoration:none;background:#d94343;color:white}
 .btn.light{background:#fff;color:#142c46}
@@ -46,7 +47,7 @@ footer{background:#092440;color:#c8d8e8;text-align:center;padding:7px;font-size:
 <a class="brand" href="#" data-go="home"><span class="brandmark">📚</span><span>څاروان اکاډمي<small>SARWAN ACADEMY</small></span></a>
 <nav>
 <button class="active" data-page="home">کورپاڼه</button><button data-page="about">زموږ په اړه</button><button data-page="courses">کورسونه</button><button data-page="pages">برخې ▾</button><button data-page="announcements">اعلانات</button><button data-page="contact">اړیکې</button><button class="apply" data-page="register">نوملیکنه</button>
-</nav></div></header>
+</nav><div class="lang-switch"><button data-lang="ps">پښتو</button><button data-lang="fa">دری</button><button data-lang="en">English</button></div></div></header>
 <main>
 <section class="panel active home" id="home">
 <div class="hero">
@@ -79,6 +80,24 @@ footer{background:#092440;color:#c8d8e8;text-align:center;padding:7px;font-size:
 <section class="panel content-panel" id="contact"><div class="panel-head"><span class="kicker">CONTACT US</span><h2>اړیکې</h2><p>له څاروان اکاډمۍ سره اړیکه ونیسئ.</p></div><div class="notice">د اړیکو معلومات به دلته اضافه شي.</div></section>
 </main><footer>© 2026 څاروان اکاډمي | Sarwan Academy</footer>
 <script>
+
+const langText={
+ps:{home:'کورپاڼه',about:'زموږ په اړه',courses:'کورسونه',pages:'برخې ▾',announcements:'اعلانات',contact:'اړیکې',register:'نوملیکنه',title:'د زده کړې غوره آنلاین تعلیمي مرکز!',desc:'د علم، مهارت او روښانه راتلونکي لپاره له څاروان اکاډمۍ سره یوځای شئ. آنلاین امتحانونه، درسي سرچینې او تعلیمي پروګرامونه په یوه ځای کې.',b1:'کورسونه وګورئ',b2:'نوملیکنه وکړئ'},
+fa:{home:'صفحه اصلی',about:'درباره ما',courses:'دوره‌ها',pages:'بخش‌ها',announcements:'اعلانات',contact:'تماس',register:'ثبت‌نام',title:'مرکز آنلاین برتر برای آموزش و یادگیری!',desc:'برای دانش، مهارت و آینده روشن با آکادمی سروان همراه شوید. امتحان‌های آنلاین و منابع آموزشی در یک مکان.',b1:'دیدن دوره‌ها',b2:'ثبت‌نام کنید'},
+en:{home:'Home',about:'About us',courses:'Courses',pages:'Sections',announcements:'Announcements',contact:'Contact',register:'Register',title:'Your Online Center for Learning and Growth!',desc:'Join Sarwan Academy for knowledge, skills, and a brighter future. Online exams and learning resources in one place.',b1:'Explore courses',b2:'Register now'}
+};
+let activeLang='ps';
+function setLang(l){
+ activeLang=l;const t=langText[l];document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';
+ document.querySelectorAll('[data-lang]').forEach(b=>b.style.background=b.dataset.lang===l?'#d94343':'#ffffff18');
+ document.querySelectorAll('nav button[data-page]').forEach(b=>{if(t[b.dataset.page])b.textContent=t[b.dataset.page]});
+ const h=document.querySelector('.hero-copy h1'),p=document.querySelector('.hero-copy p'),bs=document.querySelectorAll('.hero-actions .btn');
+ h.textContent=t.title;p.textContent=t.desc;bs[0].textContent=t.b1;bs[1].textContent=t.b2;
+ document.querySelector('.hero-copy').style.direction=l==='en'?'ltr':'rtl';
+ document.querySelector('.hero-copy').style.textAlign=l==='en'?'left':'right';
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+setLang('ps');
 async function loadAcademyData(){
  try{
   const r=await fetch('./data.json?v='+Date.now());

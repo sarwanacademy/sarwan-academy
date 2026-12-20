@@ -79,6 +79,34 @@ footer{background:#092440;color:#c8d8e8;text-align:center;padding:7px;font-size:
 <section class="panel content-panel" id="contact"><div class="panel-head"><span class="kicker">CONTACT US</span><h2>اړیکې</h2><p>له څاروان اکاډمۍ سره اړیکه ونیسئ.</p></div><div class="notice">د اړیکو معلومات به دلته اضافه شي.</div></section>
 </main><footer>© 2026 څاروان اکاډمي | Sarwan Academy</footer>
 <script>
+async function loadAcademyData(){
+ try{
+  const r=await fetch('./data.json?v='+Date.now());
+  if(!r.ok) return;
+  const d=await r.json();
+  if(d.hero){
+   const h=document.querySelector('.hero-copy h1'),p=document.querySelector('.hero-copy p');
+   if(d.hero.title&&h)h.textContent=d.hero.title;
+   if(d.hero.text&&p)p.textContent=d.hero.text;
+   const bs=document.querySelectorAll('.hero-actions .btn');
+   if(bs[0]){bs[0].textContent=d.hero.button1||bs[0].textContent;if(d.hero.url1)bs[0].onclick=()=>location.href=d.hero.url1;}
+   if(bs[1]){bs[1].textContent=d.hero.button2||bs[1].textContent;if(d.hero.url2)bs[1].onclick=()=>location.href=d.hero.url2;}
+   const student=document.querySelector('.student');
+   if(d.hero.image&&student){student.innerHTML='<img alt="د اکاډمۍ انځور" src="'+String(d.hero.image).replace(/"/g,'&quot;')+'" style="max-width:100%;max-height:360px;object-fit:contain;border-radius:24px">';}
+  }
+  const makeCards=(items)=> (items||[]).map(x=>'<article class="card"><h3>'+esc(x.title||'')+'</h3><p>'+esc(x.description||'')+'</p>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">نور معلومات ←</a>':'')+'</article>').join('');
+  const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  if(d.announcements?.length){const n=document.querySelector('#announcements .notice');if(n)n.remove();const wrap=document.querySelector('#announcements .cards')||document.querySelector('#announcements');if(wrap)wrap.insertAdjacentHTML('beforeend','<div class="cards">'+makeCards(d.announcements)+'</div>');}
+  const page=document.querySelector('#pages .cards');
+  if(page){
+   page.innerHTML='';
+   const groups=[['کتابونه','books','📚'],['اپلېکېشنونه','apps','📱'],['عکسونه','gallery','🖼️'],['ویډیوګانې','videos','🎬']];
+   groups.forEach(([label,key,ico])=>{const list=d[key]||[];if(list.length){page.insertAdjacentHTML('beforeend','<article class="card"><div class="icon">'+ico+'</div><h3>'+label+'</h3><p>'+list.length+' توکي</p></article>');page.insertAdjacentHTML('beforeend',makeCards(list));}});
+   if(!page.children.length)page.innerHTML='<article class="card"><h3>کتابونه، عکسونه او اپلېکېشنونه</h3><p>مواد به د مدیر له خوا دلته اضافه شي.</p></article>';
+  }
+ }catch(e){console.log('د ویب‌سایټ معلومات لوستل ونه شول',e);}
+}
+loadAcademyData();
 function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
 document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));

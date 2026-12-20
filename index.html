@@ -40,6 +40,38 @@ main{height:calc(100vh - 119px);position:relative;overflow:hidden}
 footer{background:#092440;color:#c8d8e8;text-align:center;padding:7px;font-size:11px;position:fixed;bottom:0;left:0;right:0;z-index:6}
 @media(max-width:850px){.navrow{height:auto;min-height:75px;flex-wrap:wrap;justify-content:center;padding:9px}.brand{margin:auto}nav{width:100%;gap:12px}nav button{font-size:11px}.apply{padding:7px 12px!important}.hero{grid-template-columns:1fr 1fr}.hero-copy h1{font-size:34px}.student-circle{height:260px;width:260px}.floating{gap:9px}.tile{min-height:95px;padding:10px 4px;border-radius:16px}.tile .ico{font-size:26px}.tile b{font-size:12px}main{height:calc(100vh - 145px)}}
 @media(max-width:560px){.top{font-size:10px;justify-content:center}.social{display:none}.navrow{gap:5px}nav{gap:5px 11px}nav button{padding:5px 0}.hero{grid-template-columns:1fr;padding:25px 20px 115px;min-height:0}.hero-copy{grid-row:1;text-align:center;padding:0}.hero-copy h1{font-size:32px;margin:9px auto}.hero-copy p{font-size:12px;margin:8px auto}.hero-actions{justify-content:center;margin-top:13px}.btn{padding:9px 16px}.student{display:none}.home{padding-bottom:80px}.floating{grid-template-columns:repeat(5,1fr);gap:5px;padding:0 7px}.tile{min-height:77px;padding:7px 2px;border-radius:13px}.tile .ico{font-size:22px}.tile b{font-size:10px}.content-panel{padding:22px 12px 55px}.panel-head h2{font-size:24px}.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px;min-height:145px}.card h3{font-size:15px}.card p{font-size:12px}}
+
+/* Mobile layout fixes */
+@media(max-width:560px){
+ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+ body{min-height:100svh;overflow-y:auto}
+ header{height:auto}
+ .navrow{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 10px}
+ .brand{margin:0 auto}
+ nav{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
+ nav button{font-size:12px;padding:7px 2px;white-space:normal}
+ .lang-switch{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+ .lang-switch button{font-size:12px;padding:6px 9px}
+ main{height:auto;min-height:calc(100svh - 170px);overflow:visible}
+ .panel{height:auto;min-height:calc(100svh - 170px);overflow:visible}
+ .panel.active{display:block}
+ .home{height:auto;min-height:0;padding-bottom:22px;border-radius:0 0 24px 24px;overflow:hidden}
+ .hero{height:auto;min-height:0;grid-template-columns:1fr;padding:28px 16px 22px;gap:12px}
+ .hero-copy{grid-row:auto;width:100%;text-align:center;padding:0 4px}
+ .hero-copy h1{font-size:clamp(25px,7vw,34px);line-height:1.35}
+ .hero-copy p{font-size:14px;line-height:1.8}
+ .hero-actions{justify-content:center;flex-wrap:wrap}
+ .student{display:none}
+ .floating{position:relative;inset:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 12px 0}
+ .tile{min-height:82px;width:100%;padding:9px 4px}
+ .tile b{font-size:11px}
+ .content-panel{padding:22px 12px 35px}
+ .cards{grid-template-columns:1fr;gap:12px;padding:0 2px}
+ .card{min-height:0;padding:16px}
+ .panel-head{padding:0 5px;margin-bottom:18px}
+ .panel-head h2{font-size:23px;line-height:1.4}
+ footer{padding:15px 8px;text-align:center}
+}
 </style></head>
 <body>
 <div class="top"><span>☎ +93 700 000 000　 ✉ info@sarwanacademy.com　⌖ Afghanistan</span><span class="social">f　◎　▶　♪　⌕</span></div>

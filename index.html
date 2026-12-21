@@ -131,7 +131,7 @@ main{flex:1;min-height:0!important;width:100%;height:auto!important;display:flex
 .content-panel{flex:1;min-height:calc(100dvh - 110px)!important}
 footer{position:static!important;width:100%}
 @media(max-width:600px){header .navrow{gap:5px!important;padding:5px!important}header nav button{font-size:11px!important;padding:4px 6px!important}#home.active,.content-panel{min-height:calc(100dvh - 100px)!important}}
-</style></head>
+</style><style>#home:not(.poster-mode).active{display:flex;align-items:center;justify-content:center}#homeMessageDisplay{width:min(94%,1100px);margin:55px auto 25px;padding:clamp(18px,4vw,48px);white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;font-size:clamp(18px,3vw,32px);line-height:1.7;color:white}#homeMessageDisplay[hidden]{display:none!important}</style></head>
 <body>
 <div class="top"><span><a href="tel:0779089738" style="color:inherit;text-decoration:none">☎ 0779089738</a>　 <a href="mailto:matiullahsarwan0@gmail.com" style="color:inherit;text-decoration:none">✉ matiullahsarwan0@gmail.com</a>　⌖ Afghanistan</span><span class="social">f　◎　▶　♪　⌕</span></div>
 <header><div class="navrow">
@@ -145,7 +145,7 @@ footer{position:static!important;width:100%}
 <div class="student" hidden></div>
 <div class="hero-copy"><span class="eyebrow">SARWAN ACADEMY</span><h1>د زده کړې غوره آنلاین تعلیمي مرکز!</h1><p>د علم، مهارت او روښانه راتلونکي لپاره له څاروان اکاډمۍ سره یوځای شئ. آنلاین امتحانونه، درسي سرچینې او تعلیمي پروګرامونه په یوه ځای کې.</p><div class="hero-actions"><button class="btn" data-go="courses">کورسونه وګورئ</button><button class="btn light" data-go="register">نوملیکنه وکړئ</button></div></div>
 </div>
-<section id="homeHighlights" class="home-highlights" hidden aria-label="تازه معلومات"></section>
+<div id="homeMessageDisplay" hidden></div><section id="homeHighlights" class="home-highlights" hidden aria-label="تازه معلومات"></section>
 </section>
 <section class="panel content-panel" id="about"><div class="panel-head"><span class="kicker">ABOUT US</span><h2>زموږ په اړه</h2><p>د پوهې، زده کړې او پرمختګ لپاره ستاسو ملګرې اکاډمي.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#f36c35;--tint:#fff0e9">🏫</div><h3>زموږ موخه</h3><p>زده کوونکو ته د زده کړې اسانه او ګټور فرصتونه برابرول.</p></article></div></section>
 <section class="panel content-panel" id="courses"><div class="panel-head"><span class="kicker">COURSES & LEARNING</span><h2>زموږ کورسونه</h2><p>دلته د اکاډمۍ د کورسونو اعلانونه، نومونه او معلومات خپرېږي.</p></div><div class="cards" id="courseList"><article class="card"><h3>کورسونه</h3><p>د کورسونو معلومات به د مدیر له خوا دلته اضافه شي.</p></article></div></section>
@@ -187,7 +187,7 @@ async function loadAcademyData(){
  try{
   const r=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/rest/v1/academy_content?id=eq.1&select=data',{headers:{apikey:'sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s'}});
   if(!r.ok) throw Error('Content unavailable');
-  const rows=await r.json(); if(!rows.length)return; const d=rows[0].data || {};
+  const rows=await r.json(); if(!rows.length)return; const d=rows[0].data || {}; const message=document.getElementById("homeMessageDisplay"); if(message && typeof d.homeMessage==="string" && d.homeMessage.trim()){message.textContent=d.homeMessage;message.hidden=false;}
   if(d.hero?.banner && /^https?:\/\//i.test(d.hero.banner)){const home=document.getElementById('home');home.style.setProperty('--hero-cover','url('+JSON.stringify(d.hero.banner)+')');home.classList.add('custom-cover');}
   if(d.hero){
    customHero=d.hero;

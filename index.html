@@ -192,4 +192,29 @@ loadAcademyData();
 function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
 document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const regdb=supabase.createClient('https://enyugqflhacnfhfedkyh.supabase.co','sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s');
+const contact=document.querySelector('#contact .notice');contact.replaceChildren();
+for(const [label,url] of [['matiullahsarwan0@gmail.com','mailto:matiullahsarwan0@gmail.com'],['0093779089738','tel:+93779089738'],['WhatsApp','https://wa.me/93779089738'],['کابل، افغانستان','']]){let p=document.createElement('p');if(url){let a=document.createElement('a');a.href=url;a.textContent=label;p.append(a)}else p.textContent=label;contact.append(p)}
+const reg=document.querySelector('#register .notice');reg.textContent='د نوملیکنې پروګرامونه لوستل کېږي...';
+(async()=>{let {data,error}=await regdb.from('academy_content').select('data').eq('id',1).maybeSingle();reg.replaceChildren();if(error){reg.textContent='اړیکه نشته، بیا هڅه وکړئ.';return}
+let items=data?.data?.enrollments||[];if(!items.length)reg.textContent='اوس مهال نوملیکنه نشته.';
+for(let item of items){let box=document.createElement('section');box.className='regbox';let h=document.createElement('h3');h.textContent=item.title+' | '+item.deadline;box.append(h);reg.append(box);
+let today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kabul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+if(item.deadline<today){box.append('نوملیکنه بنده ده');continue}
+let form=document.createElement('form');for(let [key,label,required] of [['name','نوم',true],['father','د پلار نوم',true],['province','ولایت',true],['phone','د تلیفون شمېره',true],['whatsapp','واټساپ (اختیاري)',false]]){let l=document.createElement('label');l.textContent=label;let i=document.createElement('input');i.name=key;i.required=required;i.maxLength=200;if(key==='phone'||key==='whatsapp')i.type='tel';l.append(i);form.append(l)}
+let b=document.createElement('button');b.className='btn';b.textContent='ثبت';form.append(b);let status=document.createElement('p');form.append(status);box.append(form);
+form.onsubmit=async e=>{e.preventDefault();b.disabled=true;let f=new FormData(form);let {error}=await regdb.rpc('academy_register',{p_program:item.title,p_name:f.get('name'),p_father:f.get('father'),p_province:f.get('province'),p_phone:f.get('phone'),p_whatsapp:f.get('whatsapp')});status.textContent=error?'ثبت ونه شو، نېټه او معلومات وګورئ.':'نوملیکنه ثبت شوه.';if(!error)form.reset();b.disabled=false};
+}})();
+</script>
+<style>
+.home{min-height:0!important;height:auto!important;padding-bottom:12px!important;border-radius:0 0 20px 20px}
+.hero{min-height:0!important;height:auto!important;padding:22px 20px!important}
+.floating{margin:0 auto!important;padding:10px 16px 18px!important;align-items:stretch}
+main{min-height:0!important}.panel{min-height:0!important}
+.regbox{max-width:600px;margin:12px auto;padding:18px;background:white;border-radius:12px}
+.regbox input{display:block;width:100%;padding:10px;margin:5px 0 12px;border:1px solid #aaa;border-radius:6px;font:inherit}
+@media(max-width:600px){.hero-copy{grid-row:1}.student{grid-row:2;justify-items:start}.floating{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></body></html>

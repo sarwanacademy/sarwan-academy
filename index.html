@@ -105,7 +105,7 @@ nav{gap:4px 10px}nav button{white-space:normal}
 <header><div class="navrow">
 <a class="brand" href="#" data-go="home"><span class="brandmark">📚</span><span>څاروان اکاډمي<small>SARWAN ACADEMY</small></span></a>
 <nav><a href="admin.html" style="color:white;border:1px solid white;border-radius:8px;padding:7px;text-decoration:none">مدیر</a>
-<button class="active" data-page="home">کورپاڼه</button><button data-page="about">زموږ په اړه</button><button data-page="courses">کورسونه</button><button data-page="exam">آنلاین امتحان</button><button data-page="lottery">لاټري</button><button data-page="pages">برخې ▾</button><button data-page="announcements">اعلانات</button><button data-page="contact">اړیکې</button><button class="apply" data-page="register">نوملیکنه</button>
+<button class="active" data-page="home">کورپاڼه</button><button data-page="about">زموږ په اړه</button><button data-page="courses">کورسونه</button><button data-page="exam">آنلاین امتحان</button><button data-page="lottery">لاټري</button><button data-page="pages">برخې ▾</button><button data-page="programs">پروګرامونه</button><button data-page="events">فعالیتونه</button><button data-page="announcements">اعلانات</button><button data-page="contact">اړیکې</button><button class="apply" data-page="register">نوملیکنه</button>
 </nav><div class="lang-switch"><button data-lang="ps">پښتو</button><button data-lang="fa">دری</button><button data-lang="en">English</button></div></div></header>
 <main>
 <section class="panel active home" id="home">
@@ -138,7 +138,7 @@ nav{gap:4px 10px}nav button{white-space:normal}
 <section class="panel content-panel" id="programs"><div class="panel-head"><span class="kicker">PROGRAMS</span><h2>تعلیمي پروګرامونه</h2><p>د زده کړې او مهارتونو د ودې پروګرامونه.</p></div><div class="notice">پروګرامونه به وروسته دلته اضافه شي.</div></section>
 <section class="panel content-panel" id="events"><div class="panel-head"><span class="kicker">EVENTS</span><h2>فعالیتونه او غونډې</h2><p>د اکاډمۍ علمي او تعلیمي فعالیتونه.</p></div><div class="notice">فعالیتونه به وروسته دلته خپاره شي.</div></section>
 <section class="panel content-panel" id="register"><div class="panel-head"><span class="kicker">ADMISSIONS</span><h2>د زده کوونکو نوملیکنه</h2><p>د اکاډمۍ د نوملیکنې برخه.</p></div><div class="notice">د نوملیکنې خوندي فورمه لا تر اوسه نه ده فعاله شوې.</div></section>
-<section class="panel content-panel" id="contact"><div class="panel-head"><span class="kicker">CONTACT US</span><h2>اړیکې</h2><p>له څاروان اکاډمۍ سره اړیکه ونیسئ.</p></div><div class="notice">د اړیکو معلومات به دلته اضافه شي.</div></section>
+<section class="panel content-panel" id="contact"><div class="panel-head"><span class="kicker">CONTACT US</span><h2>اړیکې</h2><p>له څاروان اکاډمۍ سره اړیکه ونیسئ.</p></div></section>
 </main><footer>© 2026 څاروان اکاډمي | Sarwan Academy</footer>
 <script>
 
@@ -147,6 +147,7 @@ ps:{home:'کورپاڼه',about:'زموږ په اړه',courses:'کورسونه',
 fa:{home:'صفحه اصلی',about:'درباره ما',courses:'دوره‌ها',exam:'امتحان آنلاین',lottery:'قرعه‌کشی',pages:'بخش‌ها',announcements:'اعلانات',contact:'تماس',register:'ثبت‌نام',title:'ساخت سیستم امتحان آنلاین و قرعه‌کشی',desc:'از طریق این آکادمی می‌توانید برای خود سیستم امتحان آنلاین و قرعه‌کشی بسازید.',b1:'دیدن دوره‌ها',b2:'ثبت‌نام کنید'},
 en:{home:'Home',about:'About us',courses:'Courses',exam:'Online Exam',lottery:'Lottery',pages:'Sections',announcements:'Announcements',contact:'Contact',register:'Register',title:'Online Exam and Lottery Systems',desc:'Through this academy, you can create your own online exam and lottery systems.',b1:'Explore courses',b2:'Register now'}
 };
+langText.ps.programs='پروګرامونه';langText.ps.events='فعالیتونه';langText.fa.programs='برنامه‌ها';langText.fa.events='فعالیت‌ها';langText.en.programs='Programs';langText.en.events='Events';
 let activeLang='ps';
 function setLang(l){
  activeLang=l;const t=langText[l];document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';

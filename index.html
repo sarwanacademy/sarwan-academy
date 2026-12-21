@@ -101,7 +101,7 @@ nav{gap:4px 10px}nav button{white-space:normal}
 }
 </style></head>
 <body>
-<div class="top"><span>☎ +93 700 000 000　 ✉ info@sarwanacademy.com　⌖ Afghanistan</span><span class="social">f　◎　▶　♪　⌕</span></div>
+<div class="top"><span><a href="tel:0779089738" style="color:inherit;text-decoration:none">☎ 0779089738</a>　 <a href="mailto:matiullahsarwan0@gmail.com" style="color:inherit;text-decoration:none">✉ matiullahsarwan0@gmail.com</a>　⌖ Afghanistan</span><span class="social">f　◎　▶　♪　⌕</span></div>
 <header><div class="navrow">
 <a class="brand" href="#" data-go="home"><span class="brandmark">📚</span><span>څاروان اکاډمي<small>SARWAN ACADEMY</small></span></a>
 <nav><a href="admin.html" style="color:white;border:1px solid white;border-radius:8px;padding:7px;text-decoration:none">مدیر</a>
@@ -198,7 +198,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 <script>
 const regdb=supabase.createClient('https://enyugqflhacnfhfedkyh.supabase.co','sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s');
 const contact=document.createElement('div');contact.className='notice';document.querySelector('#contact').append(contact);
-for(const [label,url] of [['matiullahsarwan0@gmail.com','mailto:matiullahsarwan0@gmail.com'],['0093779089738','tel:+93779089738'],['WhatsApp','https://wa.me/93779089738'],['کابل، افغانستان','']]){let p=document.createElement('p');if(url){let a=document.createElement('a');a.href=url;a.textContent=label;p.append(a)}else p.textContent=label;contact.append(p)}
+for(const [label,url] of [['matiullahsarwan0@gmail.com','mailto:matiullahsarwan0@gmail.com'],['0779089738','tel:0779089738'],['WhatsApp','https://wa.me/93779089738'],['کابل، افغانستان','']]){let p=document.createElement('p');if(url){let a=document.createElement('a');a.href=url;a.textContent=label;p.append(a)}else p.textContent=label;contact.append(p)}
 const reg=document.createElement('div');reg.className='notice';document.querySelector('#register').append(reg);reg.textContent='د نوملیکنې پروګرامونه لوستل کېږي...';
 (async()=>{let {data,error}=await regdb.from('academy_content').select('data').eq('id',1).maybeSingle();reg.replaceChildren();if(error){reg.textContent='اړیکه نشته، بیا هڅه وکړئ.';return}
 for(const [key,v] of Object.entries(data?.data?.sections||{})){const panel=document.getElementById(key);if(!panel||key==='home')continue;const h=panel.querySelector('.panel-head h2'),p=panel.querySelector('.panel-head p');if(h&&v.title)h.textContent=v.title;if(p&&v.text)p.textContent=v.text;if(v.image){let im=document.createElement('img');im.src=v.image;im.style='display:block;max-width:100%;max-height:450px;margin:15px auto';panel.prepend(im)}if(v.video){let video=document.createElement('video');video.src=v.video;video.controls=true;video.style='max-width:100%;display:block;margin:auto';panel.append(video)}}

@@ -45,6 +45,7 @@ const xml='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel
 let u=URL.createObjectURL(new Blob(['\ufeff',xml],{type:'application/vnd.ms-excel'}));let a=document.createElement('a');a.href=u;a.download='registrations.xls';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
 }
 
+</script>
 <script>
 const defaults={about:['زموږ په اړه','د پوهې، زده کړې او پرمختګ لپاره ستاسو ملګرې اکاډمي.'],courses:['زموږ کورسونه','دلته د اکاډمۍ د کورسونو اعلانونه، نومونه او معلومات خپرېږي.'],announcements:['اعلانات او خبرتیاوې','د اکاډمۍ تازه خبرونه او مهم معلومات.'],programs:['تعلیمي پروګرامونه','د زده کړې او مهارتونو د ودې پروګرامونه.'],events:['فعالیتونه او غونډې','د اکاډمۍ علمي او تعلیمي فعالیتونه.'],pages:['د اکاډمۍ ټولې برخې','د خپلې خوښې برخه انتخاب کړئ.'],exam:['آنلاین امتحانونه','د آنلاین ازموینو سیستم ته د ننوتلو لپاره لاندې تڼۍ کېکاږئ.'],lottery:['آنلاین لاټري سیستم','د لاټري پاڼه خلاصه کړئ او د پایلو ننداره وکړئ.'],register:['د زده کوونکو نوملیکنه','د اکاډمۍ د نوملیکنې برخه.'],contact:['اړیکې','له څاروان اکاډمۍ سره اړیکه ونیسئ.']};
 function sectionLoad(){let k=$('sectionKey').value,v=data.sections?.[k]||{};$('sectionTitle').value=v.title??defaults[k][0];$('sectionText').value=v.text??defaults[k][1];$('sectionImage').value=v.image||'';$('sectionVideo').value=v.video||'';}

@@ -162,7 +162,7 @@ setLang('ps');
 async function loadAcademyData(){
  try{
   const r=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/rest/v1/academy_content?id=eq.1&select=data',{headers:{apikey:'sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s'}});
-  if(!r.ok) return;
+  if(!r.ok) throw Error('Content unavailable');
   const rows=await r.json(); if(!rows.length)return; const d=rows[0].data;
   if(d.hero?.banner){const home=document.getElementById('home');home.style.setProperty('--hero-cover','url('+JSON.stringify(d.hero.banner)+')');home.classList.add('custom-cover');}
   if(d.hero){
@@ -173,9 +173,10 @@ async function loadAcademyData(){
    if(bs[0]){bs[0].textContent=d.hero.button1||bs[0].textContent;if(d.hero.url1)bs[0].onclick=()=>location.href=d.hero.url1;}
    if(bs[1]){bs[1].textContent=d.hero.button2||bs[1].textContent;if(d.hero.url2)bs[1].onclick=()=>location.href=d.hero.url2;}
    const student=document.querySelector('.student');
-   if(d.hero.image&&student){student.innerHTML='<img alt="د اکاډمۍ انځور" src="'+String(d.hero.image).replace(/"/g,'&quot;')+'" style="max-width:100%;max-height:360px;object-fit:contain;border-radius:24px">';}
+   if(d.hero.image&&student){const im=document.createElement('img');im.alt='د اکاډمۍ انځور';im.src=d.hero.image;im.style='max-width:100%;max-height:360px;object-fit:contain;border-radius:24px';student.replaceChildren(im);}
   }
-  const makeCards=(items)=> (items||[]).map(x=>'<article class="card">'+(x.image?'<img alt="" style="width:100%;max-height:220px;object-fit:contain" src="'+esc(x.image)+'">':'')+'<h3>'+esc(x.title||'')+'</h3><p>'+esc(x.description||'')+'</p>'+(x.url?(/\.(mp4|webm|ogg)(\?|$)/i.test(x.url)?'<video controls style="width:100%" src="'+esc(x.url)+'"></video>':'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">نور معلومات ←</a>'):'')+'</article>').join('');
+  const safeUrl=u=>{try{const x=new URL(u,location.href);return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
+  const makeCards=(items)=> (items||[]).map(x=>'<article class="card">'+(x.image?'<img alt="" style="width:100%;max-height:220px;object-fit:contain" src="'+esc(safeUrl(x.image))+'">':'')+'<h3>'+esc(x.title||'')+'</h3><p>'+esc(x.description||'')+'</p>'+(x.url?(/\.(mp4|webm|ogg)(\?|$)/i.test(x.url)?'<video controls style="width:100%" src="'+esc(safeUrl(x.url))+'"></video>':'<a href="'+esc(safeUrl(x.url))+'" target="_blank" rel="noopener">نور معلومات ←</a>'):'')+'</article>').join('');
   const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
   ['about','programs','events','contact','register'].forEach(k=>{
     if(d[k]?.length){const panel=document.getElementById(k);panel.querySelectorAll('.notice,.cards').forEach(n=>n.remove());panel.insertAdjacentHTML('beforeend','<div class="cards">'+makeCards(d[k])+'</div>');}
@@ -193,7 +194,7 @@ async function loadAcademyData(){
  }catch(e){console.log('د ویب‌سایټ معلومات لوستل ونه شول',e);}
 }
 loadAcademyData();
-function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+function showPage(id){window.scrollTo(0,0);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
 document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
 </script>

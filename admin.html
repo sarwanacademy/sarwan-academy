@@ -9,7 +9,7 @@ const db=supabase.createClient('https://enyugqflhacnfhfedkyh.supabase.co','sb_pu
 const $=id=>document.getElementById(id), msg=s=>$('msg').textContent=s, admin='matiullahsarwan0@gmail.com';
 function uploadId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)}
 function mediaType(f){const ext=(f.name.split('.').pop()||'').toLowerCase();const types={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',avif:'image/avif',svg:'image/svg+xml',bmp:'image/bmp',heic:'image/heic',mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime',ogg:'video/ogg'};return types[ext]||f.type||'application/octet-stream'}
-async function uploadMedia(f){if(!f)throw Error('فایل انتخاب کړه');const type=mediaType(f);const path=uploadId()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const r=await db.storage.from('academy-media').upload(path,f,{contentType:type});if(r.error)throw r.error;return db.storage.from('academy-media').getPublicUrl(path).data.publicUrl}
+async function uploadMedia(f){if(!f)throw Error('فایل انتخاب کړه');const type=mediaType(f);const path=uploadId()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const r=await db.storage.from('academy-media').upload(path,f,{contentType:type});if(r.error)throw r.error;return path}
 const keys=['enrollments','about','programs','events','contact','register','courses','announcements','books','apps','gallery','videos'];let data={hero:{}};keys.forEach(k=>data[k]=[]);
 const labels={enrollments:'نوملیکنه',about:'زموږ په اړه',programs:'پروګرامونه',events:'فعالیتونه',contact:'اړیکې',register:'نوملیکنه',courses:'کورس',announcements:'اعلان',books:'کتاب',apps:'اپلېکېشن',gallery:'عکس',videos:'ویډیو'};
 function fail(e){msg('ستونزه: '+(e.message||e))}

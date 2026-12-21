@@ -9,7 +9,14 @@ const db=supabase.createClient('https://enyugqflhacnfhfedkyh.supabase.co','sb_pu
 const $=id=>document.getElementById(id), msg=s=>$('msg').textContent=s, admin='matiullahsarwan0@gmail.com';
 function uploadId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)}
 function mediaType(f){const ext=(f.name.split('.').pop()||'').toLowerCase();const types={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',avif:'image/avif',svg:'image/svg+xml',bmp:'image/bmp',heic:'image/heic',mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime',ogg:'video/ogg'};return types[ext]||f.type||'application/octet-stream'}
-async function uploadMedia(f){if(!f)throw Error('فایل انتخاب کړه');const type=mediaType(f);const path=uploadId()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const r=await db.storage.from('academy-media').upload(path,f,{contentType:type});if(r.error)throw r.error;return path}
+async function uploadMedia(f){
+if(!f)throw Error('فایل انتخاب کړه');
+let type=mediaType(f),file=f;
+if(/^image\/(jpeg|png|webp)$/i.test(type)&&f.size>700000){
+ try{const bitmap=await createImageBitmap(f);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.85));if(blob&&blob.type==='image/webp'&&blob.size<f.size){file=new File([blob],f.name.replace(/\\.[^.]+$/,'')+'.webp',{type:'image/webp'});type='image/webp';}}catch(e){/* keep original if conversion is unsupported */}
+}
+const path=uploadId()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const r=await db.storage.from('academy-media').upload(path,file,{contentType:type});if(r.error)throw r.error;return path
+}
 const keys=['enrollments','exam','lottery','about','programs','events','contact','register','courses','announcements','books','apps','gallery','videos'];let data={hero:{}};keys.forEach(k=>data[k]=[]);
 const labels={exam:'آنلاین امتحان',lottery:'لاټري',enrollments:'نوملیکنه',about:'زموږ په اړه',programs:'پروګرامونه',events:'فعالیتونه',contact:'اړیکې',register:'نوملیکنه',courses:'کورس',announcements:'اعلان',books:'کتاب',apps:'اپلېکېشن',gallery:'عکس',videos:'ویډیو'};
 function fail(e){msg('ستونزه: '+(e?.message||e||'بیا هڅه وکړئ'))}

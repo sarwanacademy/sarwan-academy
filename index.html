@@ -114,6 +114,7 @@ nav{gap:4px 10px}nav button{white-space:normal}
 <div class="student" hidden></div>
 <div class="hero-copy"><span class="eyebrow">SARWAN ACADEMY</span><h1>د زده کړې غوره آنلاین تعلیمي مرکز!</h1><p>د علم، مهارت او روښانه راتلونکي لپاره له څاروان اکاډمۍ سره یوځای شئ. آنلاین امتحانونه، درسي سرچینې او تعلیمي پروګرامونه په یوه ځای کې.</p><div class="hero-actions"><button class="btn" data-go="courses">کورسونه وګورئ</button><button class="btn light" data-go="register">نوملیکنه وکړئ</button></div></div>
 </div>
+<section id="homeHighlights" class="home-highlights" hidden aria-label="تازه معلومات"></section>
 <section class="home-overview" aria-label="د اکاډمۍ برخې">
 <h2 id="overviewTitle">د اکاډمۍ برخې</h2>
 <div class="overview-grid">
@@ -178,6 +179,24 @@ async function loadAcademyData(){
    if(d.hero.image&&/^https?:\/\//i.test(d.hero.image)&&student){const im=document.createElement('img');im.alt='د اکاډمۍ انځور';im.decoding='async';im.src=d.hero.image;im.style='max-width:100%;max-height:360px;object-fit:contain;border-radius:24px';student.replaceChildren(im);student.hidden=false;im.onerror=()=>{student.hidden=true;student.replaceChildren();};}
   }
   const safeUrl=u=>{try{const x=new URL(u,location.href);return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
+  const highlights=document.getElementById('homeHighlights');
+  if(highlights){
+   const labels={announcements:'اعلانات',courses:'کورسونه',gallery:'عکسونه',events:'فعالیتونه'};
+   const pages={announcements:'announcements',courses:'courses',gallery:'pages',events:'events'};
+   for(const key of ['announcements','courses','gallery','events']){
+    for(const item of (Array.isArray(d[key])?d[key]:[])){
+     if(!item.image||!safeUrl(item.image))continue;
+     const card=document.createElement('button');card.type='button';card.className='home-highlight';
+     const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.src=safeUrl(item.image);img.onerror=()=>card.remove();
+     const body=document.createElement('span');body.className='highlight-body';
+     const tag=document.createElement('small');tag.textContent=labels[key];
+     const title=document.createElement('strong');title.textContent=item.title||labels[key];
+     const desc=document.createElement('span');desc.textContent=item.description||'';
+     body.append(tag,title,desc);card.append(img,body);card.onclick=()=>showPage(pages[key]);highlights.append(card);
+    }
+   }
+   highlights.hidden=!highlights.children.length;
+  }
   const makeCards=(items)=> (items||[]).map(x=>'<article class="card">'+(x.image&&safeUrl(x.image)?'<img loading="lazy" decoding="async" alt="" style="width:100%;max-height:220px;object-fit:contain" src="'+esc(safeUrl(x.image))+'">':'')+'<h3>'+esc(x.title||'')+'</h3><p>'+esc(x.description||'')+'</p>'+(x.url&&safeUrl(x.url)?(/\.(mp4|webm|ogg)(\?|$)/i.test(x.url)?'<video controls preload="none" style="width:100%" src="'+esc(safeUrl(x.url))+'"></video>':'<a href="'+esc(safeUrl(x.url))+'" target="_blank" rel="noopener">نور معلومات ←</a>'):'')+'</article>').join('');
   const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
   ['about','programs','events','exam','lottery'].forEach(k=>{
@@ -298,4 +317,12 @@ footer{position:static!important;margin:0!important}
 #announcements .card p{line-height:1.8;white-space:pre-wrap}
 #announcements .card img,#announcements .card video{border-radius:9px;max-width:100%;height:auto}
 #announcements .card a{display:inline-block;background:#e8f2fa;color:#174a72;padding:8px 12px;border-radius:8px;text-decoration:none}
-</style><style>img{max-width:100%}.card img{height:auto}.card a,.btn,nav button,.overview-grid button{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #e4a43a;outline-offset:3px}#register .regbox{border:1px solid #dbe5ef;box-shadow:0 3px 12px #17324d12}#pages .card{overflow-wrap:anywhere}</style></body></html>
+</style><style>img{max-width:100%}.card img{height:auto}.card a,.btn,nav button,.overview-grid button{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #e4a43a;outline-offset:3px}#register .regbox{border:1px solid #dbe5ef;box-shadow:0 3px 12px #17324d12}#pages .card{overflow-wrap:anywhere}</style><style>
+.home-highlights[hidden]{display:none!important}
+.home-highlights{direction:rtl;background:#f4f7fb;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;padding:16px;max-width:100%;box-sizing:border-box}
+.home-highlight{display:flex;align-items:center;gap:12px;text-align:start;border:1px solid #dce5ed;background:white;color:#17324d;border-radius:12px;padding:10px;cursor:pointer;min-width:0;font:inherit}
+.home-highlight img{width:82px;height:68px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.highlight-body{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
+.highlight-body small{color:#326b69}.highlight-body strong{font-size:15px}.highlight-body>span{font-size:13px;color:#475b6d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:560px){.home-highlights{padding:10px;gap:8px}.home-highlight img{width:72px;height:60px}}
+</style></body></html>

@@ -15,7 +15,23 @@ let type=mediaType(f),file=f;
 if(/^image\/(jpeg|png|webp)$/i.test(type)&&f.size>700000){
  try{const bitmap=await createImageBitmap(f);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.85));if(blob&&blob.type==='image/webp'&&blob.size<f.size){file=new File([blob],f.name.replace(/\\.[^.]+$/,'')+'.webp',{type:'image/webp'});type='image/webp';}}catch(e){/* keep original if conversion is unsupported */}
 }
-const path=uploadId()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const r=await db.storage.from('academy-media').upload(path,file,{contentType:type});if(r.error)throw r.error;return path
+const path=uploadId()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+const bar=$('uploadProgress'),num=$('uploadPercent'),status=$('uploadStatus');
+bar.hidden=false;num.textContent='۰٪';status.textContent='فایل چمتو کېږي...';
+try{
+const session=await db.auth.getSession();if(!session.data.session)throw Error('بیا ننوزئ');
+await new Promise((resolve,reject)=>{
+const xhr=new XMLHttpRequest();
+xhr.open('POST','https://enyugqflhacnfhfedkyh.supabase.co/storage/v1/object/academy-media/'+encodeURIComponent(path));
+xhr.setRequestHeader('Authorization','Bearer '+session.data.session.access_token);
+xhr.setRequestHeader('apikey','sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s');
+xhr.setRequestHeader('Content-Type',type||'application/octet-stream');
+xhr.upload.onprogress=e=>{if(e.lengthComputable){const n=Math.min(99,Math.floor(e.loaded/e.total*100));num.textContent=n.toLocaleString('fa-AF')+'٪';$('uploadBar').value=n;status.textContent='فایل پورته کېږي...';}};
+xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300)resolve();else reject(Error('پورته کول ناکام شول ('+xhr.status+'): '+xhr.responseText.slice(0,200)));};
+xhr.onerror=()=>reject(Error('انټرنېټ یا د پورته کولو ستونزه'));xhr.onabort=()=>reject(Error('پورته کول بند شول'));xhr.send(file);
+});
+$('uploadBar').value=100;num.textContent='۱۰۰٪';status.textContent='فایل په بریالیتوب پورته شو.';return path;
+}catch(e){status.textContent='پورته کول ناکام شول.';throw e;}
 }
 const keys=['enrollments','exam','lottery','about','programs','events','contact','register','courses','announcements','books','apps','gallery','videos'];let data={hero:{}};keys.forEach(k=>data[k]=[]);
 const labels={exam:'آنلاین امتحان',lottery:'لاټري',enrollments:'نوملیکنه',about:'زموږ په اړه',programs:'پروګرامونه',events:'فعالیتونه',contact:'اړیکې',register:'نوملیکنه',courses:'کورس',announcements:'اعلان',books:'کتاب',apps:'اپلېکېشن',gallery:'عکس',videos:'ویډیو'};
@@ -75,4 +91,4 @@ function posterPreview(){let u=$('posterUrl').value;let im=$('posterPreview');im
 $('posterUrl').onchange=posterPreview;
 $('posterUpload').onclick=async()=>{try{let f=$('posterFile').files[0];if(!f||!mediaType(f).startsWith('image/'))throw Error('عکس انتخاب کړه');let p=await uploadMedia(f);$('posterUrl').value=db.storage.from('academy-media').getPublicUrl(p).data.publicUrl;posterPreview();msg('عکس پورته شو، اوس یې فعال او خپور کړه.')}catch(e){fail(e)}};
 $('posterClear').onclick=()=>{$('posterUrl').value='';$('posterOn').checked=false;posterPreview();msg('عکس لرې شو، بدلونونه خپاره کړه.')};
-</script></body></html>
+</script><div id="uploadProgress" hidden role="status" aria-live="polite"><strong id="uploadStatus">فایل پورته کېږي</strong> <b id="uploadPercent">۰٪</b><progress id="uploadBar" max="100" value="0"></progress><button type="button" id="closeUpload">بندول</button></div><style>#uploadProgress[hidden]{display:none!important}#uploadProgress{position:fixed;bottom:12px;left:12px;right:12px;max-width:500px;margin:auto;background:#fff;color:#17324d;border:2px solid #146b67;border-radius:12px;padding:12px;z-index:1000;box-shadow:0 4px 18px #0003}#uploadBar{display:block;width:100%;height:18px;margin:8px 0}#uploadPercent{font-size:22px;color:#146b67}</style><script>$('closeUpload').onclick=()=>{$('uploadProgress').hidden=true;};</script></body></html>

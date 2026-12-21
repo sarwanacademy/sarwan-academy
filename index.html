@@ -116,7 +116,7 @@ header .navrow{padding-left:54px}
 <button class="active" data-page="home">کورپاڼه</button><button data-page="about">زموږ په اړه</button><button data-page="courses">کورسونه</button><button data-page="exam">آنلاین امتحان</button><button data-page="lottery">لاټري</button><button data-page="pages">برخې ▾</button><button data-page="programs">پروګرامونه</button><button data-page="events">فعالیتونه</button><button data-page="announcements">اعلانات</button><button data-page="contact">اړیکې</button><button class="apply" data-page="register">نوملیکنه</button>
 </nav><div class="lang-switch"><button data-lang="ps">پښتو</button><button data-lang="fa">دری</button><button data-lang="en">English</button></div></div></header>
 <main>
-<section class="panel active home" id="home">
+<section class="panel active home" id="home"><div id="visitorCounter" class="visitor-counter" aria-live="polite"><span aria-hidden="true">👁</span> <span id="visitorLabel">کتونکي</span> <strong id="visitorNumber">...</strong></div>
 <div class="hero">
 <div class="student" hidden></div>
 <div class="hero-copy"><span class="eyebrow">SARWAN ACADEMY</span><h1>د زده کړې غوره آنلاین تعلیمي مرکز!</h1><p>د علم، مهارت او روښانه راتلونکي لپاره له څاروان اکاډمۍ سره یوځای شئ. آنلاین امتحانونه، درسي سرچینې او تعلیمي پروګرامونه په یوه ځای کې.</p><div class="hero-actions"><button class="btn" data-go="courses">کورسونه وګورئ</button><button class="btn light" data-go="register">نوملیکنه وکړئ</button></div></div>
@@ -370,4 +370,30 @@ header nav button{font-size:14px!important;min-height:40px;padding:8px 10px!impo
 #home.poster-mode:before{display:none!important}
 #fullHomePoster{width:100%;min-height:calc(100vh - 140px);display:flex;align-items:center;justify-content:center}
 #fullHomePoster img{max-width:100%;max-height:none}
-</style></body></html>
+</style><style id="compact-header-and-visitors">
+header .navrow{position:relative!important;grid-template-columns:auto 1fr auto!important;gap:8px 12px!important;padding:8px 12px!important;min-height:0!important}
+header .brand{grid-column:1!important;grid-row:1!important;font-size:18px!important;justify-self:start!important;padding:0!important;margin:0!important}
+header .brandmark{width:32px;height:32px;font-size:18px}
+header .brand small{font-size:8px}
+header .lang-switch{grid-column:2!important;grid-row:1!important;justify-self:end!important;gap:4px}
+header .lang-switch button{padding:5px 7px;font-size:12px;cursor:pointer}
+header .admin-corner{position:static!important;grid-column:3!important;grid-row:1!important;width:32px;height:32px}
+header nav{grid-column:1/-1!important;grid-row:2!important;padding-top:5px!important;gap:4px!important}
+header nav button{font-size:14px!important;min-height:32px!important;padding:5px 9px!important}
+#home{position:relative}
+.visitor-counter{position:absolute;top:8px;left:10px;z-index:4;display:flex;align-items:center;gap:5px;background:#092440;color:white;border:1px solid #ffffff55;border-radius:20px;padding:5px 10px;font-size:12px;direction:rtl}
+#home .hero{padding-top:48px!important}
+#home.poster-mode .visitor-counter{display:flex!important}
+@media(max-width:600px){header .navrow{gap:5px!important}header .brand{font-size:14px!important;gap:4px}header .brandmark{width:25px;height:25px;font-size:14px}header .brand small{font-size:7px}header .lang-switch button{font-size:11px;padding:4px}header .admin-corner{width:27px;height:27px}header nav button{font-size:12px!important;min-height:28px!important;padding:4px 7px!important}}
+</style>
+<script>
+(function(){
+ const label=document.getElementById('visitorLabel'),num=document.getElementById('visitorNumber');
+ function labelLang(){label.textContent=({ps:'کتونکي',fa:'بازدیدکنندگان',en:'Visitors'})[document.documentElement.lang]||'کتونکي';}
+ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',labelLang));labelLang();
+ let id;
+ try{id=localStorage.getItem('sarwan_visitor_id');if(!id){id=crypto.randomUUID();localStorage.setItem('sarwan_visitor_id',id);}}catch(e){return;}
+ fetch('https://enyugqflhacnfhfedkyh.supabase.co/rest/v1/rpc/academy_count_visit',{method:'POST',headers:{apikey:'sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s','Content-Type':'application/json'},body:JSON.stringify({visitor_id:id})})
+ .then(r=>{if(!r.ok)throw Error('counter');return r.json()}).then(n=>{if(typeof n==='number'||typeof n==='string')num.textContent=String(n);}).catch(()=>{num.textContent='–';});
+})();
+</script></body></html>

@@ -164,22 +164,22 @@ async function loadAcademyData(){
  try{
   const r=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/rest/v1/academy_content?id=eq.1&select=data',{headers:{apikey:'sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s'}});
   if(!r.ok) throw Error('Content unavailable');
-  const rows=await r.json(); if(!rows.length)return; const d=rows[0].data;
-  if(d.hero?.banner){const home=document.getElementById('home');home.style.setProperty('--hero-cover','url('+JSON.stringify(d.hero.banner)+')');home.classList.add('custom-cover');}
+  const rows=await r.json(); if(!rows.length)return; const d=rows[0].data || {};
+  if(d.hero?.banner && /^https?:\/\//i.test(d.hero.banner)){const home=document.getElementById('home');home.style.setProperty('--hero-cover','url('+JSON.stringify(d.hero.banner)+')');home.classList.add('custom-cover');}
   if(d.hero){
    const h=document.querySelector('.hero-copy h1'),p=document.querySelector('.hero-copy p');
    if(h&&d.hero.title)h.textContent=d.hero.title;
    if(p&&d.hero.text)p.textContent=d.hero.text;
    const bs=document.querySelectorAll('.hero-actions .btn');
-   if(bs[0]){bs[0].textContent=d.hero.button1||bs[0].textContent;if(d.hero.url1)bs[0].onclick=()=>location.href=d.hero.url1;}
-   if(bs[1]){bs[1].textContent=d.hero.button2||bs[1].textContent;if(d.hero.url2)bs[1].onclick=()=>location.href=d.hero.url2;}
+   if(bs[0]){bs[0].textContent=d.hero.button1||bs[0].textContent;if(d.hero.url1 && /^https?:\/\//i.test(d.hero.url1)){bs[0].removeAttribute('data-go');bs[0].onclick=()=>location.href=d.hero.url1;}}
+   if(bs[1]){bs[1].textContent=d.hero.button2||bs[1].textContent;if(d.hero.url2 && /^https?:\/\//i.test(d.hero.url2)){bs[1].removeAttribute('data-go');bs[1].onclick=()=>location.href=d.hero.url2;}}
    const student=document.querySelector('.student');
-   if(d.hero.image&&student){const im=document.createElement('img');im.alt='د اکاډمۍ انځور';im.src=d.hero.image;im.style='max-width:100%;max-height:360px;object-fit:contain;border-radius:24px';student.replaceChildren(im);}
+   if(d.hero.image&&/^https?:\/\//i.test(d.hero.image)&&student){const im=document.createElement('img');im.alt='د اکاډمۍ انځور';im.src=d.hero.image;im.style='max-width:100%;max-height:360px;object-fit:contain;border-radius:24px';student.replaceChildren(im);}
   }
   const safeUrl=u=>{try{const x=new URL(u,location.href);return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
   const makeCards=(items)=> (items||[]).map(x=>'<article class="card">'+(x.image?'<img alt="" style="width:100%;max-height:220px;object-fit:contain" src="'+esc(safeUrl(x.image))+'">':'')+'<h3>'+esc(x.title||'')+'</h3><p>'+esc(x.description||'')+'</p>'+(x.url?(/\.(mp4|webm|ogg)(\?|$)/i.test(x.url)?'<video controls style="width:100%" src="'+esc(safeUrl(x.url))+'"></video>':'<a href="'+esc(safeUrl(x.url))+'" target="_blank" rel="noopener">نور معلومات ←</a>'):'')+'</article>').join('');
   const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-  ['about','programs','events','contact','register'].forEach(k=>{
+  ['about','programs','events','contact','register','exam','lottery'].forEach(k=>{
     if(d[k]?.length){const panel=document.getElementById(k);panel.querySelectorAll('.notice,.cards').forEach(n=>n.remove());panel.insertAdjacentHTML('beforeend','<div class="cards">'+makeCards(d[k])+'</div>');}
   });
   const courseWrap=document.querySelector('#courseList');
@@ -204,9 +204,9 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 const regdb=supabase.createClient('https://enyugqflhacnfhfedkyh.supabase.co','sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s');
 const contact=document.createElement('div');contact.className='notice';document.querySelector('#contact').append(contact);
 for(const [label,url] of [['matiullahsarwan0@gmail.com','mailto:matiullahsarwan0@gmail.com'],['0779089738','tel:0779089738'],['WhatsApp','https://wa.me/93779089738'],['کابل، افغانستان','']]){let p=document.createElement('p');if(url){let a=document.createElement('a');a.href=url;a.textContent=label;p.append(a)}else p.textContent=label;contact.append(p)}
-const reg=document.createElement('div');reg.className='notice';document.querySelector('#register').append(reg);reg.textContent='د نوملیکنې پروګرامونه لوستل کېږي...';
+document.querySelectorAll('#register > .notice').forEach(n=>n.remove());const reg=document.createElement('div');reg.className='notice';document.querySelector('#register').append(reg);reg.textContent='د نوملیکنې پروګرامونه لوستل کېږي...';
 (async()=>{let {data,error}=await regdb.from('academy_content').select('data').eq('id',1).maybeSingle();reg.replaceChildren();if(error){reg.textContent='اړیکه نشته، بیا هڅه وکړئ.';return}
-for(const [key,v] of Object.entries(data?.data?.sections||{})){const panel=document.getElementById(key);if(!panel||key==='home')continue;const h=panel.querySelector('.panel-head h2'),p=panel.querySelector('.panel-head p');if(h&&v.title)h.textContent=v.title;if(p&&v.text)p.textContent=v.text;if(v.image){let im=document.createElement('img');im.src=v.image;im.style='display:block;max-width:100%;max-height:450px;margin:15px auto';panel.prepend(im)}if(v.video){let video=document.createElement('video');video.src=v.video;video.controls=true;video.style='max-width:100%;display:block;margin:auto';panel.append(video)}}
+for(const [key,v] of Object.entries(data?.data?.sections||{})){const panel=document.getElementById(key);if(!panel||key==='home')continue;const h=panel.querySelector('.panel-head h2'),p=panel.querySelector('.panel-head p');if(h&&v.title)h.textContent=v.title;if(p&&v.text)p.textContent=v.text;if(v.image && /^https?:\/\//i.test(v.image)){let im=document.createElement('img');im.src=v.image;im.style='display:block;max-width:100%;max-height:450px;margin:15px auto';panel.prepend(im)}if(v.video && /^https?:\/\//i.test(v.video)){let video=document.createElement('video');video.src=v.video;video.controls=true;video.style='max-width:100%;display:block;margin:auto';panel.append(video)}}
 let items=data?.data?.enrollments||[];if(!items.length)reg.textContent='اوس مهال نوملیکنه نشته.';
 for(let item of items){let box=document.createElement('section');box.className='regbox';let h=document.createElement('h3');h.textContent=item.title+' | '+item.deadline;box.append(h);reg.append(box);
 let today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kabul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());

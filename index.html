@@ -167,8 +167,8 @@ async function loadAcademyData(){
   if(false && d.hero?.banner){const img=document.createElement('img');img.src=d.hero.banner;img.alt='د اکاډمۍ بینر';img.style.cssText='display:block;width:100%;height:auto;max-height:650px;object-fit:contain';document.querySelector('.hero').after(img);}
   if(d.hero){
    const h=document.querySelector('.hero-copy h1'),p=document.querySelector('.hero-copy p');
-   if(h)h.textContent='د آنلاین امتحانونو او لاټري سیستم جوړول';
-   if(p)p.textContent='د دې اکاډمۍ له لارې تاسو کولی شئ د آنلاین امتحانونو او لاټري سیستمونه ځان ته جوړ کړئ.';
+   if(h)h.textContent=d.hero.title && d.hero.title!=='څاروان اکادیمی' ? d.hero.title : langText[activeLang].title;
+   if(p)p.textContent=d.hero.text || langText[activeLang].desc;
    const bs=document.querySelectorAll('.hero-actions .btn');
    if(bs[0]){bs[0].textContent=d.hero.button1||bs[0].textContent;if(d.hero.url1)bs[0].onclick=()=>location.href=d.hero.url1;}
    if(bs[1]){bs[1].textContent=d.hero.button2||bs[1].textContent;if(d.hero.url2)bs[1].onclick=()=>location.href=d.hero.url2;}

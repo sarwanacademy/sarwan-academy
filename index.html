@@ -145,18 +145,18 @@ nav{gap:4px 10px}nav button{white-space:normal}
 <script>
 
 const langText={
-ps:{home:'کورپاڼه',about:'زموږ په اړه',courses:'کورسونه',exam:'آنلاین امتحان',lottery:'لاټري',pages:'برخې ▾',announcements:'اعلانات',contact:'اړیکې',register:'نوملیکنه',title:'د آنلاین امتحانونو او لاټري سیستم جوړول',desc:'د دې اکاډمۍ له لارې تاسو کولی شئ د آنلاین امتحانونو او لاټري سیستمونه ځان ته جوړ کړئ.',b1:'کورسونه وګورئ',b2:'نوملیکنه وکړئ'},
-fa:{home:'صفحه اصلی',about:'درباره ما',courses:'دوره‌ها',exam:'امتحان آنلاین',lottery:'قرعه‌کشی',pages:'بخش‌ها',announcements:'اعلانات',contact:'تماس',register:'ثبت‌نام',title:'ساخت سیستم امتحان آنلاین و قرعه‌کشی',desc:'از طریق این آکادمی می‌توانید برای خود سیستم امتحان آنلاین و قرعه‌کشی بسازید.',b1:'دیدن دوره‌ها',b2:'ثبت‌نام کنید'},
-en:{home:'Home',about:'About us',courses:'Courses',exam:'Online Exam',lottery:'Lottery',pages:'Sections',announcements:'Announcements',contact:'Contact',register:'Register',title:'Online Exam and Lottery Systems',desc:'Through this academy, you can create your own online exam and lottery systems.',b1:'Explore courses',b2:'Register now'}
+ps:{home:'کورپاڼه',about:'زموږ په اړه',courses:'کورسونه',exam:'آنلاین امتحان',lottery:'لاټري',pages:'برخې ▾',announcements:'اعلانات',contact:'اړیکې',register:'نوملیکنه',title:'د زده کړې غوره آنلاین تعلیمي مرکز!',desc:'د علم، مهارت او روښانه راتلونکي لپاره له څاروان اکاډمۍ سره یوځای شئ. آنلاین امتحانونه، درسي سرچینې او تعلیمي پروګرامونه په یوه ځای کې.',b1:'کورسونه وګورئ',b2:'نوملیکنه وکړئ'},
+fa:{home:'صفحه اصلی',about:'درباره ما',courses:'دوره‌ها',exam:'امتحان آنلاین',lottery:'قرعه‌کشی',pages:'بخش‌ها',announcements:'اعلانات',contact:'تماس',register:'ثبت‌نام',title:'مرکز آنلاین آموزش و یادگیری',desc:'برای دانش، مهارت و آینده‌ای روشن به آکادمی سروان بپیوندید. امتحانات آنلاین، منابع درسی و برنامه‌های آموزشی در یک جا.',b1:'دیدن دوره‌ها',b2:'ثبت‌نام کنید'},
+en:{home:'Home',about:'About us',courses:'Courses',exam:'Online Exam',lottery:'Lottery',pages:'Sections',announcements:'Announcements',contact:'Contact',register:'Register',title:'Your online learning center',desc:'Join Sarwan Academy for online exams, learning resources and educational programs in one place.',b1:'Explore courses',b2:'Register now'}
 };
 langText.ps.programs='پروګرامونه';langText.ps.events='فعالیتونه';langText.fa.programs='برنامه‌ها';langText.fa.events='فعالیت‌ها';langText.en.programs='Programs';langText.en.events='Events';
-let activeLang='ps';
+let activeLang='ps', customHero={};
 function setLang(l){
  activeLang=l;const t=langText[l];document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';
  document.querySelectorAll('[data-lang]').forEach(b=>b.style.background=b.dataset.lang===l?'#d94343':'#ffffff18');
  document.querySelectorAll('nav button[data-page]').forEach(b=>{if(t[b.dataset.page])b.textContent=t[b.dataset.page]});
  const h=document.querySelector('.hero-copy h1'),p=document.querySelector('.hero-copy p'),bs=document.querySelectorAll('.hero-actions .btn');
- h.textContent=t.title;p.textContent=t.desc;bs[0].textContent=t.b1;bs[1].textContent=t.b2;
+ h.textContent=customHero.title||t.title;p.textContent=customHero.text||t.desc;bs[0].textContent=t.b1;bs[1].textContent=t.b2;
  document.querySelector('.hero-copy').style.direction=l==='en'?'ltr':'rtl';
  document.querySelector('.hero-copy').style.textAlign=l==='en'?'left':'right';
 }
@@ -169,12 +169,13 @@ async function loadAcademyData(){
   const rows=await r.json(); if(!rows.length)return; const d=rows[0].data || {};
   if(d.hero?.banner && /^https?:\/\//i.test(d.hero.banner)){const home=document.getElementById('home');home.style.setProperty('--hero-cover','url('+JSON.stringify(d.hero.banner)+')');home.classList.add('custom-cover');}
   if(d.hero){
+   customHero=d.hero;
    const h=document.querySelector('.hero-copy h1'),p=document.querySelector('.hero-copy p');
    if(h&&d.hero.title)h.textContent=d.hero.title;
    if(p&&d.hero.text)p.textContent=d.hero.text;
    const bs=document.querySelectorAll('.hero-actions .btn');
-   if(bs[0]){bs[0].textContent=d.hero.button1||bs[0].textContent;if(d.hero.url1 && /^https?:\/\//i.test(d.hero.url1)){bs[0].removeAttribute('data-go');bs[0].onclick=()=>location.href=d.hero.url1;}}
-   if(bs[1]){bs[1].textContent=d.hero.button2||bs[1].textContent;if(d.hero.url2 && /^https?:\/\//i.test(d.hero.url2)){bs[1].removeAttribute('data-go');bs[1].onclick=()=>location.href=d.hero.url2;}}
+   if(bs[0]){bs[0].textContent=d.hero.button1||langText[activeLang].b1;if(d.hero.url1 && /^https?:\/\//i.test(d.hero.url1)){bs[0].removeAttribute('data-go');bs[0].onclick=()=>location.href=d.hero.url1;}}
+   if(bs[1]){bs[1].textContent=d.hero.button2||langText[activeLang].b2;if(d.hero.url2 && /^https?:\/\//i.test(d.hero.url2)){bs[1].removeAttribute('data-go');bs[1].onclick=()=>location.href=d.hero.url2;}}
    const student=document.querySelector('.student');
    if(d.hero.image&&/^https?:\/\//i.test(d.hero.image)&&student){const im=document.createElement('img');im.alt='د اکاډمۍ انځور';im.decoding='async';im.src=d.hero.image;im.style='max-width:100%;max-height:360px;object-fit:contain;border-radius:24px';student.replaceChildren(im);student.hidden=false;im.onerror=()=>{student.hidden=true;student.replaceChildren();};}
   }

@@ -164,7 +164,7 @@ async function loadAcademyData(){
   const r=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/rest/v1/academy_content?id=eq.1&select=data',{headers:{apikey:'sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s'}});
   if(!r.ok) return;
   const rows=await r.json(); if(!rows.length)return; const d=rows[0].data;
-  if(d.hero?.banner){const img=document.createElement('img');img.src=d.hero.banner;img.alt='د اکاډمۍ بینر';img.style.cssText='display:block;width:100%;height:auto;max-height:650px;object-fit:contain';document.querySelector('.hero').after(img);}
+  if(d.hero?.banner){const home=document.getElementById('home');home.style.setProperty('--hero-cover','url('+JSON.stringify(d.hero.banner)+')');home.classList.add('custom-cover');}
   if(d.hero){
    const h=document.querySelector('.hero-copy h1'),p=document.querySelector('.hero-copy p');
    if(h&&d.hero.title)h.textContent=d.hero.title;
@@ -281,4 +281,7 @@ footer{position:static!important;margin:0!important}
 @media(max-width:560px){#home .hero{padding:18px 12px!important}}
 </style>
 
-</body></html>
+<style id="custom-cover-style">
+#home.custom-cover .hero{background-image:linear-gradient(90deg,rgba(12,35,52,.28),rgba(12,35,52,.58)),var(--hero-cover)!important;background-size:cover!important;background-position:center!important}
+#home.custom-cover .hero-copy h1,#home.custom-cover .hero-copy p{color:white!important;text-shadow:0 1px 4px #0009}
+</style></body></html>

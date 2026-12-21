@@ -164,11 +164,11 @@ async function loadAcademyData(){
   const r=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/rest/v1/academy_content?id=eq.1&select=data',{headers:{apikey:'sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s'}});
   if(!r.ok) return;
   const rows=await r.json(); if(!rows.length)return; const d=rows[0].data;
-  if(false && d.hero?.banner){const img=document.createElement('img');img.src=d.hero.banner;img.alt='د اکاډمۍ بینر';img.style.cssText='display:block;width:100%;height:auto;max-height:650px;object-fit:contain';document.querySelector('.hero').after(img);}
+  if(d.hero?.banner){const img=document.createElement('img');img.src=d.hero.banner;img.alt='د اکاډمۍ بینر';img.style.cssText='display:block;width:100%;height:auto;max-height:650px;object-fit:contain';document.querySelector('.hero').after(img);}
   if(d.hero){
    const h=document.querySelector('.hero-copy h1'),p=document.querySelector('.hero-copy p');
-   if(h)h.textContent=d.hero.title && d.hero.title!=='څاروان اکادیمی' ? d.hero.title : langText[activeLang].title;
-   if(p)p.textContent=d.hero.text || langText[activeLang].desc;
+   if(h&&d.hero.title)h.textContent=d.hero.title;
+   if(p&&d.hero.text)p.textContent=d.hero.text;
    const bs=document.querySelectorAll('.hero-actions .btn');
    if(bs[0]){bs[0].textContent=d.hero.button1||bs[0].textContent;if(d.hero.url1)bs[0].onclick=()=>location.href=d.hero.url1;}
    if(bs[1]){bs[1].textContent=d.hero.button2||bs[1].textContent;if(d.hero.url2)bs[1].onclick=()=>location.href=d.hero.url2;}
@@ -254,13 +254,7 @@ footer{position:static!important;flex-shrink:0;width:100%;margin-top:0}
 .hero{padding:clamp(18px,4vw,48px) 20px!important}
 @media(max-width:700px){.overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.overview-grid strong{font-size:12px!important}.home-overview{padding:10px!important}.hero{gap:12px!important}.student{justify-items:center!important}}
 </style>
-<script>
-(function(){
-const home=document.getElementById('home');
-const applyCover=()=>{const img=home.querySelector('.student img');if(img&&img.src){home.style.setProperty('--cover','url('+JSON.stringify(img.src)+')');home.classList.add('has-cover')}};
-new MutationObserver(applyCover).observe(home.querySelector('.student'),{childList:true,subtree:true,attributes:true,attributeFilter:['src']});applyCover();
-})();
-</script>
+
 <style id="final-home-layout">
 #home .floating,#home .tile{display:none!important}
 #home{padding:0!important;min-height:calc(100vh - 160px)!important;display:none!important}
@@ -286,20 +280,5 @@ main{height:auto!important;min-height:0!important;overflow:visible!important;dis
 footer{position:static!important;margin:0!important}
 @media(max-width:560px){#home .hero{padding:18px 12px!important}}
 </style>
-<style id="advert-design">
-#home{background:#102e4c!important;border-radius:0!important;overflow:hidden!important}
-#home:before{display:none!important}
-#home .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:clamp(20px,5vw,75px)!important;direction:ltr!important;max-width:1200px!important;margin:auto!important;padding:30px 24px 12px!important;min-height:0!important}
-#home .student{display:flex!important;align-items:end!important;justify-content:center!important;min-width:0!important;overflow:hidden!important}
-#home .student img{display:block!important;width:100%!important;max-width:440px!important;height:auto!important;max-height:490px!important;object-fit:cover!important;object-position:top center!important;border-radius:48% 48% 12px 12px!important;border:0!important}
-#home .student-circle{display:none!important}
-#home .hero-copy{color:#fff!important;min-width:0!important}
-#home .hero-copy h1{color:#fff!important;font-size:clamp(25px,4.5vw,58px)!important;line-height:1.35!important}
-#home .hero-copy p{color:#e1ebf5!important;font-size:clamp(15px,1.8vw,21px)!important;line-height:1.9!important}
-#home .hero-copy .eyebrow{color:#ff9b61!important}
-#home .home-overview{background:#f8f0eb!important;padding:14px 12px!important}
-#home .overview-grid button{background:white!important;color:#153650!important;border:1px solid #e3e7eb!important;box-shadow:0 2px 8px #0001!important;padding:12px 5px!important}
-#home .overview-grid strong{color:#153650!important}
-@media(max-width:700px){#home .hero{grid-template-columns:1fr!important;gap:14px!important;padding:16px 16px 22px!important}#home .student img{max-width:230px!important;max-height:260px!important}#home .hero-copy h1{font-size:26px!important}#home .hero-copy p{font-size:15px!important}}
-</style>
+
 </body></html>

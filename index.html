@@ -497,4 +497,11 @@ header nav button:hover,.btn:hover,#homeAppsLink:hover{filter:brightness(1.12);t
 #home.poster-mode #featuredCards:not([hidden]){display:block!important}
 #home.poster-mode #featuredCards[hidden]{display:none!important}
 #home.active:not(.poster-mode) #homeMessageDisplay:not([hidden]){color:#153d72!important;background:#ffffffb8;border-radius:14px}
+</style><style>
+#home.poster-mode.active{display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:auto!important;background:linear-gradient(120deg,#e1efff,#f4e6ff,#fff0cc,#d8f7e9)!important}
+#home.poster-mode.active > #featuredCards:not([hidden]){display:block!important;order:5!important}
+#home.poster-mode.active > #homeAppsLink{display:block!important;order:4!important}
+#home.poster-mode.active > #fullHomePoster{order:2!important}
+#home.poster-mode.active > #homeMessageDisplay{order:1!important}
+header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
 </style></body></html>

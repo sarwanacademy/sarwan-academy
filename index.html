@@ -464,15 +464,16 @@ function renderFeatured(cfg){
  const items=Array.isArray(cfg?.items)?cfg.items:[];root.replaceChildren();root.hidden=!cfg?.enabled||!items.length;if(root.hidden)return;
  const h=document.createElement('h2');h.textContent=cfg.title||'اختیاري';root.append(h);
  const grid=document.createElement('div');grid.className='featured-grid';
- for(const item of items){const card=document.createElement('article');card.className='featured-card';
+ for(const [i,item] of items.entries()){const card=document.createElement('article');card.className='featured-card';
  if(/^https?:\/\//i.test(item.image||'')){const im=document.createElement('img');im.src=item.image;im.alt=item.title||'';im.loading='lazy';card.append(im);}
  const b=document.createElement('div');b.className='fc-body';const t=document.createElement('h3');t.textContent=item.title||'';const p=document.createElement('p');p.textContent=item.text||'';b.append(t,p);card.append(b);
  if(/^https?:\/\//i.test(item.video||'')){
  const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=item.video;v.style='width:100%;max-height:360px;background:#101827';card.append(v);
  const link=document.createElement('a');link.href=item.video;link.target='_blank';link.rel='noopener noreferrer';link.textContent='ویډیو په نوې پاڼه کې وګورئ';link.style='padding:10px;color:#0754ba';card.append(link);
- }if(item.details){const d=document.createElement('details');const sum=document.createElement('summary');sum.textContent='نور معلومات';sum.style='cursor:pointer;color:#0754ba;padding:10px';const body=document.createElement('p');body.textContent=item.details;body.style='white-space:pre-wrap;overflow-wrap:anywhere;padding:10px';d.append(sum,body);card.append(d);}grid.append(card);}
+ }if(item.details){const d=document.createElement('details');const sum=document.createElement('summary');sum.textContent='نور معلومات';sum.style='cursor:pointer;color:#0754ba;padding:10px';const body=document.createElement('p');body.textContent=item.details;body.style='white-space:pre-wrap;overflow-wrap:anywhere;padding:10px';d.id='extra-card-'+i;d.append(sum,body);card.append(d);const more=document.createElement('a');more.href='#extra-card-'+i;more.textContent='د اضافي معلوماتو لینک';more.style='display:block;padding:10px;color:#0754ba';more.onclick=()=>{d.open=true;};card.append(more);if(location.hash==='#extra-card-'+i)d.open=true;}grid.append(card);}
  root.append(grid);
 }
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(/^extra-card-\d+$/.test(id)){const d=document.getElementById(id);if(d){d.open=true;d.scrollIntoView({behavior:'smooth'});}}});
 </script><section id="featuredCards" hidden></section><script>document.getElementById("home").append(document.getElementById("featuredCards"));</script><style id="rainbow-refresh">
 header nav button,.lang-switch button,.admin-corner,.hero-actions .btn,#homeAppsLink,.btn,.content-panel button{
  border:1px solid #ffffff55!important;box-shadow:0 4px 0 #142b5840,0 6px 12px #132d5030!important;color:#fff!important;transition:filter .15s,transform .15s}

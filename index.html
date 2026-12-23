@@ -470,7 +470,7 @@ function renderFeatured(cfg){
  if(/^https?:\/\//i.test(item.video||'')){
  const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=item.video;v.style='width:100%;max-height:360px;background:#101827';card.append(v);
  const link=document.createElement('a');link.href=item.video;link.target='_blank';link.rel='noopener noreferrer';link.textContent='ویډیو په نوې پاڼه کې وګورئ';link.style='padding:10px;color:#0754ba';card.append(link);
- }grid.append(card);}
+ }if(item.details){const d=document.createElement('details');const sum=document.createElement('summary');sum.textContent='نور معلومات';sum.style='cursor:pointer;color:#0754ba;padding:10px';const body=document.createElement('p');body.textContent=item.details;body.style='white-space:pre-wrap;overflow-wrap:anywhere;padding:10px';d.append(sum,body);card.append(d);}grid.append(card);}
  root.append(grid);
 }
 </script><section id="featuredCards" hidden></section><script>document.getElementById("home").append(document.getElementById("featuredCards"));</script><style id="rainbow-refresh">

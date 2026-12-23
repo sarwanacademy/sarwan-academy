@@ -466,7 +466,11 @@ function renderFeatured(cfg){
  const grid=document.createElement('div');grid.className='featured-grid';
  for(const item of items){const card=document.createElement('article');card.className='featured-card';
  if(/^https?:\/\//i.test(item.image||'')){const im=document.createElement('img');im.src=item.image;im.alt=item.title||'';im.loading='lazy';card.append(im);}
- const b=document.createElement('div');b.className='fc-body';const t=document.createElement('h3');t.textContent=item.title||'';const p=document.createElement('p');p.textContent=item.text||'';b.append(t,p);card.append(b);grid.append(card);}
+ const b=document.createElement('div');b.className='fc-body';const t=document.createElement('h3');t.textContent=item.title||'';const p=document.createElement('p');p.textContent=item.text||'';b.append(t,p);card.append(b);
+ if(/^https?:\/\//i.test(item.video||'')){
+ const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=item.video;v.style='width:100%;max-height:360px;background:#101827';card.append(v);
+ const link=document.createElement('a');link.href=item.video;link.target='_blank';link.rel='noopener noreferrer';link.textContent='ویډیو په نوې پاڼه کې وګورئ';link.style='padding:10px;color:#0754ba';card.append(link);
+ }grid.append(card);}
  root.append(grid);
 }
 </script><section id="featuredCards" hidden></section><script>document.getElementById("home").append(document.getElementById("featuredCards"));</script><style id="rainbow-refresh">

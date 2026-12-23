@@ -151,10 +151,11 @@ footer{position:static!important;width:100%}
 <section class="panel content-panel" id="courses"><div class="panel-head"><span class="kicker">COURSES & LEARNING</span><h2>زموږ کورسونه</h2><p>دلته د اکاډمۍ د کورسونو اعلانونه، نومونه او معلومات خپرېږي.</p></div><div class="cards" id="courseList"><article class="card"><h3>کورسونه</h3><p>د کورسونو معلومات به د مدیر له خوا دلته اضافه شي.</p></article></div></section>
 <section class="panel content-panel" id="exam"><div class="panel-head"><span class="kicker">ONLINE EXAM</span><h2>آنلاین امتحانونه</h2><p>د آنلاین ازموینو سیستم ته د ننوتلو لپاره لاندې تڼۍ کېکاږئ.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#2877c7;--tint:#eaf3ff">📝</div><h3>د امتحانونو سیستم</h3><p>ازموینه پیل کړئ او خپلې پایلې وګورئ.</p><a href="https://sarwanacademy.github.io/" target="_blank" rel="noopener">امتحانونو ته داخل شئ ←</a></article></div></section>
 <section class="panel content-panel" id="lottery"><div class="panel-head"><span class="kicker">ONLINE LOTTERY</span><h2>آنلاین لاټري سیستم</h2><p>د لاټري پاڼه خلاصه کړئ او د پایلو ننداره وکړئ.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#d94343;--tint:#fff0ef">🎯</div><h3>د لاټري سیستم</h3><p>د نومونو قرعه‌کشي او پایلې وګورئ.</p><a href="https://sarwanacademy.mooo.com/" target="_blank" rel="noopener">لاټري سیستم خلاص کړئ ←</a></article></div></section>
+<section class="panel content-panel" id="apps"><div class="panel-head"><h2>اپلېکېشنونه</h2><p>د Android اپلېکېشنونه دلته ښکته کړئ.</p></div><div class="cards" id="appList"></div></section>
 <section class="panel content-panel" id="pages"><div class="panel-head"><span class="kicker">ACADEMY SERVICES</span><h2>د اکاډمۍ ټولې برخې</h2><p>د خپلې خوښې برخه انتخاب کړئ.</p></div><div class="cards">
 <article class="card"><div class="icon" style="--accent:#e45b3b;--tint:#fff0e9">📚</div><h3>کتابونه</h3><p>درسي کتابونه او تعلیمي مواد.</p></article>
 <article class="card"><div class="icon" style="--accent:#2779bb;--tint:#eaf4ff">🖼️</div><h3>عکسونه</h3><p>د اکاډمۍ د فعالیتونو انځورونه.</p></article>
-<article class="card"><div class="icon" style="--accent:#25956f;--tint:#e8f8f1">📱</div><h3>اپلېکېشنونه</h3><p>ګټور تعلیمي اپلېکېشنونه.</p></article>
+<article class="card"><div class="icon" style="--accent:#25956f;--tint:#e8f8f1">📱</div><h3>اپلېکېشنونه</h3><p>ګټور تعلیمي اپلېکېشنونه.</p><button class="btn" data-go="apps">اپلېکېشنونه وګورئ</button></article>
 <article class="card"><div class="icon" style="--accent:#8757bd;--tint:#f2eaff">🎬</div><h3>ویډیوګانې</h3><p>ښوونیز درسونه او ویډیوګانې.</p></article>
 </div></section>
 <section class="panel content-panel" id="announcements"><div class="panel-head"><span class="kicker">LATEST NEWS</span><h2>اعلانات او خبرتیاوې</h2><p>د اکاډمۍ تازه خبرونه او مهم معلومات.</p></div><div class="notice">اوس مهال نوی اعلان نشته. نوي اعلانونه به دلته ښکاره شي.</div></section>
@@ -241,10 +242,11 @@ async function loadAcademyData(){
   const courseWrap=document.querySelector('#courseList');
   if(courseWrap){courseWrap.innerHTML=d.courses?.length?makeCards(d.courses):'<article class="card"><h3>اوس مهال کورس نشته</h3><p>نوي کورسونه به د مدیر له خوا دلته خپاره شي.</p></article>';}
   if(d.announcements?.length){const panel=document.getElementById('announcements');panel.querySelectorAll('.notice,.announcement-items').forEach(n=>n.remove());panel.insertAdjacentHTML('beforeend','<div class="cards announcement-items">'+makeCards(d.announcements)+'</div>');}
+  const appList=document.getElementById('appList');if(appList){appList.innerHTML=d.apps?.length?makeCards(d.apps):'<article class="card"><p>اوس مهال اپلېکېشن نشته.</p></article>';} 
   const page=document.querySelector('#pages .cards');
   if(page){
    page.innerHTML='';
-   const groups=[['کتابونه','books','📚'],['اپلېکېشنونه','apps','📱'],['عکسونه','gallery','🖼️'],['ویډیوګانې','videos','🎬']];
+   const groups=[['کتابونه','books','📚'],['عکسونه','gallery','🖼️'],['ویډیوګانې','videos','🎬']];
    groups.forEach(([label,key,ico])=>{const list=d[key]||[];if(list.length){page.insertAdjacentHTML('beforeend','<article class="card"><div class="icon">'+ico+'</div><h3>'+label+'</h3><p>'+list.length+' توکي</p></article>');page.insertAdjacentHTML('beforeend',makeCards(list));}});
    if(!page.children.length)page.innerHTML='<article class="card"><h3>کتابونه، عکسونه او اپلېکېشنونه</h3><p>مواد به د مدیر له خوا دلته اضافه شي.</p></article>';
   }

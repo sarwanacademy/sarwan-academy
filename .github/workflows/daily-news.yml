@@ -70,6 +70,35 @@ jobs:
                   parser=Meta(); parser.feed(page)
                   return parser.image
               except Exception: return ''
+          def summary_for(item):
+              from html.parser import HTMLParser
+              from html import unescape
+              class Extract(HTMLParser):
+                  def __init__(self):
+                      super().__init__(); self.desc=''; self.parts=[]; self.inp=False
+                  def handle_starttag(self,tag,attrs):
+                      a=dict(attrs)
+                      if tag=='meta' and (a.get('property','').lower()=='og:description' or a.get('name','').lower()=='description'):
+                          v=a.get('content','').strip()
+                          if len(v)>len(self.desc): self.desc=v
+                      if tag=='p': self.inp=True
+                  def handle_endtag(self,tag):
+                      if tag=='p': self.inp=False
+                  def handle_data(self,data):
+                      if self.inp: self.parts.append(data.strip())
+              try:
+                  req=urllib.request.Request(item['url'],headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=10) as response:
+                      page=response.read(500000).decode('utf-8','replace')
+                  parser=Extract(); parser.feed(page)
+                  desc=unescape(parser.desc).strip()
+                  if len(desc)<60:
+                      desc=' '.join(p for p in parser.parts if len(p)>65)[:650]
+                  if len(desc)<40 or desc.lower().strip()==item['title'].lower().strip(): return ''
+                  # Translate a short source excerpt, not an invented account.
+                  return translate(desc[:550])[:700]
+              except Exception as e:
+                  print('Summary unavailable',e); return ''
           out=[]; seen=set()
           for category,label,limit,query in groups:
               candidates=[]
@@ -123,7 +152,7 @@ jobs:
                   seen.add(key)
                   if not item['image']:
                       item['image']=article_image(item['url'])
-                  item.update(title=title,country=('نړیوال' if category in ('health','economy_world') else 'افغانستان'),category=category,categoryLabel=label)
+                  item['summary']=summary_for(item)\n                  item.update(title=title,country=('نړیوال' if category in ('health','economy_world') else 'افغانستان'),category=category,categoryLabel=label)
                   out.append(item);count+=1
                   if count>=limit: break
           print('News counts:', {c:sum(1 for x in out if x['category']==c) for c,_,_,_ in groups})

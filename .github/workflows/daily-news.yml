@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install news link decoder
+        run: pip install googlenewsdecoder
       - name: Fetch news
         run: |
           python3 - <<'PY'
@@ -70,6 +72,15 @@ jobs:
                   parser=Meta(); parser.feed(page)
                   return parser.image
               except Exception: return ''
+          def resolve(url):
+              if 'news.google.com/rss/articles/' not in url: return url
+              try:
+                  from googlenewsdecoder import gnewsdecoder
+                  result=gnewsdecoder(url,interval=1)
+                  if result.get('status') and result.get('decoded_url','').startswith('https://'):
+                      return result['decoded_url']
+              except Exception as e: print('Decode failed',e)
+              return url
           def summary_for(item):
               from html.parser import HTMLParser
               from html import unescape
@@ -152,7 +163,8 @@ jobs:
                   seen.add(key)
                   if not item['image']:
                       item['image']=article_image(item['url'])
-                  item['summary']=summary_for(item)\n                  item.update(title=title,country=('نړیوال' if category in ('health','economy_world') else 'افغانستان'),category=category,categoryLabel=label)
+                  item['url']=resolve(item['url'])
+                  item['summary']=summary_for(item)\n                  item.update(title=title,country=('نړیوال' if category in ('health','economy_world','ai') else 'افغانستان'),category=category,categoryLabel=label)
                   out.append(item);count+=1
                   if count>=limit: break
           print('News counts:', {c:sum(1 for x in out if x['category']==c) for c,_,_,_ in groups})

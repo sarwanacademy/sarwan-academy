@@ -168,6 +168,30 @@ header .navrow>.visitor-counter{order:1!important;position:static!important;alig
 <div class="student" hidden></div>
 <div class="hero-copy"><span class="eyebrow">SARWAN ACADEMY</span><h1>د زده کړې غوره آنلاین تعلیمي مرکز!</h1><p>د علم، مهارت او روښانه راتلونکي لپاره له څاروان اکاډمۍ سره یوځای شئ. آنلاین امتحانونه، درسي سرچینې او تعلیمي پروګرامونه په یوه ځای کې.</p><div class="hero-actions"><button class="btn" data-go="courses">کورسونه وګورئ</button><button class="btn light" data-go="register">نوملیکنه وکړئ</button></div></div>
 </div>
+<section id="dailyNews" style="margin:20px 0;padding:16px;border-radius:16px;background:#fff;color:#17324d">
+<h2 style="margin:0 0 8px">📰 د افغانستان او پاکستان ورځني خبرونه</h2>
+<p id="newsUpdated" style="font-size:13px;color:#586879">خبرونه بارېږي...</p>
+<div id="newsCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px"></div>
+</section>
+<script>
+(async function(){
+ const box=document.getElementById('newsCards'), status=document.getElementById('newsUpdated');
+ try{
+  const r=await fetch('https://raw.githubusercontent.com/sarwanacademy/sarwan-academy/main/daily-news.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw Error('feed');
+  const data=await r.json();
+  for(const n of (data.items||[]).slice(0,5)){
+   if(!/^https:\/\//.test(n.url))continue;
+   const a=document.createElement('a');a.href=n.url;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;padding:16px;border:1px solid #d9e5e2;border-radius:12px;background:#f3f8f6;color:#17324d;text-decoration:none';
+   const tag=document.createElement('small');tag.textContent=n.country;tag.style.cssText='color:#08745b;font-weight:bold';a.append(tag);
+   const h=document.createElement('h3');h.textContent=n.title;h.style.cssText='font-size:17px;line-height:1.6';a.append(h);
+   const d=document.createElement('small');d.textContent=n.date||'';a.append(d);
+   box.append(a);
+  }
+  status.textContent='وروستی تازه کېدل: '+new Date(data.updated).toLocaleString();
+ }catch(e){status.textContent='خبرونه اوس نه شي بارېدای. وروسته بیا هڅه وکړئ.';}
+})();
+</script>
 <div id="homeMessageDisplay" hidden></div><button type="button" id="homeAppsLink" data-go="apps">📱 اپلېکېشنونه وګورئ</button><section id="homeHighlights" class="home-highlights" hidden aria-label="تازه معلومات"></section>
 </section>
 <section class="panel content-panel" id="about"><div class="panel-head"><span class="kicker">ABOUT US</span><h2>زموږ په اړه</h2><p>د پوهې، زده کړې او پرمختګ لپاره ستاسو ملګرې اکاډمي.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#f36c35;--tint:#fff0e9">🏫</div><h3>زموږ موخه</h3><p>زده کوونکو ته د زده کړې اسانه او ګټور فرصتونه برابرول.</p></article></div></section>

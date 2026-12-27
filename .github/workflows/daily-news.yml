@@ -164,7 +164,8 @@ jobs:
                   if not item['image']:
                       item['image']=article_image(item['url'])
                   item['url']=resolve(item['url'])
-                  item['summary']=summary_for(item)\n                  item.update(title=title,country=('نړیوال' if category in ('health','economy_world','ai') else 'افغانستان'),category=category,categoryLabel=label)
+                  item['summary']=summary_for(item)
+                  item.update(title=title,country=('نړیوال' if category in ('health','economy_world','ai') else 'افغانستان'),category=category,categoryLabel=label)
                   out.append(item);count+=1
                   if count>=limit: break
           print('News counts:', {c:sum(1 for x in out if x['category']==c) for c,_,_,_ in groups})

@@ -58,6 +58,11 @@ jobs:
                                       u=node.get('url','')
                                       if u.startswith('https://') and (node.tag.split('}')[-1]=='thumbnail' or node.get('type','').startswith('image/')):
                                           image=u;break
+                              if not image:
+                                  from html import unescape
+                                  desc=unescape(item.findtext('description',''))
+                                  m=re.search(r'<img[^>]+src=["\'](https://[^"\']+)["\']',desc,re.I)
+                                  if m: image=m.group(1)
                               candidates.append({'title':title,'url':link,'date':item.findtext('pubDate',''),'source':source,'image':image})
                   except Exception as e: print(category,e)
               candidates.sort(key=stamp,reverse=True)

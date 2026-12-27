@@ -208,4 +208,30 @@ $('akImport').onclick=async()=>{
 };
 window.loadAssistantKnowledge=loadAssistantKnowledge;
 })();
+</script><section id="fixedQA" class="hidden"><details open><summary>د مرستیال ټاکلې پوښتنې او ځوابونه</summary><div class="fold-body">
+<p>لومړی پوښتنه او لاندې یې هغه ځواب ولیکئ چې مرستیال یې باید هماغسې ورکړي.</p>
+<label>۱. پوښتنه</label><input id="qaQ" placeholder="لکه: څنګه انلاین امتحان ورکړم؟">
+<label>۲. ټاکلی ځواب</label><textarea id="qaA" rows="9" placeholder="دلته خپل بشپړ ځواب ولیکئ"></textarea>
+<button type="button" id="qaSave">پوښتنه او ځواب وساته</button><button type="button" id="qaCancel">لغوه کړه</button><div id="qaStatus" role="status"></div>
+<hr><h3>ثبت شوې پوښتنې او ځوابونه</h3><div id="qaList"></div></div></details></section>
+<script>
+(function(){
+const el=id=>document.getElementById(id);let editId=null;
+function reset(){editId=null;el('qaQ').value='';el('qaA').value='';}
+async function load(){
+ const sec=el('fixedQA');if(sec.parentElement!==el('editor'))el('editor').append(sec);sec.classList.remove('hidden');
+ const r=await db.from('assistant_knowledge').select('id,title,content').eq('category','ټاکلي ځوابونه').order('updated_at',{ascending:false});
+ if(r.error)throw r.error;
+ const list=el('qaList');list.replaceChildren();
+ for(const row of r.data||[]){const box=document.createElement('div');box.className='item';const q=document.createElement('strong');q.textContent=row.title;const a=document.createElement('p');a.textContent=row.content;a.style.whiteSpace='pre-wrap';
+ const edit=document.createElement('button');edit.type='button';edit.textContent='بدلول';edit.onclick=()=>{editId=row.id;el('qaQ').value=row.title;el('qaA').value=row.content;el('qaQ').focus();};
+ const del=document.createElement('button');del.type='button';del.textContent='حذف';del.onclick=async()=>{if(!confirm('دا پوښتنه حذف شي؟'))return;try{const x=await db.from('assistant_knowledge').delete().eq('id',row.id);if(x.error)throw x.error;await load();}catch(e){el('qaStatus').textContent=e.message||String(e);}};
+ box.append(q,a,edit,del);list.append(box);}
+}
+el('qaSave').onclick=async()=>{const title=el('qaQ').value.trim(),content=el('qaA').value.trim();if(!title||!content){el('qaStatus').textContent='پوښتنه او ځواب دواړه ولیکئ.';return;}
+try{const p={title,content,category:'ټاکلي ځوابونه',source_name:'د مدیر ټاکلی ځواب',updated_at:new Date().toISOString()};const r=editId?await db.from('assistant_knowledge').update(p).eq('id',editId):await db.from('assistant_knowledge').insert(p);if(r.error)throw r.error;reset();await load();el('qaStatus').textContent='پوښتنه او ځواب ثبت شول.';}catch(e){el('qaStatus').textContent=e.message||String(e);}};
+el('qaCancel').onclick=reset;
+const previous=window.loadAssistantKnowledge;
+window.loadAssistantKnowledge=async function(){if(previous)await previous();await load();};
+})();
 </script></body></html>

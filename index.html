@@ -197,7 +197,7 @@ main > #dailyNews #newsCards{display:grid!important;grid-template-columns:repeat
 (async function(){
  const box=document.getElementById('newsCards'),status=document.getElementById('newsUpdated');
  const blocked=/hashte?\s*sobh|8\s*am|afghanistan\s*international|afintl|هشت\s*صبح|افغانستان\s*انترنشنال|افغانستان\s*اینترنشنال/i;
- const icons={health:'✚',economy_af:'↗',economy_world:'↗',discoveries:'🔬',domestic:'📰'};
+ const icons={ai:'🤖',health:'✚',economy_af:'↗',economy_world:'↗',discoveries:'🔬',domestic:'📰'};
  function fallback(cat){
   const symbol=icons[cat]||'📰';
   const svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320"><defs><linearGradient id="g"><stop stop-color="#164b70"/><stop offset="1" stop-color="#159a88"/></linearGradient></defs><rect width="600" height="320" fill="url(#g)"/><circle cx="510" cy="30" r="150" fill="#ffffff" opacity=".08"/><circle cx="70" cy="300" r="110" fill="#ffffff" opacity=".09"/><text x="300" y="205" text-anchor="middle" font-size="100" fill="white">'+symbol+'</text></svg>';
@@ -210,7 +210,7 @@ main > #dailyNews #newsCards{display:grid!important;grid-template-columns:repeat
   if(!items.length)throw Error('empty');box.replaceChildren();
   for(const n of items){
    const a=document.createElement('a');a.className='news-card';a.href=n.url;a.target='_blank';a.rel='noopener noreferrer';
-   const img=document.createElement('img');img.className='news-photo';img.alt='د خبر انځور';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=/^https:\/\//.test(n.image||'')?n.image:'./news-images/'+(['health','economy_af','economy_world','discoveries','domestic'].includes(n.category)?n.category:'domestic')+'.jpg';img.onerror=()=>{img.onerror=null;img.src=fallback(n.category)};a.append(img);
+   const img=document.createElement('img');img.className='news-photo';img.alt='د خبر انځور';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=/^https:\/\//.test(n.image||'')?n.image:'./news-images/'+(['ai','health','economy_af','economy_world','discoveries','domestic'].includes(n.category)?n.category:'domestic')+'.jpg';img.onerror=()=>{img.onerror=null;img.src=fallback(n.category)};a.append(img);
    const body=document.createElement('div');body.className='news-body';
    const tag=document.createElement('span');tag.className='news-tag';tag.textContent=n.categoryLabel||n.country||'خبرونه';body.append(tag);
    const h=document.createElement('h3');h.textContent=n.title;body.append(h);

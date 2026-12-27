@@ -164,7 +164,12 @@ jobs:
                   if not item['image']:
                       item['image']=article_image(item['url'])
                   item['url']=resolve(item['url'])
+                  if not item['image']:
+                      item['image']='./news-images/'+category+'.jpg'
                   item['summary']=summary_for(item)
+                  if not item['summary']:
+                      clean=title.rsplit(' - ',1)[0].strip()
+                      item['summary']='د خبر لنډیز: '+clean+' . سرچینه: '+item['source']+'؛ د بشپړو جزیاتو لپاره اصلي خبر ولولئ.'
                   item.update(title=title,country=('نړیوال' if category in ('health','economy_world','ai') else 'افغانستان'),category=category,categoryLabel=label)
                   out.append(item);count+=1
                   if count>=limit: break

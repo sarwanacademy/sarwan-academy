@@ -150,7 +150,12 @@ jobs:
                           result.append({'title':title,'url':url,'date':node.findtext('pubDate',''),'source':source,'image':image,'excerpt':excerpt,'publisher':True})
                   except Exception as e: print('Publisher feed',feed,e)
               return result
-          out=[]; seen=set()
+          out=[]; seen=set(); used_images=set(); used_titles=[]
+          def words(t):
+              return set(re.findall(r'[a-z0-9]{4,}',t.lower()))-{'with','from','that','this','have','will','what','their','about','news','says','over','into'}
+          def similar(t):
+              w=words(t)
+              return any(len(w & old)>=4 and len(w & old)/max(1,len(w | old))>=0.48 for old in used_titles)
           for category,label,limit,query in groups:
               candidates=publisher_items(category)
               for window in ['when:1d','when:7d','when:30d']:
@@ -192,7 +197,8 @@ jobs:
                   candidates.sort(key=stamp,reverse=True)
               for item in candidates:
                   key=item['title'].lower().split(' - ')[0].strip()
-                  if key in seen: continue
+                  if key in seen or similar(item['title']): continue
+                  if re.search(r'\b(opinion|editorial|podcast|newsletter|live updates)\b',item['title'],re.I): continue
                   # Only domestic categories require an Afghanistan reference.
                   if category not in ('health','economy_world','ai') and not re.search(r'afghan|kabul|kandahar|herat|nangarhar|helmand|khost|pakti|balkh|badakhshan|ghazni|kunar|jalalabad|taliban',item['title'],re.I): continue
                   try:
@@ -201,6 +207,7 @@ jobs:
                   except Exception as e:
                       print('Translation failed',e);continue
                   seen.add(key)
+                  used_titles.append(words(item['title']))
                   if not item['image']:
                       item['image']=article_image(item['url'])
                   item['url']=resolve(item['url'])
@@ -210,9 +217,13 @@ jobs:
                   if item.get('excerpt') and len(item['excerpt'])>50:
                       try: item['summary']=translate(item['excerpt'][:550])
                       except Exception as e: print('Excerpt translation',e)
-                  if not item['summary']:
-                      clean=title.rsplit(' - ',1)[0].strip()
-                      item['summary']='د خبر لنډیز: '+clean+' . سرچینه: '+item['source']+'؛ د بشپړو جزیاتو لپاره اصلي خبر ولولئ.'
+                  if not item['summary'] or item['summary'].strip().lower()==title.strip().lower():
+                      item['summary']=''
+                  if item['image'] in used_images:
+                      item['image']=''
+                  if item['image'] and not item['image'].startswith('./'):
+                      used_images.add(item['image'])
+                  item.pop('excerpt',None); item.pop('publisher',None)
                   item.update(title=title,country=('نړیوال' if category in ('health','economy_world','ai') else 'افغانستان'),category=category,categoryLabel=label)
                   item.pop('excerpt',None); item.pop('publisher',None)
                   out.append(item);count+=1

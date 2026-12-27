@@ -40,7 +40,7 @@ async function enter(){const {data:u,error}=await db.auth.getUser();if(error||!u
 const r=await db.rpc('is_academy_admin');if(r.error||!r.data){msg('د مدیر اجازه نشته.');return}
 const q=await db.from('academy_content').select('data').eq('id',1).maybeSingle();if(q.error){fail(q.error);return}if(q.data?.data)data=q.data.data;loadFeatured();data.hero ||= {};keys.forEach(k=>data[k] ||= []);$('visitorCounterOn').checked=data.visitorSettings?.enabled!==false;$('voiceAgentOn').checked=data.voiceAgentSettings?.enabled!==false;
 $('banner').value=data.hero.banner||'';const h=data.hero;for(const [id,k] of Object.entries({title:'title',desc:'text',image:'image',b1:'button1',u1:'url1',b2:'button2',u2:'url2'}))$(id).value=h[k]||'';
-$('lotteryScreenOn').checked=!!data.lotteryScreen?.enabled;$('lotteryScreenUrl').value=data.lotteryScreen?.url||'https://sarwanacademy.mooo.com/';$('homeMessage').value=data.homeMessage||'';initSections();$('posterOn').checked=!!data.homePoster?.enabled;$('posterUrl').value=data.homePoster?.image||'';posterPreview();$('login').classList.add('hidden');$('editor').classList.remove('hidden');$('pass').value='';render();msg('مدیر پینل خلاص شو.');}
+$('lotteryScreenOn').checked=!!data.lotteryScreen?.enabled;$('lotteryScreenUrl').value=data.lotteryScreen?.url||'https://sarwanacademy.mooo.com/';$('homeMessage').value=data.homeMessage||'';initSections();$('posterOn').checked=!!data.homePoster?.enabled;$('posterUrl').value=data.homePoster?.image||'';posterPreview();$('login').classList.add('hidden');$('editor').classList.remove('hidden');$('pass').value='';render();await loadAssistantKnowledge();msg('مدیر پینل خلاص شو.');}
 function email(){return $('email').value.trim().toLowerCase()}
 $('signin').onclick=async()=>{try{let r=await db.auth.signInWithPassword({email:email(),password:$('pass').value});if(r.error)throw r.error;await enter()}catch(e){fail(e)}};
 $('reset').onclick=async()=>{let r=await db.auth.resetPasswordForEmail(email(),{redirectTo:location.href.split('#')[0]});if(r.error)fail(r.error);else msg('که حساب موجود وي، د پاسورډ لینک به ایمیل ته راشي.');};
@@ -112,4 +112,98 @@ $('fcVideoClear').onclick=()=>{$('fcVideo').value='';$('fcVideoFile').value='';m
 </script><script>$('logoutTop').onclick=()=>$('logout').click();</script><script>
 function clearLoginFields(){if(!$('login').classList.contains('hidden')){$('email').value='';$('pass').value='';}}
 clearLoginFields();window.addEventListener('pageshow',clearLoginFields);
+</script>
+<section id="assistantKnowledgeAdmin"><details open><summary>د غږیز مرستیال پټه معلوماتي زېرمه</summary><div class="fold-body">
+<p><strong>دا معلومات په عامه وېب‌پاڼه کې نه ښکاري.</strong> یوازې مدیر یې لیدلی او بدلولی شي. غږیز مرستیال به د لیدونکو پوښتنو ته د همدې معلوماتو پر بنسټ ځواب ورکوي.</p>
+<label>د معلوماتو سرلیک یا د کورس نوم</label><input id="akTitle" placeholder="لکه: د انګلیسي ژبې درې میاشتنی کورس">
+<label>ډول یا کتګوري</label><input id="akCategory" placeholder="لکه: کورسونه، فیسونه، شرایط، درسونه" value="کورسونه">
+<label>بشپړ معلومات</label><textarea id="akContent" rows="8" placeholder="د کورس موده، موخې، شرایط، فیس، د نوملیکنې طریقه او نور معلومات دلته ولیکئ..."></textarea>
+<button type="button" id="akSave">معلومات وساته</button><button type="button" id="akCancel" class="del">بدلون لغوه کړه</button>
+<hr><h3>له Excel څخه معلومات واردول</h3>
+<p>د Excel په لومړي قطار کې دا سرلیکونه وکاروئ: <b>عنوان، ډول، معلومات</b> یا <b>Title, Category, Content</b>. هر قطار به جلا معلوماتي ریکارډ شي. د XLSX، XLS او CSV فایلونو ملاتړ کېږي.</p>
+<input id="akExcelFile" type="file" accept=".xlsx,.xls,.csv">
+<button type="button" id="akImport">Excel معلومات وارد کړه</button><span id="akImportStatus"></span>
+<hr><h3>ثبت شوي پټ معلومات</h3><button type="button" id="akRefresh">لېست تازه کړه</button><span id="akCount"></span><div id="akList"></div>
+</div></details></section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let rows=[],editingId=null;
+function akMsg(t){$('akImportStatus').textContent=t;}
+function renderAK(){
+ const list=$('akList');list.replaceChildren();
+ $('akCount').textContent=' ثبت شوي معلومات: '+rows.length;
+ rows.forEach(row=>{
+  const box=document.createElement('div');box.className='item';
+  const h=document.createElement('strong');h.textContent=(row.title||'بې سرلیکه')+' ('+(row.category||'عمومي')+')';
+  const p=document.createElement('p');p.textContent=(row.content||'').slice(0,240)+(String(row.content||'').length>240?'…':'');
+  const edit=document.createElement('button');edit.type='button';edit.textContent='بدلول';
+  edit.onclick=()=>{editingId=row.id;$('akTitle').value=row.title||'';$('akCategory').value=row.category||'';$('akContent').value=row.content||'';$('akSave').textContent='بدلونونه وساته';$('akTitle').focus();};
+  const del=document.createElement('button');del.type='button';del.className='del';del.textContent='حذف';
+  del.onclick=async()=>{if(!confirm('دا پټ معلومات حذف شي؟'))return;try{const r=await db.from('assistant_knowledge').delete().eq('id',row.id);if(r.error)throw r.error;await loadAssistantKnowledge();msg('پټ معلومات حذف شول.');}catch(e){fail(e)}};
+  box.append(h,p,edit,del);list.append(box);
+ });
+}
+async function loadAssistantKnowledge(){
+ const r=await db.from('assistant_knowledge').select('id,title,category,content,source_name,updated_at').order('updated_at',{ascending:false}).limit(1000);
+ if(r.error)throw r.error;rows=r.data||[];renderAK();
+}
+function resetAK(){editingId=null;$('akTitle').value='';$('akCategory').value='کورسونه';$('akContent').value='';$('akSave').textContent='معلومات وساته';}
+$('akSave').onclick=async()=>{
+ const title=$('akTitle').value.trim(),category=$('akCategory').value.trim()||'عمومي',content=$('akContent').value.trim();
+ if(!title||!content)return msg('د معلوماتو سرلیک او بشپړ متن ولیکئ.');
+ try{
+  const payload={title,category,content,source_name:'د مدیر له خوا لیکل شوي',updated_at:new Date().toISOString()};
+  const r=editingId?await db.from('assistant_knowledge').update(payload).eq('id',editingId):await db.from('assistant_knowledge').insert(payload);
+  if(r.error)throw r.error;resetAK();await loadAssistantKnowledge();msg('معلومات په پټه زېرمه کې وساتل شول. په عامه وېب‌پاڼه کې نه ښکاري.'); 
+ }catch(e){fail(e)}
+};
+$('akCancel').onclick=resetAK;
+$('akRefresh').onclick=async()=>{try{await loadAssistantKnowledge();msg('د پټو معلوماتو لېست تازه شو.')}catch(e){fail(e)}};
+function norm(v){return String(v??'').trim().toLowerCase();}
+$('akImport').onclick=async()=>{
+ const file=$('akExcelFile').files[0];if(!file)return msg('لومړی Excel یا CSV فایل وټاکئ.');
+ if(!window.XLSX)return msg('د Excel لوستلو کتابتون نه دی پورته شوی. پاڼه تازه کړئ.');
+ const b=$('akImport');b.disabled=true;akMsg('فایل لوستل کېږي...');
+ try{
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),sheet=wb.Sheets[wb.SheetNames[0]];
+  const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:false});
+  if(!matrix.length)throw Error('په فایل کې معلومات نشته.');
+  const header=matrix[0].map(norm);
+  const titleKeys=['عنوان','سرلیک','title','course','کورس','name','نوم'];
+  const catKeys=['ډول','کتګوري','category','type','د معلوماتو ډول'];
+  const bodyKeys=['معلومات','تشریح','تفصیل','content','description','details','متن','موضوع','وضاحت'];
+  const findIndex=keys=>header.findIndex(x=>keys.some(k=>x===k||x.includes(k)));
+  let ti=findIndex(titleKeys),ci=findIndex(catKeys),bi=findIndex(bodyKeys);
+  const hasHeader=ti>=0||ci>=0||bi>=0;
+  const sourceRows=hasHeader?matrix.slice(1):matrix;
+  const records=[];
+  sourceRows.forEach((r,i)=>{
+   const cells=r.map(x=>String(x??'').trim());
+   if(!cells.some(Boolean))return;
+   let title,category,content;
+   if(hasHeader){
+    title=ti>=0?cells[ti]:'';category=ci>=0?cells[ci]:'عمومي';
+    content=bi>=0?cells[bi]:cells.filter((v,j)=>j!==ti&&j!==ci&&v).join(' | ');
+    if(!title)title='Excel معلومات '+(i+1);
+   }else{
+    title=cells[0]||'Excel معلومات '+(i+1);category='عمومي';content=cells.slice(1).filter(Boolean).join(' | ');
+   }
+   if(!content)content=cells.filter(Boolean).join(' | ');
+   if(title&&content)records.push({title,category:category||'عمومي',content,source_name:file.name});
+  });
+  if(!records.length)throw Error('د واردولو وړ قطارونه ونه موندل شول. د عنوان او معلوماتو کالمونه وګورئ.');
+  if(records.length>1000)throw Error('په یو ځل تر ۱۰۰۰ قطارونو پورې واردولای شئ. فایل په څو برخو ووېشئ.');
+  for(let i=0;i<records.length;i+=100){
+   const part=records.slice(i,i+100);
+   const r=await db.from('assistant_knowledge').insert(part);
+   if(r.error)throw r.error;
+   akMsg('وارد شوي قطارونه: '+Math.min(i+100,records.length)+' / '+records.length);
+  }
+  $('akExcelFile').value='';await loadAssistantKnowledge();msg(records.length+' معلومات له Excel څخه په پټه زېرمه کې ثبت شول.');akMsg('واردول بشپړ شول.');
+ }catch(e){fail(e);akMsg('واردول ناکام شول: '+(e.message||e));}
+ finally{b.disabled=false;}
+};
+window.loadAssistantKnowledge=loadAssistantKnowledge;
+})();
 </script></body></html>

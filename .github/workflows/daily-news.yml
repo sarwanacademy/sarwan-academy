@@ -19,8 +19,9 @@ jobs:
           import urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, datetime, re
           from email.utils import parsedate_to_datetime
           groups=[
-              ('health','افغانستان: روغتیا',3,'Afghanistan health hospitals medicine'),
-              ('economy','افغانستان: اقتصاد',3,'Afghanistan economy business trade'),
+              ('health','نړیواله روغتیا او نوې موندنې',3,'medical research new discovery treatment health study'),
+              ('economy_af','د افغانستان اقتصاد',1,'Afghanistan economy business trade'),
+              ('economy_world','نړیوال اقتصاد',2,'global economy world markets trade inflation'),
               ('discoveries','افغانستان: نوې موندنې',3,'Afghanistan scientific research discoveries archaeology'),
               ('domestic','د افغانستان داخلي خبرونه',11,'Afghanistan local news provinces')
           ]
@@ -53,15 +54,15 @@ jobs:
               for item in candidates:
                   key=item['title'].lower().split(' - ')[0].strip()
                   if key in seen: continue
-                  # Require Afghanistan-related coverage; exclude clearly foreign-only stories.
-                  if not re.search(r'afghan|kabul|kandahar|herat|nangarhar|helmand|khost|pakti|balkh|badakhshan|ghazni|kunar|jalalabad|taliban',item['title'],re.I): continue
+                  # Only domestic categories require an Afghanistan reference.
+                  if category not in ('health','economy_world') and not re.search(r'afghan|kabul|kandahar|herat|nangarhar|helmand|khost|pakti|balkh|badakhshan|ghazni|kunar|jalalabad|taliban',item['title'],re.I): continue
                   try:
                       title=translate(item['title'])
                       if not title or not any('\\u0600' <= ch <= '\\u06ff' for ch in title): continue
                   except Exception as e:
                       print('Translation failed',e);continue
                   seen.add(key)
-                  item.update(title=title,country='افغانستان',category=category,categoryLabel=label)
+                  item.update(title=title,country=('نړیوال' if category in ('health','economy_world') else 'افغانستان'),category=category,categoryLabel=label)
                   out.append(item);count+=1
                   if count>=limit: break
           if out:

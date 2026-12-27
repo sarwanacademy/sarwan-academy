@@ -158,6 +158,10 @@ header .navrow>.visitor-counter{order:1!important;position:static!important;alig
 #home.poster-mode.active > #dailyNews{display:block!important;order:3!important;flex-shrink:0}
 #home.active #dailyNews{display:block!important;order:3!important;flex-shrink:0;color:#17324d!important;direction:rtl}
 #home.active{overflow-y:auto!important}
+</style><style id="news-visibility-fix">
+main > #dailyNews{display:none!important;direction:rtl;text-align:right;position:relative;z-index:2;margin:12px auto 24px!important;width:calc(100% - 24px);max-width:1200px;box-sizing:border-box}
+main > #home.active ~ #dailyNews{display:block!important}
+main > #dailyNews #newsCards{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}
 </style></head>
 <body>
 <div class="top"><span><a href="tel:0779089738" style="color:inherit;text-decoration:none">☎ 0779089738</a>　 <a href="mailto:matiullahsarwan0@gmail.com" style="color:inherit;text-decoration:none">✉ matiullahsarwan0@gmail.com</a>　⌖ Afghanistan</span><span class="social">f　◎　▶　♪　⌕</span></div>
@@ -172,6 +176,8 @@ header .navrow>.visitor-counter{order:1!important;position:static!important;alig
 <div class="student" hidden></div>
 <div class="hero-copy"><span class="eyebrow">SARWAN ACADEMY</span><h1>د زده کړې غوره آنلاین تعلیمي مرکز!</h1><p>د علم، مهارت او روښانه راتلونکي لپاره له څاروان اکاډمۍ سره یوځای شئ. آنلاین امتحانونه، درسي سرچینې او تعلیمي پروګرامونه په یوه ځای کې.</p><div class="hero-actions"><button class="btn" data-go="courses">کورسونه وګورئ</button><button class="btn light" data-go="register">نوملیکنه وکړئ</button></div></div>
 </div>
+<div id="homeMessageDisplay" hidden></div><button type="button" id="homeAppsLink" data-go="apps">📱 اپلېکېشنونه وګورئ</button><section id="homeHighlights" class="home-highlights" hidden aria-label="تازه معلومات"></section>
+</section>
 <section id="dailyNews" style="margin:20px 0;padding:16px;border-radius:16px;background:#fff;color:#17324d">
 <h2 style="margin:0 0 8px">📰 د افغانستان او پاکستان ورځني خبرونه</h2>
 <p id="newsUpdated" style="font-size:13px;color:#586879">خبرونه بارېږي...</p>
@@ -195,11 +201,9 @@ header .navrow>.visitor-counter{order:1!important;position:static!important;alig
    box.append(a);
   }
   status.textContent='وروستی تازه کېدل: '+new Date(data.updated).toLocaleString();
- }catch(e){status.textContent='خبرونه اوس نه شي بارېدای. وروسته بیا هڅه وکړئ.';}
+ }catch(e){status.textContent='وروستي ثبت شوي خبرونه';}
 })();
 </script>
-<div id="homeMessageDisplay" hidden></div><button type="button" id="homeAppsLink" data-go="apps">📱 اپلېکېشنونه وګورئ</button><section id="homeHighlights" class="home-highlights" hidden aria-label="تازه معلومات"></section>
-</section>
 <section class="panel content-panel" id="about"><div class="panel-head"><span class="kicker">ABOUT US</span><h2>زموږ په اړه</h2><p>د پوهې، زده کړې او پرمختګ لپاره ستاسو ملګرې اکاډمي.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#f36c35;--tint:#fff0e9">🏫</div><h3>زموږ موخه</h3><p>زده کوونکو ته د زده کړې اسانه او ګټور فرصتونه برابرول.</p></article></div></section>
 <section class="panel content-panel" id="courses"><div class="panel-head"><span class="kicker">COURSES & LEARNING</span><h2>زموږ کورسونه</h2><p>دلته د اکاډمۍ د کورسونو اعلانونه، نومونه او معلومات خپرېږي.</p></div><div class="cards" id="courseList"><article class="card"><h3>کورسونه</h3><p>د کورسونو معلومات به د مدیر له خوا دلته اضافه شي.</p></article></div></section>
 <section class="panel content-panel" id="exam"><div class="panel-head"><span class="kicker">ONLINE EXAM</span><h2>آنلاین امتحانونه</h2><p>د آنلاین ازموینو سیستم ته د ننوتلو لپاره لاندې تڼۍ کېکاږئ.</p></div><div class="cards"><article class="card"><div class="icon" style="--accent:#2877c7;--tint:#eaf3ff">📝</div><h3>د امتحانونو سیستم</h3><p>ازموینه پیل کړئ او خپلې پایلې وګورئ.</p><a href="https://sarwanacademy.github.io/" target="_blank" rel="noopener">امتحانونو ته داخل شئ ←</a></article></div></section>

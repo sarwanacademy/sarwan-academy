@@ -546,6 +546,7 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
  if(!launcher||!panel)return;
  const messages=$('sarwanVoiceMessages'),question=$('sarwanVoiceQuestion'),status=$('sarwanVoiceStatus'),mic=$('sarwanVoiceMic');
  let data={},docs=[],loaded=false,loading=null,recognition=null,listening=false,lang='ps';
+ let activeVoiceAudio=null;
  const locale=()=>({ps:'ps-AF',fa:'fa-IR',en:'en-US'}[lang]||'ps-AF');
  function clean(s){return String(s||'').toLocaleLowerCase().normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[^\p{L}\p{N}\s@.+-]/gu,' ').replace(/\s+/g,' ').trim();}
  const stop=new Set(['څه','څنګه','کوم','کومه','د','په','کې','ته','له','سره','راکړه','وکړم','ده','دی','ایا','زه','تاسو','ستاسو','مونږ','زموږ','لرئ','لري','the','is','are','how','what','where','when','can','i','you','your','do','does','a','an','to','of','for','and','in','on','with','please','چی','چې','را','می','من','از','برای','چه','چطور','کدام','است','در','به','شما']);
@@ -649,10 +650,6 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
   if(hits.length)return 'په وېب‌سایټ کې د پوښتنې اړوند دا معلومات وموندل شول:\n\n'+hits.map(x=>x.d.text.slice(0,350)).join('\n\n');
   return 'بښنه غواړم، د دې پوښتنې په اړه په وېب‌سایټ کې کره او تایید شوي معلومات ونه موندل شول. نه غواړم ناسم ځواب درکړم. د نورو معلوماتو لپاره 0779089738 ته زنګ ووهئ یا matiullahsarwan0@gmail.com ته ایمیل واستوئ.';
  }
- function speak(t){
-  if(!('speechSynthesis'in window))return;
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=locale();u.rate=.94;speechSynthesis.speak(u);}catch(e){console.warn(e);}
- }
  function addMessage(t,who){const el=document.createElement('div');el.className='sarwan-voice-msg '+who;el.textContent=t;messages.append(el);messages.scrollTop=messages.scrollHeight;}
  async function ask(q){
   q=String(q||'').trim();if(!q)return;addMessage(q,'user');question.value='';
@@ -665,7 +662,16 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
    if(!response.ok)throw new Error(result.error||'د AI خدمت اوس ځواب نه شي ورکولای.');
    const ans=String(result.answer||'').trim();
    if(!ans)throw new Error('AI تش ځواب راکړ. بیا هڅه وکړئ.');
-   addMessage(ans,'bot');status.textContent='ځواب د AI له لارې د اکاډمۍ د معلوماتو پر بنسټ برابر شو.';speak(ans);
+   addMessage(ans,'bot');
+   if(result.audio){
+    try{
+     if(activeVoiceAudio){activeVoiceAudio.pause();activeVoiceAudio=null;}
+     activeVoiceAudio=new Audio('data:'+(result.audioMime||'audio/wav')+';base64,'+result.audio);
+     activeVoiceAudio.play().then(()=>{status.textContent='ځواب په پښتو غږ لوستل کېږي.';}).catch(()=>{status.textContent='پښتو ځواب چمتو دی. د غږ د اورېدو لپاره د موبایل غږ فعال کړئ.';});
+    }catch(audioError){status.textContent='ځواب په پښتو دی، خو غږیز فایل پلی نه شو.';}
+   }else{
+    status.textContent=result.audioError||'پښتو ځواب چمتو دی؛ غږیز خدمت اوس فعال نه دی.';
+   }
   }catch(e){
    console.error('Sarwan AI assistant:',e);
    const msg=e.message||'د AI خدمت سره اړیکه ټینګه نه شوه.';

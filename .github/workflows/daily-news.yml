@@ -186,7 +186,7 @@ jobs:
                               candidates.append({'title':title,'url':link,'date':item.findtext('pubDate',''),'source':source,'image':image})
                   except Exception as e: print(category,e)
               candidates.sort(key=lambda x:(bool(x.get('publisher')),stamp(x)),reverse=True)
-              count=0
+              count=0; source_counts={}
               if category=='discoveries' and len(candidates)<limit*3:
                   for extra in ['Afghanistan science research university','Afghanistan technology innovation education']:
                       try:
@@ -198,6 +198,8 @@ jobs:
               for item in candidates:
                   key=item['title'].lower().split(' - ')[0].strip()
                   if key in seen or similar(item['title']): continue
+                  source_key=item['source'].lower().strip()
+                  if source_counts.get(source_key,0)>=2: continue
                   if re.search(r'\b(opinion|editorial|podcast|newsletter|live updates)\b',item['title'],re.I): continue
                   # Only domestic categories require an Afghanistan reference.
                   if category not in ('health','economy_world','ai') and not re.search(r'afghan|kabul|kandahar|herat|nangarhar|helmand|khost|pakti|balkh|badakhshan|ghazni|kunar|jalalabad|taliban',item['title'],re.I): continue
@@ -227,6 +229,7 @@ jobs:
                   item.update(title=title,country=('نړیوال' if category in ('health','economy_world','ai') else 'افغانستان'),category=category,categoryLabel=label)
                   item.pop('excerpt',None); item.pop('publisher',None)
                   out.append(item);count+=1
+                  source_counts[source_key]=source_counts.get(source_key,0)+1
                   if count>=limit: break
           print('News counts:', {c:sum(1 for x in out if x['category']==c) for c,_,_,_ in groups})
           if out:

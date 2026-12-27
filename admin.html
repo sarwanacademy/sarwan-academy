@@ -122,7 +122,7 @@ clearLoginFields();window.addEventListener('pageshow',clearLoginFields);
 <hr><h3>له Excel څخه معلومات واردول</h3>
 <p>د Excel په لومړي قطار کې دا سرلیکونه وکاروئ: <b>عنوان، ډول، معلومات</b> یا <b>Title, Category, Content</b>. هر قطار به جلا معلوماتي ریکارډ شي. د XLSX، XLS او CSV فایلونو ملاتړ کېږي.</p>
 <input id="akExcelFile" type="file" accept=".xlsx,.xls,.csv">
-<button type="button" id="akImport">Excel معلومات وارد کړه</button><span id="akImportStatus"></span>
+<button type="button" id="akTemplate">د Excel نمونه ښکته کړه</button><button type="button" id="akImport">Excel معلومات وارد کړه</button><span id="akImportStatus"></span>
 <hr><h3>ثبت شوي پټ معلومات</h3><button type="button" id="akRefresh">لېست تازه کړه</button><span id="akCount"></span><div id="akList"></div>
 </div></details></section>
 <script>
@@ -162,6 +162,7 @@ $('akSave').onclick=async()=>{
 $('akCancel').onclick=resetAK;
 $('akRefresh').onclick=async()=>{try{await loadAssistantKnowledge();msg('د پټو معلوماتو لېست تازه شو.')}catch(e){fail(e)}};
 function norm(v){return String(v??'').trim().toLowerCase();}
+$('akTemplate').onclick=()=>{if(!window.XLSX)return msg('د Excel کتابتون نه دی پورته شوی.');const ws=XLSX.utils.aoa_to_sheet([['عنوان','ډول','معلومات'],['د بېلګې کورس','کورسونه','دلته د کورس موده، شرایط، فیس او د نوملیکنې طریقه ولیکئ']]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'معلومات');XLSX.writeFile(wb,'Sarwan-Assistant-Knowledge-Template.xlsx');};
 $('akImport').onclick=async()=>{
  const file=$('akExcelFile').files[0];if(!file)return msg('لومړی Excel یا CSV فایل وټاکئ.');
  if(!window.XLSX)return msg('د Excel لوستلو کتابتون نه دی پورته شوی. پاڼه تازه کړئ.');

@@ -538,12 +538,21 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
 <div id="sarwanVoiceMessages"><div class="sarwan-voice-msg bot">سلام! د اکاډمۍ د کورسونو، امتحانونو، لاټرۍ، نوملیکنې او اړیکو په اړه پوښتنه وکړئ. د مایکروفون تڼۍ کېکاږئ یا خپله پوښتنه ولیکئ.</div></div>
 <div id="sarwanVoiceStatus"><span class="voice-status-dot"></span> چمتو دی. پوښتنه ولیکئ یا مایکروفون وکاروئ.</div>
 <div id="sarwanVoiceSuggestions"><span>چټکې پوښتنې:</span><button type="button">کوم کورسونه لرئ؟</button><button type="button">څنګه نوملیکنه وکړم؟</button><button type="button">آنلاین امتحان څنګه ورکوم؟</button><button type="button">د لاټرۍ برخه چیرته ده؟</button><button type="button">له تاسو سره څنګه اړیکه ونیسم؟</button></div>
-<div id="sarwanVoiceControls"><input id="sarwanVoiceQuestion" type="text" placeholder="خپله پوښتنه ولیکئ..." autocomplete="off"><button id="sarwanVoiceMic" type="button" title="خبرې وکړئ">🎤</button><button id="sarwanVoiceSend" type="button">ولېږه</button></div>
+<div id="sarwanFixedQuestions"><strong>د مدیر ثبت شوې پوښتنې</strong><div id="sarwanFixedList">پوښتنې لوستل کېږي...</div></div><div id="sarwanVoiceControls"><input id="sarwanVoiceQuestion" type="text" placeholder="خپله پوښتنه ولیکئ..." autocomplete="off"><button id="sarwanVoiceMic" type="button" title="خبرې وکړئ">🎤</button><button id="sarwanVoiceSend" type="button">ولېږه</button></div>
 </section>
 <script id="sarwan-voice-agent-script">
 (function(){
  const $=id=>document.getElementById(id),launcher=$('sarwanVoiceLauncher'),panel=$('sarwanVoicePanel');
  if(!launcher||!panel)return;
+ async function loadFixedQuestions(){
+  const list=$('sarwanFixedList');if(!list)return;
+  try{
+   const r=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/functions/v1/sarwan-ai-assistant',{cache:'no-store'});
+   if(!r.ok)throw Error('list');const result=await r.json();list.replaceChildren();
+   for(const q of result.questions||[]){const b=document.createElement('button');b.type='button';b.textContent=q;b.style='display:block;width:100%;text-align:right;margin:5px 0;padding:8px;border:1px solid #b7d4df;border-radius:8px;background:#eef7fa;color:#17445a;cursor:pointer';b.onclick=()=>ask(q);list.append(b);}
+   if(!list.children.length)list.textContent='تر اوسه کومه پوښتنه نه ده ثبت شوې.';
+  }catch(e){list.textContent='پوښتنې ونه لوستل شوې. بیا هڅه وکړئ.';}
+ }
  const messages=$('sarwanVoiceMessages'),question=$('sarwanVoiceQuestion'),status=$('sarwanVoiceStatus'),mic=$('sarwanVoiceMic');
  let data={},docs=[],loaded=false,loading=null,recognition=null,listening=false,lang='ps';
  let activeVoiceAudio=null,lastVoiceAudioUrl='',audioEnabled=true;
@@ -679,7 +688,7 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
    addMessage(msg,'bot');status.textContent=msg;
   }
  }
- launcher.onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')){question.focus();load();}};
+ launcher.onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')){question.focus();load();loadFixedQuestions();}};
  $('sarwanVoiceClose').onclick=()=>{panel.classList.remove('open');if(listening&&recognition)recognition.stop();};
  $('sarwanVoiceStop').onclick=()=>{audioEnabled=!audioEnabled;if(activeVoiceAudio){activeVoiceAudio.pause();activeVoiceAudio.currentTime=0;activeVoiceAudio=null;} $('sarwanVoiceStop').textContent=audioEnabled?'غږ بند':'غږ چالان';status.textContent=audioEnabled?'د ځواب غږ فعال شو.':'د ځواب غږ بند شو؛ لیکلی ځواب به ښکاري.';};
  $('sarwanVoiceClear').onclick=()=>{if(activeVoiceAudio){activeVoiceAudio.pause();activeVoiceAudio=null;}messages.innerHTML='<div class="sarwan-voice-msg bot">خبرې پاکې شوې. خپله نوې پوښتنه ولیکئ.</div>';status.textContent='چمتو دی. نوې پوښتنه وکړئ.';};

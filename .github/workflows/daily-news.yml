@@ -46,8 +46,19 @@ jobs:
                       for item in root.findall('.//item'):
                           title=item.findtext('title','').strip()
                           link=item.findtext('link','').strip()
+                          source=item.findtext('source','').strip()
+                          sourceurl=item.find('source')
+                          sourceurl=sourceurl.get('url','') if sourceurl is not None else ''
+                          blocked=re.search(r'hashte? ?sobh|8 ?am|8am|afghanistan ?international|afintl',source+' '+sourceurl+' '+title,re.I)
+                          if blocked: continue
                           if title and link.startswith('https://'):
-                              candidates.append({'title':title,'url':link,'date':item.findtext('pubDate','')})
+                              image=''
+                              for node in item.iter():
+                                  if node.tag.split('}')[-1] in ('thumbnail','content','enclosure'):
+                                      u=node.get('url','')
+                                      if u.startswith('https://') and (node.tag.split('}')[-1]=='thumbnail' or node.get('type','').startswith('image/')):
+                                          image=u;break
+                              candidates.append({'title':title,'url':link,'date':item.findtext('pubDate',''),'source':source,'image':image})
                   except Exception as e: print(category,e)
               candidates.sort(key=stamp,reverse=True)
               count=0

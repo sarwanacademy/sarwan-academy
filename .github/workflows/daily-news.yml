@@ -110,9 +110,49 @@ jobs:
                   return translate(desc[:550])[:700]
               except Exception as e:
                   print('Summary unavailable',e); return ''
+          # Publisher RSS feeds provide actual article excerpts and media.
+          feeds={
+              'ai':['https://www.theguardian.com/technology/artificialintelligenceai/rss','https://feeds.bbci.co.uk/news/technology/rss.xml'],
+              'health':['https://www.theguardian.com/society/health/rss','https://feeds.bbci.co.uk/news/health/rss.xml','https://www.who.int/rss-feeds/news-english.xml'],
+              'economy_af':['https://tolonews.com/rss.xml'],
+              'economy_world':['https://www.theguardian.com/business/economics/rss','https://feeds.bbci.co.uk/news/business/rss.xml'],
+              'discoveries':['https://tolonews.com/rss.xml','https://www.undp.org/afghanistan/rss.xml'],
+              'domestic':['https://tolonews.com/rss.xml','https://pajhwok.com/feed/','https://www.ariananews.af/feed/']
+          }
+          def publisher_items(category):
+              from html.parser import HTMLParser
+              from html import unescape
+              class Plain(HTMLParser):
+                  def __init__(self): super().__init__(); self.parts=[]
+                  def handle_data(self,data): self.parts.append(data)
+              result=[]
+              for feed in feeds.get(category,[]):
+                  try:
+                      root=ET.fromstring(get(feed))
+                      for node in root.findall('.//item'):
+                          title=node.findtext('title','').strip()
+                          url=node.findtext('link','').strip()
+                          source=node.findtext('source','') or urllib.parse.urlparse(feed).netloc
+                          if not title or not url.startswith('https://'): continue
+                          if re.search(r'hashte? ?sobh|8 ?am|afghanistan ?international|afintl',source+' '+url+' '+title,re.I): continue
+                          if category in ('economy_af','discoveries','domestic') and not re.search(r'afghan|kabul|herat|kandahar|nangarhar|helmand|khost|pakti|balkh|badakhshan|ghazni|kunar|jalalabad|taliban',title,re.I): continue
+                          raw=node.findtext('description','')
+                          p=Plain(); p.feed(unescape(raw)); excerpt=' '.join(' '.join(p.parts).split())[:650]
+                          image=''
+                          for child in node.iter():
+                              tag=child.tag.split('}')[-1]
+                              u=child.get('url','')
+                              if tag in ('thumbnail','content','enclosure') and u.startswith('https://') and (tag=='thumbnail' or child.get('type','').startswith('image/') or child.get('medium')=='image'):
+                                  image=u; break
+                          if not image:
+                              m=re.search(r'<img[^>]+src=["\'](https://[^"\']+)',unescape(raw),re.I)
+                              if m: image=m.group(1)
+                          result.append({'title':title,'url':url,'date':node.findtext('pubDate',''),'source':source,'image':image,'excerpt':excerpt,'publisher':True})
+                  except Exception as e: print('Publisher feed',feed,e)
+              return result
           out=[]; seen=set()
           for category,label,limit,query in groups:
-              candidates=[]
+              candidates=publisher_items(category)
               for window in ['when:1d','when:7d','when:30d']:
                   if len(candidates)>=limit*3: break
                   try:
@@ -140,7 +180,7 @@ jobs:
                                   if m: image=m.group(1)
                               candidates.append({'title':title,'url':link,'date':item.findtext('pubDate',''),'source':source,'image':image})
                   except Exception as e: print(category,e)
-              candidates.sort(key=stamp,reverse=True)
+              candidates.sort(key=lambda x:(bool(x.get('publisher')),stamp(x)),reverse=True)
               count=0
               if category=='discoveries' and len(candidates)<limit*3:
                   for extra in ['Afghanistan science research university','Afghanistan technology innovation education']:
@@ -167,10 +207,14 @@ jobs:
                   if not item['image']:
                       item['image']='./news-images/'+category+'.jpg'
                   item['summary']=summary_for(item)
+                  if item.get('excerpt') and len(item['excerpt'])>50:
+                      try: item['summary']=translate(item['excerpt'][:550])
+                      except Exception as e: print('Excerpt translation',e)
                   if not item['summary']:
                       clean=title.rsplit(' - ',1)[0].strip()
                       item['summary']='د خبر لنډیز: '+clean+' . سرچینه: '+item['source']+'؛ د بشپړو جزیاتو لپاره اصلي خبر ولولئ.'
                   item.update(title=title,country=('نړیوال' if category in ('health','economy_world','ai') else 'افغانستان'),category=category,categoryLabel=label)
+                  item.pop('excerpt',None); item.pop('publisher',None)
                   out.append(item);count+=1
                   if count>=limit: break
           print('News counts:', {c:sum(1 for x in out if x['category']==c) for c,_,_,_ in groups})

@@ -135,7 +135,7 @@ footer{position:static!important;width:100%}
 header .navrow>.visitor-counter{order:1!important;position:static!important;align-self:center!important;flex:0 0 auto!important;margin:0 4px!important;white-space:nowrap;background:#092440;color:#fff;border:1px solid #ffffff80;border-radius:18px;padding:5px 9px;font-size:12px;z-index:20}
 #visitorNumber{font-variant-numeric:tabular-nums;color:#ffe08a}
 @media(max-width:600px){header .navrow>.visitor-counter{font-size:10px;padding:4px 6px;margin:0 2px!important}}
-</style></head>
+</style><style id="visitor-visibility-final">header .navrow>.visitor-counter{display:flex!important;position:static!important;grid-column:2!important;grid-row:1!important}header .navrow>.visitor-counter[hidden]{display:none!important}</style></head>
 <body>
 <div class="top"><span><a href="tel:0779089738" style="color:inherit;text-decoration:none">☎ 0779089738</a>　 <a href="mailto:matiullahsarwan0@gmail.com" style="color:inherit;text-decoration:none">✉ matiullahsarwan0@gmail.com</a>　⌖ Afghanistan</span><span class="social">f　◎　▶　♪　⌕</span></div>
 <header><div class="navrow">
@@ -407,20 +407,20 @@ header nav button{font-size:14px!important;min-height:40px;padding:8px 10px!impo
 #fullHomePoster{width:100%;min-height:calc(100vh - 140px);display:flex;align-items:center;justify-content:center}
 #fullHomePoster img{max-width:100%;max-height:none}
 </style><style id="compact-header-and-visitors">
-header .navrow{position:relative!important;grid-template-columns:auto 1fr auto!important;gap:8px 12px!important;padding:8px 12px!important;min-height:0!important}
+header .navrow{position:relative!important;display:grid!important;grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;align-items:center!important;gap:8px 10px!important;padding:8px 12px!important;min-height:0!important}
 header .brand{grid-column:1!important;grid-row:1!important;font-size:18px!important;justify-self:start!important;padding:0!important;margin:0!important}
 header .brandmark{width:32px;height:32px;font-size:18px}
 header .brand small{font-size:8px}
-header .lang-switch{grid-column:2!important;grid-row:1!important;justify-self:end!important;gap:4px}
+header .navrow>.visitor-counter{grid-column:2!important;grid-row:1!important;position:static!important;display:flex!important;align-items:center!important;justify-self:start!important;align-self:center!important;white-space:nowrap!important;margin:0!important;z-index:5}
+header .lang-switch{grid-column:3!important;grid-row:1!important;justify-self:end!important;gap:4px}
 header .lang-switch button{padding:5px 7px;font-size:12px;cursor:pointer}
-header .admin-corner{position:static!important;grid-column:3!important;grid-row:1!important;width:32px;height:32px}
+header .admin-corner{position:static!important;grid-column:4!important;grid-row:1!important;width:32px;height:32px}
 header nav{grid-column:1/-1!important;grid-row:2!important;padding-top:5px!important;gap:4px!important}
 header nav button{font-size:14px!important;min-height:32px!important;padding:5px 9px!important}
+.visitor-counter[hidden]{display:none!important}
 #home{position:relative}
-.visitor-counter{position:absolute;top:8px;left:10px;z-index:4;display:flex;align-items:center;gap:5px;background:#092440;color:white;border:1px solid #ffffff55;border-radius:20px;padding:5px 10px;font-size:12px;direction:rtl}
 #home .hero{padding-top:48px!important}
-#home.poster-mode .visitor-counter{display:flex!important}
-@media(max-width:600px){header .navrow{gap:5px!important}header .brand{font-size:14px!important;gap:4px}header .brandmark{width:25px;height:25px;font-size:14px}header .brand small{font-size:7px}header .lang-switch button{font-size:11px;padding:4px}header .admin-corner{width:27px;height:27px}header nav button{font-size:12px!important;min-height:28px!important;padding:4px 7px!important}}
+@media(max-width:600px){header .navrow{gap:5px!important;padding:7px 6px!important}header .brand{font-size:12px!important;gap:3px}header .brandmark{width:23px;height:23px;font-size:14px}header .brand small{font-size:6px}header .navrow>.visitor-counter{font-size:9px!important;padding:3px 5px!important;gap:3px!important}header .lang-switch{gap:2px!important}header .lang-switch button{font-size:10px;padding:3px 4px}header .admin-corner{width:25px;height:25px}header nav button{font-size:11px!important;min-height:26px!important;padding:3px 6px!important}}
 </style>
 <script>
 (function(){

@@ -16,7 +16,7 @@ jobs:
       - name: Fetch news
         run: |
           python3 - <<'PY'
-          import urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, datetime, re
+          import urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, datetime, re, os
           from email.utils import parsedate_to_datetime
           groups=[
               ('health','نړیواله روغتیا او نوې موندنې',3,'medical research new discovery treatment health study'),
@@ -35,6 +35,23 @@ jobs:
               url='https://translate.googleapis.com/translate_a/single?'+urllib.parse.urlencode({'client':'gtx','sl':'auto','tl':'ps','dt':'t','q':title})
               data=json.loads(get(url).decode('utf-8'))
               return ''.join(part[0] for part in data[0] if part and part[0]).strip()
+          # Local illustrative photos ensure cards have images even when RSS has none.
+          photos={
+              'health':'photo-1505751172876-fa1923c5c528',
+              'economy_af':'photo-1611974789855-9c2a0a7236a3',
+              'economy_world':'photo-1486406146926-c627a92ad1ab',
+              'discoveries':'photo-1532094349884-543bc11b234d',
+              'domestic':'photo-1529107386315-e1a2ed48a620'
+          }
+          os.makedirs('news-images',exist_ok=True)
+          for category,photo in photos.items():
+              path='news-images/'+category+'.jpg'
+              if not os.path.exists(path):
+                  try:
+                      data=get('https://images.unsplash.com/'+photo+'?auto=format&fit=crop&w=800&q=80&fm=jpg')
+                      if data[:2]==b'\xff\xd8':
+                          with open(path,'wb') as f: f.write(data)
+                  except Exception as e: print('Photo download',category,e)
           out=[]; seen=set()
           for category,label,limit,query in groups:
               candidates=[]
@@ -90,5 +107,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daily-news.json
+          git add daily-news.json news-images
           if ! git diff --cached --quiet; then git commit -m "Update daily news"; git pull --rebase origin main; git push origin HEAD:main; fi

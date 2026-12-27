@@ -234,4 +234,22 @@ el('qaCancel').onclick=reset;
 const previous=window.loadAssistantKnowledge;
 window.loadAssistantKnowledge=async function(){if(previous)await previous();await load();};
 })();
+</script><section id="aiRules" class="hidden"><details open><summary>د مرستیال لارښوونې</summary><div class="fold-body">
+<p>دلته مرستیال ته لارښوونې ولیکئ. دا لارښوونې یوازې مدیر بدلولای شي.</p>
+<label>د لارښوونې نوم</label><input id="ruleTitle" placeholder="لکه: د ځواب ژبه">
+<label>لارښوونه</label><textarea id="ruleText" rows="6" placeholder="لکه: تل په ساده پښتو ځواب ورکړه او که فیس معلوم نه وي، له ځانه یې مه جوړوه."></textarea>
+<button type="button" id="ruleSave">لارښوونه وساته</button><button type="button" id="ruleCancel">لغوه کړه</button><p id="ruleStatus" role="status"></p><hr><h3>ثبت شوې لارښوونې</h3><div id="ruleList"></div></div></details></section>
+<script>
+(function(){
+const el=id=>document.getElementById(id);let editing=null;
+function reset(){editing=null;el('ruleTitle').value='';el('ruleText').value='';}
+async function load(){
+const sec=el('aiRules');if(sec.parentElement!==el('editor'))el('editor').append(sec);sec.classList.remove('hidden');
+const r=await db.from('assistant_knowledge').select('id,title,content').eq('category','د مرستیال لارښوونې').order('updated_at',{ascending:false});if(r.error)throw r.error;
+const list=el('ruleList');list.replaceChildren();
+for(const x of r.data||[]){const box=document.createElement('div');box.className='item';const h=document.createElement('strong');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.content;p.style.whiteSpace='pre-wrap';const b=document.createElement('button');b.type='button';b.textContent='بدلول';b.onclick=()=>{editing=x.id;el('ruleTitle').value=x.title;el('ruleText').value=x.content;el('ruleTitle').focus();};const d=document.createElement('button');d.type='button';d.textContent='حذف';d.onclick=async()=>{if(!confirm('لارښوونه حذف شي؟'))return;try{const q=await db.from('assistant_knowledge').delete().eq('id',x.id);if(q.error)throw q.error;await load();}catch(e){el('ruleStatus').textContent=e.message||String(e);}};box.append(h,p,b,d);list.append(box);}
+}
+el('ruleSave').onclick=async()=>{const title=el('ruleTitle').value.trim(),content=el('ruleText').value.trim();if(!title||!content){el('ruleStatus').textContent='نوم او لارښوونه دواړه ولیکئ.';return;}try{const p={title,content,category:'د مرستیال لارښوونې',source_name:'د مدیر لارښوونه',updated_at:new Date().toISOString()};const r=editing?await db.from('assistant_knowledge').update(p).eq('id',editing):await db.from('assistant_knowledge').insert(p);if(r.error)throw r.error;reset();await load();el('ruleStatus').textContent='لارښوونه ثبت شوه.';}catch(e){el('ruleStatus').textContent=e.message||String(e);}};
+el('ruleCancel').onclick=reset;const prev=window.loadAssistantKnowledge;window.loadAssistantKnowledge=async function(){if(prev)await prev();await load();};
+})();
 </script></body></html>

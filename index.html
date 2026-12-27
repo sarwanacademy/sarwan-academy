@@ -656,8 +656,21 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
  function addMessage(t,who){const el=document.createElement('div');el.className='sarwan-voice-msg '+who;el.textContent=t;messages.append(el);messages.scrollTop=messages.scrollHeight;}
  async function ask(q){
   q=String(q||'').trim();if(!q)return;addMessage(q,'user');question.value='';
-  const ok=await load();if(!ok){addMessage('اوس د وېب‌سایټ معلوماتو سرور ته لاسرسی نشته. مهرباني وکړئ لږ وروسته بیا هڅه وکړئ.','bot');return;}
-  const ans=reply(q);addMessage(ans,'bot');status.textContent='ځواب د وېب‌سایټ له معلوماتو برابر شو.';speak(ans);
+  status.textContent='د AI مرستیال ځواب چمتو کوي...';
+  try{
+   const response=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/functions/v1/sarwan-ai-assistant',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})
+   });
+   const result=await response.json();
+   if(!response.ok)throw new Error(result.error||'د AI خدمت اوس ځواب نه شي ورکولای.');
+   const ans=String(result.answer||'').trim();
+   if(!ans)throw new Error('AI تش ځواب راکړ. بیا هڅه وکړئ.');
+   addMessage(ans,'bot');status.textContent='ځواب د AI له لارې د اکاډمۍ د معلوماتو پر بنسټ برابر شو.';speak(ans);
+  }catch(e){
+   console.error('Sarwan AI assistant:',e);
+   const msg=e.message||'د AI خدمت سره اړیکه ټینګه نه شوه.';
+   addMessage(msg,'bot');status.textContent=msg;
+  }
  }
  launcher.onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')){question.focus();load();}};
  $('sarwanVoiceClose').onclick=()=>{panel.classList.remove('open');if(listening&&recognition)recognition.stop();};

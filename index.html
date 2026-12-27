@@ -185,9 +185,9 @@ main > #dailyNews #newsCards{display:grid!important;grid-template-columns:repeat
 </section>
 <style>
 #newsCards{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important;gap:16px!important}
-#newsCards .news-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid #dce5ed;border-radius:18px;background:white;color:#18334c;text-decoration:none;box-shadow:0 4px 14px #17324d15;transition:transform .2s}
+#newsCards .news-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid #dce5ed;border-radius:20px;background:white;color:#18334c;text-decoration:none;box-shadow:0 6px 20px #17324d20;transition:transform .2s}
 #newsCards .news-card:hover{transform:translateY(-3px)}
-#newsCards .news-photo{width:100%;height:155px;object-fit:cover;background:#eaf2f6}
+#newsCards .news-photo{width:100%;height:190px;object-fit:cover;background:#eaf2f6}
 #newsCards .news-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
 #newsCards .news-tag{color:#08745b;font-weight:bold;font-size:13px}
 #newsCards h3{font-size:17px;line-height:1.65;margin:0}
@@ -206,7 +206,7 @@ main > #dailyNews #newsCards{display:grid!important;grid-template-columns:repeat
  try{
   const r=await fetch('./daily-news.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('feed');
   const data=await r.json();if(!Array.isArray(data.items))throw Error('empty');
-  const items=data.items.filter(n=>!blocked.test([n.title,n.source,n.url].join(' '))&&/^https:\/\//.test(n.url||'')).slice(0,20);
+  const items=data.items.filter(n=>!blocked.test([n.title,n.source,n.url].join(' '))&&/^https:\/\//.test(n.url||'')).slice(0,25);
   if(!items.length)throw Error('empty');box.replaceChildren();
   for(const n of items){
    const a=document.createElement('a');a.className='news-card';a.href=n.url;a.target='_blank';a.rel='noopener noreferrer';
@@ -215,7 +215,7 @@ main > #dailyNews #newsCards{display:grid!important;grid-template-columns:repeat
    const tag=document.createElement('span');tag.className='news-tag';tag.textContent=n.categoryLabel||n.country||'خبرونه';body.append(tag);
    const h=document.createElement('h3');h.textContent=n.title;body.append(h);
    const d=document.createElement('small');d.textContent=(n.source?n.source+' | ':'')+(n.date?new Date(n.date).toLocaleDateString('fa-AF'):'');body.append(d);
-   const more=document.createElement('span');more.className='news-more';more.textContent='بشپړ خبر وګورئ ←';body.append(more);a.append(body);box.append(a);
+   const more=document.createElement('span');more.className='news-more';more.style.cssText='display:block;background:#1767ad;color:white;padding:10px 14px;border-radius:10px;text-align:center;font-weight:bold';more.textContent='نور معلومات او بشپړ خبر ←';body.append(more);a.append(body);box.append(a);
   }
   status.textContent='وروستی تازه کېدل: '+new Date(data.updated).toLocaleString();
  }catch(e){box.replaceChildren();status.textContent='خبرونه به د راتلونکي تازه کېدو وروسته ښکاره شي.';}

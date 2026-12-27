@@ -19,6 +19,7 @@ jobs:
           import urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, datetime, re, os
           from email.utils import parsedate_to_datetime
           groups=[
+              ('ai','د مصنوعي ځیرکتیا نړیوال خبرونه',5,'artificial intelligence AI new models tools research technology'),
               ('health','نړیواله روغتیا او نوې موندنې',3,'medical research new discovery treatment health study'),
               ('economy_af','د افغانستان اقتصاد',1,'Afghanistan economy business trade'),
               ('economy_world','نړیوال اقتصاد',2,'global economy world markets trade inflation'),
@@ -37,6 +38,7 @@ jobs:
               return ''.join(part[0] for part in data[0] if part and part[0]).strip()
           # Local illustrative photos ensure cards have images even when RSS has none.
           photos={
+              'ai':'photo-1677442136019-21780ecad995',
               'health':'photo-1505751172876-fa1923c5c528',
               'economy_af':'photo-1611974789855-9c2a0a7236a3',
               'economy_world':'photo-1486406146926-c627a92ad1ab',
@@ -88,7 +90,7 @@ jobs:
                   key=item['title'].lower().split(' - ')[0].strip()
                   if key in seen: continue
                   # Only domestic categories require an Afghanistan reference.
-                  if category not in ('health','economy_world') and not re.search(r'afghan|kabul|kandahar|herat|nangarhar|helmand|khost|pakti|balkh|badakhshan|ghazni|kunar|jalalabad|taliban',item['title'],re.I): continue
+                  if category not in ('health','economy_world','ai') and not re.search(r'afghan|kabul|kandahar|herat|nangarhar|helmand|khost|pakti|balkh|badakhshan|ghazni|kunar|jalalabad|taliban',item['title'],re.I): continue
                   try:
                       title=translate(item['title'])
                       if not title or not any(0x0600 <= ord(ch) <= 0x06ff for ch in title): continue

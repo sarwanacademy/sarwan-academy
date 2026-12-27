@@ -1,0 +1,52 @@
+name: Daily news
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/daily-news.yml'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch news
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, xml.etree.ElementTree as ET, json, datetime
+          items=[]
+          for country,query in [('Afghanistan','Afghanistan'),('Pakistan','Pakistan')]:
+              url='https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':query+' when:1d','hl':'en-US','gl':'US','ceid':'US:en'})
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                  root=ET.fromstring(urllib.request.urlopen(req,timeout=30).read())
+                  for item in root.findall('.//item'):
+                      title=item.findtext('title','').strip()
+                      link=item.findtext('link','').strip()
+                      if title and link.startswith('https://'):
+                          items.append({'title':title,'url':link,'country':country,'date':item.findtext('pubDate','')})
+              except Exception as e: print(country,e)
+          from email.utils import parsedate_to_datetime
+          def stamp(x):
+              try: return parsedate_to_datetime(x['date']).timestamp()
+              except: return 0
+          items.sort(key=stamp,reverse=True)
+          seen=set(); out=[]
+          for item in items:
+              key=item['title'].lower()
+              if key not in seen:
+                  seen.add(key);out.append(item)
+              if len(out)==5: break
+          if out:
+              with open('daily-news.json','w',encoding='utf-8') as f:
+                  json.dump({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'items':out},f,ensure_ascii=False)
+          PY
+      - name: Save news
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily-news.json
+          if ! git diff --cached --quiet; then git commit -m "Update daily news"; git push; fi

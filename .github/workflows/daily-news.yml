@@ -40,6 +40,21 @@ jobs:
               if key not in seen:
                   seen.add(key);out.append(item)
               if len(out)==5: break
+          def translate(title):
+              url='https://translate.googleapis.com/translate_a/single?'+urllib.parse.urlencode({'client':'gtx','sl':'auto','tl':'ps','dt':'t','q':title})
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+              data=json.loads(urllib.request.urlopen(req,timeout=25).read().decode('utf-8'))
+              return ''.join(part[0] for part in data[0] if part and part[0]).strip()
+          translated=[]
+          for item in out:
+              try:
+                  title=translate(item['title'])
+                  if not title or not any('\u0600' <= c <= '\u06ff' for c in title): continue
+                  item['title']=title
+                  item['country']={'Afghanistan':'افغانستان','Pakistan':'پاکستان'}[item['country']]
+                  translated.append(item)
+              except Exception as e: print('Translation failed',e)
+          out=translated
           if out:
               with open('daily-news.json','w',encoding='utf-8') as f:
                   json.dump({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'items':out},f,ensure_ascii=False)

@@ -206,11 +206,11 @@ main > #dailyNews #newsCards{display:grid!important;grid-template-columns:repeat
  try{
   const r=await fetch('./daily-news.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('feed');
   const data=await r.json();if(!Array.isArray(data.items))throw Error('empty');
-  const items=data.items.filter(n=>!blocked.test([n.title,n.source,n.url].join(' '))&&/^https:\/\//.test(n.url||'')).slice(0,25);
+  const items=data.items.filter(n=>!blocked.test([n.title,n.source,n.url].join(' '))&&/^https:\/\//.test(n.url||''));
   if(!items.length)throw Error('empty');box.replaceChildren();
   for(const n of items){
    const a=document.createElement('a');a.className='news-card';a.href=n.url;a.target='_blank';a.rel='noopener noreferrer';
-   const img=document.createElement('img');img.className='news-photo';img.alt='د خبر انځور';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=/^https:\/\//.test(n.image||'')?n.image:'./news-images/'+(['ai','health','economy_af','economy_world','discoveries','domestic'].includes(n.category)?n.category:'domestic')+'.jpg';img.onerror=()=>{img.onerror=null;img.src=fallback(n.category)};a.append(img);
+   const img=document.createElement('img');img.className='news-photo';img.alt='د خبر انځور';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=/^https:\/\//.test(n.image||'')?n.image:'./news-images/'+(['ai','health','economy_af','economy_world','discoveries','domestic'].includes(n.category)?n.category:'domestic')+'.jpg';img.onerror=()=>{if(!img.dataset.local){img.dataset.local='1';img.src='./news-images/'+(['ai','health','economy_af','economy_world','discoveries','domestic'].includes(n.category)?n.category:'domestic')+'.jpg';}else{img.onerror=null;img.src=fallback(n.category)}};a.append(img);
    const body=document.createElement('div');body.className='news-body';
    const tag=document.createElement('span');tag.className='news-tag';tag.textContent=n.categoryLabel||n.country||'خبرونه';body.append(tag);
    const h=document.createElement('h3');h.textContent=n.title;body.append(h);

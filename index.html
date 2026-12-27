@@ -215,6 +215,7 @@ main > #dailyNews #newsCards{display:grid!important;grid-template-columns:repeat
    const tag=document.createElement('span');tag.className='news-tag';tag.textContent=n.categoryLabel||n.country||'خبرونه';body.append(tag);
    const h=document.createElement('h3');h.textContent=n.title;body.append(h);
    const d=document.createElement('small');d.textContent=(n.source?n.source+' | ':'')+(n.date?new Date(n.date).toLocaleDateString('fa-AF'):'');body.append(d);
+   if(n.summary){const p=document.createElement('p');p.className='news-summary';p.textContent=n.summary;p.style.cssText='font-size:15px;line-height:1.8;color:#34495e;margin:4px 0 10px';body.append(p);}
    const more=document.createElement('span');more.className='news-more';more.style.cssText='display:block;background:#1767ad;color:white;padding:10px 14px;border-radius:10px;text-align:center;font-weight:bold';more.textContent='نور معلومات او بشپړ خبر ←';body.append(more);a.append(body);box.append(a);
   }
   status.textContent='وروستی تازه کېدل: '+new Date(data.updated).toLocaleString();

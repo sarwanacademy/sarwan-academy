@@ -113,7 +113,7 @@ $('fcVideoClear').onclick=()=>{$('fcVideo').value='';$('fcVideoFile').value='';m
 function clearLoginFields(){if(!$('login').classList.contains('hidden')){$('email').value='';$('pass').value='';}}
 clearLoginFields();window.addEventListener('pageshow',clearLoginFields);
 </script>
-<section id="assistantKnowledgeAdmin"><details open><summary>د غږیز مرستیال پټه معلوماتي زېرمه</summary><div class="fold-body">
+<section id="assistantKnowledgeAdmin" class="hidden"><details open><summary>د غږیز مرستیال پټه معلوماتي زېرمه</summary><div class="fold-body">
 <p><strong>دا معلومات په عامه وېب‌پاڼه کې نه ښکاري.</strong> یوازې مدیر یې لیدلی او بدلولی شي. غږیز مرستیال به د لیدونکو پوښتنو ته د همدې معلوماتو پر بنسټ ځواب ورکوي.</p>
 <label>د معلوماتو سرلیک یا د کورس نوم</label><input id="akTitle" placeholder="لکه: د انګلیسي ژبې درې میاشتنی کورس">
 <label>ډول یا کتګوري</label><input id="akCategory" placeholder="لکه: کورسونه، فیسونه، شرایط، درسونه" value="کورسونه">
@@ -145,6 +145,7 @@ function renderAK(){
  });
 }
 async function loadAssistantKnowledge(){
+ const section=$('assistantKnowledgeAdmin');if(section.parentElement!==$('editor'))$('editor').append(section);section.classList.remove('hidden');
  const r=await db.from('assistant_knowledge').select('id,title,category,content,source_name,updated_at').order('updated_at',{ascending:false}).limit(1000);
  if(r.error)throw r.error;rows=r.data||[];renderAK();
 }

@@ -153,7 +153,8 @@ header .navrow>.visitor-counter{order:1!important;position:static!important;alig
 #sarwanVoiceSuggestions{padding:0 10px 9px;background:#fff;display:flex;gap:6px;flex-wrap:wrap}
 #sarwanVoiceSuggestions button{border:1px solid #d4e0ea;border-radius:20px;background:#f5f9fc;color:#234b6d;padding:6px 9px;font:11px Tahoma,Arial;cursor:pointer}
 @media(max-width:600px){#sarwanVoiceLauncher{right:12px;bottom:14px;padding:11px 14px}#sarwanVoicePanel{right:8px;bottom:68px;width:calc(100vw - 16px);height:min(72dvh,570px)}}
-</style></head>
+</style>
+<style id="sarwan-voice-launcher-visibility">#sarwanVoiceLauncher:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}#sarwanVoiceLauncher{position:fixed!important;right:18px!important;bottom:22px!important;z-index:2147483000!important}@media(max-width:600px){#sarwanVoiceLauncher{right:12px!important;bottom:14px!important}}</style></head>
 <body>
 <div class="top"><span><a href="tel:0779089738" style="color:inherit;text-decoration:none">☎ 0779089738</a>　 <a href="mailto:matiullahsarwan0@gmail.com" style="color:inherit;text-decoration:none">✉ matiullahsarwan0@gmail.com</a>　⌖ Afghanistan</span><span class="social">f　◎　▶　♪　⌕</span></div>
 <header><div class="navrow">
@@ -580,6 +581,7 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;}));
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){recognition=new SR();recognition.continuous=false;recognition.interimResults=true;recognition.maxAlternatives=1;recognition.onstart=()=>{listening=true;mic.classList.add('listening');status.textContent='اورم... خپله پوښتنه ووایئ.';};recognition.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;if(t)question.value=t;if(e.results[e.results.length-1].isFinal)ask(t);};recognition.onerror=e=>{status.textContent=e.error==='not-allowed'?'مایکروفون ته اجازه ورکړئ.':'غږ ونه پېژندل شو. پوښتنه ولیکئ.';};recognition.onend=()=>{listening=false;mic.classList.remove('listening');};}
  else{mic.disabled=true;mic.title='دا براوزر د غږ پېژندنه نه ملاتړ کوي؛ پوښتنه ولیکئ.';status.textContent='دا براوزر غږ نه پېژني. پوښتنه ولیکئ.';}
- load();\n mic.onclick=()=>{if(!recognition){status.textContent='د غږ پېژندنې لپاره Chrome وکاروئ.';return;}if(listening){recognition.stop();return;}lang=document.documentElement.lang==='en'?'en':document.documentElement.lang==='fa'?'fa':'ps';recognition.lang=locale();try{recognition.start();}catch(e){status.textContent='مایکروفون بوخت دی، لږ وروسته بیا هڅه وکړئ.';}};
+ load();
+ mic.onclick=()=>{if(!recognition){status.textContent='د غږ پېژندنې لپاره Chrome وکاروئ.';return;}if(listening){recognition.stop();return;}lang=document.documentElement.lang==='en'?'en':document.documentElement.lang==='fa'?'fa':'ps';recognition.lang=locale();try{recognition.start();}catch(e){status.textContent='مایکروفون بوخت دی، لږ وروسته بیا هڅه وکړئ.';}};
 })();
 </script></body></html>

@@ -593,31 +593,61 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
  }
  function reply(q){
   const query=clean(q);
-  const groups=[
-   {terms:['کورس','کورسونه','course','courses','درس','زده کړه','تعلیم','تریننګ','training','meal'],keys:['کورسونه','courses'],fallback:'اوس د اکاډمۍ په معلوماتو کې دا کورس ثبت دی: MEAL آنلاین ټرېنینګ. د کورس د نوم او تازه اعلانونو لپاره د کورسونو برخه وګورئ.'},
-   {terms:['لاټري','lottery','قرعه','ګټونکی'],keys:['lottery','لاټري'],fallback:'د اکاډمۍ په وېب‌سایټ کې د آنلاین لاټرۍ برخه شته.'},
-   {terms:['امتحان','ازموینه','exam','test','نتیجه','پایله'],keys:['exam','امتحان'],fallback:'د آنلاین امتحانونو برخه د اکاډمۍ په وېب‌سایټ کې شته. د امتحانونو برخه پرانیزئ.'},
-   {terms:['نوملیکنه','ثبت نام','راجستر','register','registration','داخلې'],keys:['register','نوملیکنه','enrollments'],fallback:'د نوملیکنې لپاره د وېب‌سایټ د نوملیکنې برخه وګورئ. هلته د شته پروګرامونو معلومات او فورمه موندل کېږي.'},
-   {terms:['اپلېکېشن','اپلیکیشن','app','apps','apk'],keys:['apps','اپلېکېشن'],fallback:'د موبایل اپلېکېشنونو لپاره د وېب‌سایټ د اپلېکېشنونو برخه وګورئ.'},
-   {terms:['کتاب','کتابونه','book','books'],keys:['books','کتابونه'],fallback:'د کتابونو معلومات د وېب‌سایټ په کتابونو برخه کې خپرېږي.'},
-   {terms:['اعلان','خبرتیا','خبرونه','announcement'],keys:['announcements','اعلان'],fallback:'د اکاډمۍ تازه اعلانونه د اعلاناتو په برخه کې وګورئ.'},
-   {terms:['زموږ په اړه','about','اکاډمي','موخه','خدمتونه'],keys:['about','زموږ په اړه'],fallback:'ساروان اکاډمي یوه انلاین تعلیمي، معلوماتي او ټکنالوژیکه وېب‌پاڼه ده. د لاټرۍ، انلاین ازموینو، انلاین درسونو، معلوماتو او موبایل اپلېکېشنونو خدمتونه وړاندې کوي.'},
-   {terms:['تلیفون','شمېره','موبایل','phone','number','contact','تماس','واټساپ','whatsapp','ایمیل','email'],keys:['اړیکې','contact'],fallback:'د اړیکې شمېره: 0779089738. ایمیل: matiullahsarwan0@gmail.com.'}
-  ];
-  const matched=groups.filter(g=>g.terms.some(t=>query.includes(clean(t))));
-  const terms=query.split(' ').filter(x=>x.length>1&&!stop.has(x));
-  const candidates=docs.map(d=>({d,score:terms.reduce((n,w)=>n+(d.all.includes(w)?(w.length>4?2:1):0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
-  const lines=[];
-  for(const g of matched){
-   const relevant=docs.filter(d=>g.keys.some(k=>d.all.includes(clean(k))||clean(d.title).includes(clean(k))));
-   const sorted=relevant.map(d=>({d,score:terms.reduce((n,w)=>n+(d.all.includes(w)?2:0),0)})).sort((a,b)=>b.score-a.score);
-   const useful=sorted.filter(x=>x.d.text.length>3).slice(0,4);
-   if(useful.length)useful.forEach(x=>{if(!lines.includes(x.d.text))lines.push(x.d.text);});
-   else lines.push(g.fallback);
+  const has=(...words)=>words.some(w=>query.includes(clean(w)));
+  const list=(key)=>Array.isArray(data[key])?data[key]:[];
+  const fields=(item)=>[item.title,item.name,item.description,item.text,item.deadline,item.date].filter(Boolean).map(x=>String(x).trim()).filter(Boolean);
+  const formatItems=(items,empty)=>items.length?items.map((item,i)=>{
+   const f=fields(item);return (i+1)+'. '+(f[0]||'بې نومه')+(f[1]?'\nتشریح: '+f[1]:'')+(f[2]&&/^\\d{4}-\\d{2}-\\d{2}$/.test(f[2])?'\nوروستۍ نېټه: '+f[2]:'');
+  }).join('\n\n'):empty;
+  // ځوابونه په پښتو کې دي او یوازې د وېب‌سایټ له ثبت شوو معلوماتو جوړېږي.
+  if(has('کوم کورس','کوم کورسونه','کورسونه','کورس','درسونه','درس','زده کړه','تعلیمي پروګرام','training','course','courses','meal','تریننګ')){
+   const items=list('courses');
+   const announcements=list('announcements').filter(x=>/کورس|course|تریننګ|training|meal/i.test((x.title||'')+' '+(x.description||'')));
+   const all=[...items,...announcements];
+   if(!all.length)return 'اوس مهال د کورسونو په برخه کې کوم بشپړ کورس نه دی ثبت شوی. کله چې نوی کورس خپور شي، د وېب‌سایټ د کورسونو برخه وګورئ.';
+   return 'د وېب‌سایټ په معلوماتو کې دا کورسونه ثبت دي:\n\n'+formatItems(all,'کوم کورس نه دی ثبت شوی.');
   }
-  if(!lines.length&&candidates.length)candidates.slice(0,3).forEach(x=>{if(!lines.includes(x.d.text))lines.push(x.d.text);});
-  if(!lines.length)return 'بښنه غواړم، د دې پوښتنې په اړه په وېب‌سایټ کې کره معلومات ونه موندل شول. د نورو معلوماتو لپاره 0779089738 ته زنګ ووهئ یا matiullahsarwan0@gmail.com ته ایمیل واستوئ.';
-  let out=lines.join('\n\n');return out.length>1100?out.slice(0,1097)+'...':out;
+  if(has('لاټري','قرعه','ګټونکی','lottery')){
+   const l=data.lottery;
+   if(l&&typeof l==='object'&&Object.keys(l).length)return 'د ساروان اکاډمۍ په وېب‌سایټ کې د لاټرۍ برخه شته. ثبت شوي معلومات: '+fields(l).join('، ')+'\nد لاټرۍ برخې د خلاصولو لپاره د وېب‌سایټ لاټري تڼۍ وکاروئ.';
+   return 'د ساروان اکاډمۍ په وېب‌سایټ کې د آنلاین لاټرۍ برخه شته. د نومونو ثبت او د ګټونکي د اعلان لپاره د لاټرۍ برخه پرانیزئ.';
+  }
+  if(has('امتحان','ازموینه','ازموینې','ازموینو','نتیجه','پایله','exam','test')){
+   const items=list('exam');
+   return items.length?'د وېب‌سایټ د امتحانونو ثبت شوي معلومات:\n\n'+formatItems(items,''):'د وېب‌سایټ د آنلاین امتحانونو برخه شته. د امتحان د پیل لپاره د کورپاڼې د «آنلاین امتحانونه» برخه پرانیزئ. د هر امتحان پوښتنې او نېټه یوازې هغه وخت ښودل کېږي چې اداره یې خپره کړي.';
+  }
+  if(has('نوملیکنه','ثبت نام','ثبت‌نام','راجستر','داخلې','enroll','register')){
+   const items=list('enrollments');
+   return items.length?'د نوملیکنې اوسني اعلانونه:\n\n'+formatItems(items,''):'اوس مهال د نوملیکنې کوم پروګرام په ډیټابېس کې نه دی ثبت شوی. د وېب‌سایټ د نوملیکنې برخه وګورئ.';
+  }
+  if(has('اپلېکېشن','اپلیکیشن','موبایل اپ','apk','app')){
+   const items=list('apps');
+   return items.length?'په وېب‌سایټ کې دا اپلېکېشنونه ثبت دي:\n\n'+formatItems(items,''):'د موبایل اپلېکېشنونو لپاره د وېب‌سایټ «اپلېکېشنونه» برخه پرانیزئ. که هلته اپلېکېشن نه ښکاري، نو اوس مهال نوی اپ نه دی ثبت شوی.';
+  }
+  if(has('کتاب','کتابونه','book')){
+   const items=list('books');
+   return items.length?'په وېب‌سایټ کې دا کتابونه ثبت دي:\n\n'+formatItems(items,''):'د کتابونو برخه وګورئ. اوس مهال د کتابونو په معلوماتو کې کوم کتاب نه دی ثبت شوی.';
+  }
+  if(has('اعلان','خبرتیا','خبرونه','announcement')){
+   const items=list('announcements');
+   return items.length?'د اکاډمۍ ثبت شوي اعلانونه:\n\n'+formatItems(items,''):'اوس مهال نوی اعلان نه دی ثبت شوی.';
+  }
+  if(has('زموږ په اړه','د اکاډمۍ په اړه','اکاډمي څه ده','موخه','خدمتونه','about')){
+   const x=data.sections?.about;
+   const t=typeof x==='string'?x:(x?.text||'');
+   return t?String(t).slice(0,1300):'ساروان اکاډمي یوه انلاین تعلیمي او معلوماتي وېب‌پاڼه ده. د لاټرۍ، انلاین ازموینو، انلاین درسونو، عمومي معلوماتو او موبایل اپلېکېشنونو خدمتونه لري.';
+  }
+  if(has('تلیفون','شمېره','موبایل','تماس','اړیکه','واټساپ','واتساپ','ایمیل','email','phone','contact')){
+   const c=data.contact;
+   const info=c?fields(c).join('، '):'';
+   return 'د ساروان اکاډمۍ د اړیکې معلومات:\nتلیفون او واټساپ: 0779089738\nبرېښنالیک: matiullahsarwan0@gmail.com'+(info?'\nنور ثبت شوي معلومات: '+info:'');
+  }
+  // د نورو پوښتنو لپاره یوازې هغه متن ښودل کېږي چې د پوښتنې له مهمو کلیمو سره روښانه تړاو ولري.
+  const stop=new Set(['څه','څنګه','کوم','کومه','د','په','کې','ته','له','سره','راکړه','وکړم','ده','دی','ایا','زه','تاسو','ستاسو','مونږ','زموږ','لرئ','لري','چی','چې','را','می','من','از','برای','چه','چطور','کدام','است','در','به','شما','the','is','are','how','what','where','when','can','i','you','your','do','does','a','an','to','of','for','and','in','on','with']);
+  const terms=query.split(' ').filter(x=>x.length>2&&!stop.has(x));
+  const hits=docs.map(d=>({d,score:terms.reduce((n,w)=>n+(d.all.includes(w)?1:0),0)})).filter(x=>x.score>=Math.max(1,Math.ceil(terms.length*.5))).sort((a,b)=>b.score-a.score).slice(0,2);
+  if(hits.length)return 'په وېب‌سایټ کې د پوښتنې اړوند دا معلومات وموندل شول:\n\n'+hits.map(x=>x.d.text.slice(0,350)).join('\n\n');
+  return 'بښنه غواړم، د دې پوښتنې په اړه په وېب‌سایټ کې کره او تایید شوي معلومات ونه موندل شول. نه غواړم ناسم ځواب درکړم. د نورو معلوماتو لپاره 0779089738 ته زنګ ووهئ یا matiullahsarwan0@gmail.com ته ایمیل واستوئ.';
  }
  function speak(t){
   if(!('speechSynthesis'in window))return;

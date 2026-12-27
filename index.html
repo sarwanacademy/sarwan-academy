@@ -135,7 +135,25 @@ footer{position:static!important;width:100%}
 header .navrow>.visitor-counter{order:1!important;position:static!important;align-self:center!important;flex:0 0 auto!important;margin:0 4px!important;white-space:nowrap;background:#092440;color:#fff;border:1px solid #ffffff80;border-radius:18px;padding:5px 9px;font-size:12px;z-index:20}
 #visitorNumber{font-variant-numeric:tabular-nums;color:#ffe08a}
 @media(max-width:600px){header .navrow>.visitor-counter{font-size:10px;padding:4px 6px;margin:0 2px!important}}
-</style><style id="visitor-visibility-final">header .navrow>.visitor-counter{display:flex!important;position:static!important;grid-column:2!important;grid-row:1!important}header .navrow>.visitor-counter[hidden]{display:none!important}</style></head>
+</style><style id="visitor-visibility-final">header .navrow>.visitor-counter{display:flex!important;position:static!important;grid-column:2!important;grid-row:1!important}header .navrow>.visitor-counter[hidden]{display:none!important}</style><style id="sarwan-voice-agent-style">
+#sarwanVoiceLauncher{position:fixed;right:18px;bottom:22px;z-index:9998;border:0;border-radius:999px;background:linear-gradient(135deg,#0878cf,#1552a0);color:#fff;padding:13px 18px;font:700 14px Tahoma,Arial;box-shadow:0 6px 22px #09244055;cursor:pointer}
+#sarwanVoicePanel{position:fixed;right:16px;bottom:82px;z-index:9999;width:min(390px,calc(100vw - 24px));height:min(570px,calc(100dvh - 110px));background:#fff;color:#17324d;border:1px solid #c9d8e8;border-radius:18px;box-shadow:0 12px 40px #09244055;display:none;flex-direction:column;overflow:hidden;font-family:Tahoma,Arial,sans-serif;direction:rtl}
+#sarwanVoicePanel.open{display:flex}#sarwanVoicePanel[hidden]{display:none!important}
+#sarwanVoiceHead{background:linear-gradient(120deg,#0d513c,#1268a0);color:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sarwanVoiceHead strong{font-size:15px}#sarwanVoiceHead small{display:block;font-size:11px;opacity:.85;margin-top:3px}
+#sarwanVoiceClose{border:0;background:#ffffff25;color:#fff;border-radius:8px;width:32px;height:32px;font-size:20px;cursor:pointer}
+#sarwanVoiceMessages{flex:1;overflow:auto;padding:12px;background:#f3f7fb;display:flex;flex-direction:column;gap:9px}
+.sarwan-voice-msg{max-width:90%;padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.sarwan-voice-msg.bot{align-self:flex-start;background:#fff;border:1px solid #dce6ef}.sarwan-voice-msg.user{align-self:flex-end;background:#dceeff;color:#103d69}
+#sarwanVoiceStatus{padding:5px 12px;color:#63788c;font-size:11px;background:#fff;min-height:25px}
+#sarwanVoiceControls{padding:10px;border-top:1px solid #e0e8ef;background:#fff;display:flex;gap:6px;align-items:center}
+#sarwanVoiceQuestion{min-width:0;flex:1;padding:11px;border:1px solid #cbd8e5;border-radius:10px;font:13px Tahoma,Arial}
+#sarwanVoiceSend,#sarwanVoiceMic{border:0;border-radius:10px;padding:10px 12px;background:#126448;color:#fff;font:700 13px Tahoma,Arial;cursor:pointer}
+#sarwanVoiceMic{background:#d94343;font-size:18px;min-width:43px}#sarwanVoiceMic.listening{background:#a51d35;box-shadow:0 0 0 4px #d9434330}
+#sarwanVoiceSuggestions{padding:0 10px 9px;background:#fff;display:flex;gap:6px;flex-wrap:wrap}
+#sarwanVoiceSuggestions button{border:1px solid #d4e0ea;border-radius:20px;background:#f5f9fc;color:#234b6d;padding:6px 9px;font:11px Tahoma,Arial;cursor:pointer}
+@media(max-width:600px){#sarwanVoiceLauncher{right:12px;bottom:14px;padding:11px 14px}#sarwanVoicePanel{right:8px;bottom:68px;width:calc(100vw - 16px);height:min(72dvh,570px)}}
+</style></head>
 <body>
 <div class="top"><span><a href="tel:0779089738" style="color:inherit;text-decoration:none">☎ 0779089738</a>　 <a href="mailto:matiullahsarwan0@gmail.com" style="color:inherit;text-decoration:none">✉ matiullahsarwan0@gmail.com</a>　⌖ Afghanistan</span><span class="social">f　◎　▶　♪　⌕</span></div>
 <header><div class="navrow">
@@ -513,4 +531,55 @@ header nav button:hover,.btn:hover,#homeAppsLink:hover{filter:brightness(1.12);t
 #home.poster-mode.active > #fullHomePoster{order:2!important}
 #home.poster-mode.active > #homeMessageDisplay{order:1!important}
 header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
-</style></body></html>
+</style><button id="sarwanVoiceLauncher" type="button" aria-label="د څاروان اکاډمۍ غږیز مرستیال">🎙️ غږیز مرستیال</button>
+<section id="sarwanVoicePanel" aria-label="د څاروان اکاډمۍ غږیز مرستیال">
+<div id="sarwanVoiceHead"><div><strong>د څاروان اکاډمۍ مرستیال</strong><small>د ویب‌سایټ له معلوماتو ځواب درکوي</small></div><button id="sarwanVoiceClose" type="button" aria-label="بندول">×</button></div>
+<div id="sarwanVoiceMessages"><div class="sarwan-voice-msg bot">سلام! د اکاډمۍ د کورسونو، امتحانونو، لاټرۍ، نوملیکنې او اړیکو په اړه پوښتنه وکړئ. د مایکروفون تڼۍ کېکاږئ یا خپله پوښتنه ولیکئ.</div></div>
+<div id="sarwanVoiceStatus">چمتو دی. د غږ لپاره د مایکروفون اجازه ورکړئ.</div>
+<div id="sarwanVoiceSuggestions"><button type="button">کوم کورسونه لرئ؟</button><button type="button">څنګه نوملیکنه وکړم؟</button><button type="button">له تاسو سره څنګه اړیکه ونیسم؟</button></div>
+<div id="sarwanVoiceControls"><input id="sarwanVoiceQuestion" type="text" placeholder="خپله پوښتنه ولیکئ..." autocomplete="off"><button id="sarwanVoiceMic" type="button" title="خبرې وکړئ">🎤</button><button id="sarwanVoiceSend" type="button">ولېږه</button></div>
+</section>
+<script id="sarwan-voice-agent-script">
+(function(){
+ const $=id=>document.getElementById(id),launcher=$('sarwanVoiceLauncher'),panel=$('sarwanVoicePanel');if(!launcher||!panel)return;
+ const messages=$('sarwanVoiceMessages'),question=$('sarwanVoiceQuestion'),status=$('sarwanVoiceStatus'),mic=$('sarwanVoiceMic');
+ let data={},docs=[],loaded=false,recognition=null,listening=false,lang='ps';
+ const locale=()=>({ps:'ps-AF',fa:'fa-IR',en:'en-US'}[lang]||'ps-AF');
+ function clean(s){return String(s||'').toLocaleLowerCase().normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[^\p{L}\p{N}\s@.+-]/gu,' ').replace(/\s+/g,' ').trim();}
+ const stop=new Set(['څه','څنګه','کوم','کومه','د','په','کې','ته','له','سره','راکړه','وکړم','ده','دی','ایا','زه','تاسو','ستاسو','مونږ','زموږ','the','is','are','how','what','where','when','can','i','you','your','do','does','a','an','to','of','for','and','in','on','with','please','چی','چې','را','می','من','از','برای','چه','چطور','کدام','است','در','به','شما']);
+ function add(title,text){text=String(text||'').trim();if(text.length>8)docs.push({title,text,all:clean(title+' '+text)});}
+ function walk(v,path){if(v==null)return;if(typeof v==='string'||typeof v==='number'||typeof v==='boolean'){add(path,v);return;}if(Array.isArray(v)){v.forEach((x,i)=>walk(x,path+' '+(i+1)));return;}if(typeof v==='object')for(const [k,x] of Object.entries(v)){if(['image','video','banner','url','url1','url2','id'].includes(k))continue;walk(x,path+' '+k);}}
+ function build(){docs=[];const labels={hero:'د کورپاڼې معلومات',about:'زموږ په اړه',courses:'کورسونه',announcements:'اعلانات',programs:'پروګرامونه',events:'فعالیتونه',exam:'آنلاین امتحان',lottery:'لاټري',register:'نوملیکنه',enrollments:'د نوملیکنې پروګرامونه',apps:'اپلېکېشنونه',books:'کتابونه',gallery:'عکسونه',videos:'ویډیوګانې',sections:'د ویب‌سایټ برخې',featuredCards:'ځانګړي معلومات',homeMessage:'د کورپاڼې اعلان'};for(const [k,v] of Object.entries(data))walk(v,labels[k]||k);
+ document.querySelectorAll('main .panel').forEach(p=>add(p.querySelector('h1,h2')?.textContent||p.id,p.textContent));
+ add('اړیکې او د تماس معلومات','د تلیفون شمېره 0779089738. ایمیل matiullahsarwan0@gmail.com. واټساپ 0779089738. کابل افغانستان.');
+ add('آنلاین لاټري','د آنلاین لاټري سیستم لینک https://sarwanacademy.mooo.com/');add('آنلاین امتحان','د آنلاین امتحانونو سیستم د اکاډمۍ په ویب‌سایټ کې شته.');}
+ async function load(){if(loaded)return;status.textContent='د ویب‌سایټ معلومات لوستل کېږي...';try{const r=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/rest/v1/academy_content?id=eq.1&select=data',{headers:{apikey:'sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s'}});if(r.ok){const rows=await r.json();data=rows?.[0]?.data||{};}}catch(e){}build();loaded=true;status.textContent='چمتو دی. خپله پوښتنه وکړئ.';}
+ function reply(q){const query=clean(q),terms=query.split(' ').filter(x=>x.length>1&&!stop.has(x));if(!terms.length)return 'مهرباني وکړئ خپله پوښتنه لږ روښانه ولیکئ.';
+ const extra=[];const groups=[
+ [['تلیفون','شمېره','موبایل','phone','number','contact','تماس','واټساپ','whatsapp'],['اړیکې','0779089738','matiullahsarwan0@gmail.com']],
+ [['کورس','کورسونه','course','courses','درس','زده','تعلیم'],['courses','کورسونه']],
+ [['لاټري','lottery','قرعه','قرعهکشي'],['lottery','لاټري']],
+ [['امتحان','ازموینه','exam','test'],['exam','امتحان']],
+ [['نوملیکنه','ثبت','راجستر','register','registration','داخلې'],['register','نوملیکنه','enrollments']],
+ [['اپلېکېشن','اپلیکیشن','app','apps','apk'],['apps','اپلېکېشن']],
+ [['کتاب','کتابونه','book','books'],['books','کتابونه']],
+ [['اعلان','خبرتیا','خبرونه','announcement'],['announcements','اعلان']],
+ [['زموږ په اړه','about','اکاډمي'],['about','زموږ په اړه']]
+ ];for(const [tr,ex] of groups)if(tr.some(x=>query.includes(clean(x))))extra.push(...ex);
+ const words=[...new Set([...terms,...extra])];const hits=docs.map((d,i)=>({d,i,score:words.reduce((n,w)=>n+(d.all.includes(w)?(w.length>5?2.5:1.5):0)+(clean(d.title).includes(w)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ if(!hits.length||hits[0].score<2.2)return 'بښنه غواړم، د دې پوښتنې کره ځواب د ویب‌سایټ په موجودو معلوماتو کې ونه موندل شو. د نورو معلوماتو لپاره په 0779089738 یا matiullahsarwan0@gmail.com اړیکه ونیسئ.';
+ const chosen=hits.slice(0,3).filter(x=>x.score>=Math.max(2.2,hits[0].score*.48));const lines=[];for(const h of chosen){const t=h.d.text.replace(/\s+/g,' ').trim();if(t&&!lines.includes(t))lines.push(t);}
+ let out=lines.slice(0,3).join('\n\n');return out.length>950?out.slice(0,947)+'...':out||'د دې پوښتنې لپاره بشپړ معلومات نشته.';}
+ function speak(t){if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=locale();u.rate=.94;speechSynthesis.speak(u);}catch(e){}}
+ function add(t,who){const el=document.createElement('div');el.className='sarwan-voice-msg '+who;el.textContent=t;messages.append(el);messages.scrollTop=messages.scrollHeight;}
+ async function ask(q){q=String(q||'').trim();if(!q)return;add(q,'user');question.value='';await load();const ans=reply(q);add(ans,'bot');status.textContent='ځواب د ویب‌سایټ له معلوماتو څخه دی.';speak(ans);}
+ launcher.onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')){question.focus();load();}};
+ $('sarwanVoiceClose').onclick=()=>{panel.classList.remove('open');if(listening&&recognition)recognition.stop();};
+ $('sarwanVoiceSend').onclick=()=>ask(question.value);question.onkeydown=e=>{if(e.key==='Enter')ask(question.value);};
+ $('sarwanVoiceSuggestions').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent);};
+ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;}));
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){recognition=new SR();recognition.continuous=false;recognition.interimResults=true;recognition.maxAlternatives=1;recognition.onstart=()=>{listening=true;mic.classList.add('listening');status.textContent='اورم... خپله پوښتنه ووایئ.';};recognition.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;if(t)question.value=t;if(e.results[e.results.length-1].isFinal)ask(t);};recognition.onerror=e=>{status.textContent=e.error==='not-allowed'?'مایکروفون ته اجازه ورکړئ.':'غږ ونه پېژندل شو. پوښتنه ولیکئ.';};recognition.onend=()=>{listening=false;mic.classList.remove('listening');};}
+ else{mic.disabled=true;mic.title='دا براوزر د غږ پېژندنه نه ملاتړ کوي؛ پوښتنه ولیکئ.';status.textContent='دا براوزر غږ نه پېژني. پوښتنه ولیکئ.';}
+ mic.onclick=()=>{if(!recognition){status.textContent='د غږ پېژندنې لپاره Chrome وکاروئ.';return;}if(listening){recognition.stop();return;}lang=document.documentElement.lang==='en'?'en':document.documentElement.lang==='fa'?'fa':'ps';recognition.lang=locale();try{recognition.start();}catch(e){status.textContent='مایکروفون بوخت دی، لږ وروسته بیا هڅه وکړئ.';}};
+})();
+</script></body></html>

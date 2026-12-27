@@ -154,7 +154,7 @@ header .navrow>.visitor-counter{order:1!important;position:static!important;alig
 #sarwanVoiceSuggestions button{border:1px solid #d4e0ea;border-radius:20px;background:#f5f9fc;color:#234b6d;padding:6px 9px;font:11px Tahoma,Arial;cursor:pointer}
 @media(max-width:600px){#sarwanVoiceLauncher{right:12px;bottom:14px;padding:11px 14px}#sarwanVoicePanel{right:8px;bottom:68px;width:calc(100vw - 16px);height:min(72dvh,570px)}}
 </style>
-<style id="sarwan-voice-launcher-visibility">#sarwanVoiceLauncher:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}#sarwanVoiceLauncher{position:fixed!important;right:50%!important;transform:translateX(50%)!important;top:10px!important;bottom:auto!important;z-index:2147483000!important;padding:8px 12px!important;font-size:12px!important}@media(max-width:600px){#sarwanVoiceLauncher{right:50%!important;transform:translateX(50%)!important;top:7px!important;bottom:auto!important;padding:7px 9px!important;font-size:11px!important}}</style></head>
+<style id="sarwan-voice-agent-enhancements">#sarwanVoicePanel{border-radius:20px;box-shadow:0 18px 55px #071d3470}#sarwanVoiceHead{padding:14px 12px 14px 15px}#sarwanVoiceHead strong{font-size:14px}.sarwan-voice-head-actions{display:flex;align-items:center;gap:5px}.sarwan-voice-head-actions button{border:1px solid #ffffff55;background:#ffffff1c;color:white;border-radius:8px;padding:7px 8px;font:11px Tahoma;cursor:pointer}.sarwan-voice-head-actions #sarwanVoiceClose{width:30px;height:30px;padding:0;font-size:20px}#sarwanVoiceMessages{gap:11px;padding:14px;background:linear-gradient(180deg,#f3f8fc,#edf3f8)}.sarwan-voice-msg{max-width:92%;padding:11px 13px;border-radius:15px;box-shadow:0 2px 7px #183b5a0b;font-size:13px;line-height:1.9}.sarwan-voice-msg.bot{border-radius:4px 15px 15px 15px}.sarwan-voice-msg.user{border-radius:15px 4px 15px 15px}#sarwanVoiceStatus{display:flex;align-items:center;gap:7px;padding:8px 12px;min-height:32px;background:#fff;border-top:1px solid #edf1f5}.voice-status-dot{width:7px;height:7px;border-radius:50%;background:#20a36b;display:inline-block;flex:none}#sarwanVoiceSuggestions{padding:8px 10px 10px;gap:7px;border-top:1px solid #eef2f6}#sarwanVoiceSuggestions span{width:100%;font-size:10px;color:#718397}#sarwanVoiceSuggestions button{font-size:11px;padding:7px 10px;background:#f4f8fc}#sarwanVoiceControls{padding:11px;gap:7px}#sarwanVoiceQuestion{border-radius:12px;padding:12px;font-size:14px;outline:none}#sarwanVoiceQuestion:focus{border-color:#1681c5;box-shadow:0 0 0 3px #1681c522}#sarwanVoiceSend,#sarwanVoiceMic{border-radius:12px;min-height:42px}#sarwanVoiceSend{padding:10px 15px}#sarwanVoiceMic{min-width:45px}@media(max-width:600px){#sarwanVoicePanel{height:min(78dvh,640px);bottom:10px}#sarwanVoiceHead{padding:11px 9px}.sarwan-voice-head-actions button{padding:6px 6px;font-size:10px}#sarwanVoiceMessages{padding:11px}#sarwanVoiceSuggestions{max-height:105px;overflow:auto}#sarwanVoiceControls{padding:9px}}.sarwan-voice-msg.bot a{color:#1268a0}</style><style id="sarwan-voice-launcher-visibility">#sarwanVoiceLauncher:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}#sarwanVoiceLauncher{position:fixed!important;right:50%!important;transform:translateX(50%)!important;top:10px!important;bottom:auto!important;z-index:2147483000!important;padding:8px 12px!important;font-size:12px!important}@media(max-width:600px){#sarwanVoiceLauncher{right:50%!important;transform:translateX(50%)!important;top:7px!important;bottom:auto!important;padding:7px 9px!important;font-size:11px!important}}</style></head>
 <body>
 <div class="top"><span><a href="tel:0779089738" style="color:inherit;text-decoration:none">☎ 0779089738</a>　 <a href="mailto:matiullahsarwan0@gmail.com" style="color:inherit;text-decoration:none">✉ matiullahsarwan0@gmail.com</a>　⌖ Afghanistan</span><span class="social">f　◎　▶　♪　⌕</span></div>
 <header><div class="navrow">
@@ -534,10 +534,10 @@ header nav button:hover,.btn:hover,#homeAppsLink:hover{filter:brightness(1.12);t
 header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
 </style><button id="sarwanVoiceLauncher" type="button" aria-label="د څاروان اکاډمۍ غږیز مرستیال">🎙️ غږیز مرستیال</button>
 <section id="sarwanVoicePanel" aria-label="د څاروان اکاډمۍ غږیز مرستیال">
-<div id="sarwanVoiceHead"><div><strong>د څاروان اکاډمۍ مرستیال</strong><small>د ویب‌سایټ له معلوماتو ځواب درکوي</small></div><button id="sarwanVoiceClose" type="button" aria-label="بندول">×</button></div>
+<div id="sarwanVoiceHead"><div><strong>د څاروان اکاډمۍ هوښیار مرستیال</strong><small>په پښتو پوښتنه وکړئ، ځواب به درکړي</small></div><div class="sarwan-voice-head-actions"><button id="sarwanVoiceClear" type="button" title="خبرې پاکول">پاکول</button><button id="sarwanVoiceStop" type="button" title="غږ بندول">غږ بند</button><button id="sarwanVoiceClose" type="button" aria-label="بندول">×</button></div></div>
 <div id="sarwanVoiceMessages"><div class="sarwan-voice-msg bot">سلام! د اکاډمۍ د کورسونو، امتحانونو، لاټرۍ، نوملیکنې او اړیکو په اړه پوښتنه وکړئ. د مایکروفون تڼۍ کېکاږئ یا خپله پوښتنه ولیکئ.</div></div>
-<div id="sarwanVoiceStatus">چمتو دی. د غږ لپاره د مایکروفون اجازه ورکړئ.</div>
-<div id="sarwanVoiceSuggestions"><button type="button">کوم کورسونه لرئ؟</button><button type="button">څنګه نوملیکنه وکړم؟</button><button type="button">له تاسو سره څنګه اړیکه ونیسم؟</button></div>
+<div id="sarwanVoiceStatus"><span class="voice-status-dot"></span> چمتو دی. پوښتنه ولیکئ یا مایکروفون وکاروئ.</div>
+<div id="sarwanVoiceSuggestions"><span>چټکې پوښتنې:</span><button type="button">کوم کورسونه لرئ؟</button><button type="button">څنګه نوملیکنه وکړم؟</button><button type="button">آنلاین امتحان څنګه ورکوم؟</button><button type="button">د لاټرۍ برخه چیرته ده؟</button><button type="button">له تاسو سره څنګه اړیکه ونیسم؟</button></div>
 <div id="sarwanVoiceControls"><input id="sarwanVoiceQuestion" type="text" placeholder="خپله پوښتنه ولیکئ..." autocomplete="off"><button id="sarwanVoiceMic" type="button" title="خبرې وکړئ">🎤</button><button id="sarwanVoiceSend" type="button">ولېږه</button></div>
 </section>
 <script id="sarwan-voice-agent-script">
@@ -546,7 +546,7 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
  if(!launcher||!panel)return;
  const messages=$('sarwanVoiceMessages'),question=$('sarwanVoiceQuestion'),status=$('sarwanVoiceStatus'),mic=$('sarwanVoiceMic');
  let data={},docs=[],loaded=false,loading=null,recognition=null,listening=false,lang='ps';
- let activeVoiceAudio=null;
+ let activeVoiceAudio=null,lastVoiceAudioUrl='',audioEnabled=true;
  const locale=()=>({ps:'ps-AF',fa:'fa-IR',en:'en-US'}[lang]||'ps-AF');
  function clean(s){return String(s||'').toLocaleLowerCase().normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[^\p{L}\p{N}\s@.+-]/gu,' ').replace(/\s+/g,' ').trim();}
  const stop=new Set(['څه','څنګه','کوم','کومه','د','په','کې','ته','له','سره','راکړه','وکړم','ده','دی','ایا','زه','تاسو','ستاسو','مونږ','زموږ','لرئ','لري','the','is','are','how','what','where','when','can','i','you','your','do','does','a','an','to','of','for','and','in','on','with','please','چی','چې','را','می','من','از','برای','چه','چطور','کدام','است','در','به','شما']);
@@ -650,7 +650,7 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
   if(hits.length)return 'په وېب‌سایټ کې د پوښتنې اړوند دا معلومات وموندل شول:\n\n'+hits.map(x=>x.d.text.slice(0,350)).join('\n\n');
   return 'بښنه غواړم، د دې پوښتنې په اړه په وېب‌سایټ کې کره او تایید شوي معلومات ونه موندل شول. نه غواړم ناسم ځواب درکړم. د نورو معلوماتو لپاره 0779089738 ته زنګ ووهئ یا matiullahsarwan0@gmail.com ته ایمیل واستوئ.';
  }
- function addMessage(t,who){const el=document.createElement('div');el.className='sarwan-voice-msg '+who;el.textContent=t;messages.append(el);messages.scrollTop=messages.scrollHeight;}
+ function addMessage(t,who){const el=document.createElement('div');el.className='sarwan-voice-msg '+who;el.textContent=t;messages.append(el);messages.scrollTop=messages.scrollHeight;return el;}
  async function ask(q){
   q=String(q||'').trim();if(!q)return;addMessage(q,'user');question.value='';
   status.textContent='د AI مرستیال ځواب چمتو کوي...';
@@ -666,8 +666,9 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
    if(result.audio){
     try{
      if(activeVoiceAudio){activeVoiceAudio.pause();activeVoiceAudio=null;}
-     activeVoiceAudio=new Audio('data:'+(result.audioMime||'audio/wav')+';base64,'+result.audio);
-     activeVoiceAudio.play().then(()=>{status.textContent='ځواب په پښتو غږ لوستل کېږي.';}).catch(()=>{status.textContent='پښتو ځواب چمتو دی. د غږ د اورېدو لپاره د موبایل غږ فعال کړئ.';});
+     lastVoiceAudioUrl='data:'+(result.audioMime||'audio/wav')+';base64,'+result.audio;
+     if(audioEnabled){activeVoiceAudio=new Audio(lastVoiceAudioUrl);activeVoiceAudio.play().then(()=>{status.textContent='ځواب په پښتو غږ لوستل کېږي.';}).catch(()=>{status.textContent='پښتو ځواب چمتو دی. د غږ د اورېدو لپاره د موبایل غږ فعال کړئ.';});}
+     else status.textContent='ځواب چمتو دی. د غږ اورېدو لپاره «غږ بند» تڼۍ بېرته فعاله کړئ.';
     }catch(audioError){status.textContent='ځواب په پښتو دی، خو غږیز فایل پلی نه شو.';}
    }else{
     status.textContent=result.audioError||'پښتو ځواب چمتو دی؛ غږیز خدمت اوس فعال نه دی.';
@@ -680,6 +681,8 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
  }
  launcher.onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')){question.focus();load();}};
  $('sarwanVoiceClose').onclick=()=>{panel.classList.remove('open');if(listening&&recognition)recognition.stop();};
+ $('sarwanVoiceStop').onclick=()=>{audioEnabled=!audioEnabled;if(activeVoiceAudio){activeVoiceAudio.pause();activeVoiceAudio.currentTime=0;activeVoiceAudio=null;} $('sarwanVoiceStop').textContent=audioEnabled?'غږ بند':'غږ چالان';status.textContent=audioEnabled?'د ځواب غږ فعال شو.':'د ځواب غږ بند شو؛ لیکلی ځواب به ښکاري.';};
+ $('sarwanVoiceClear').onclick=()=>{if(activeVoiceAudio){activeVoiceAudio.pause();activeVoiceAudio=null;}messages.innerHTML='<div class="sarwan-voice-msg bot">خبرې پاکې شوې. خپله نوې پوښتنه ولیکئ.</div>';status.textContent='چمتو دی. نوې پوښتنه وکړئ.';};
  $('sarwanVoiceSend').onclick=()=>ask(question.value);
  question.onkeydown=e=>{if(e.key==='Enter')ask(question.value);};
  $('sarwanVoiceSuggestions').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent);};

@@ -54,6 +54,22 @@ jobs:
                       if data[:2]==b'\xff\xd8':
                           with open(path,'wb') as f: f.write(data)
                   except Exception as e: print('Photo download',category,e)
+          def article_image(url):
+              try:
+                  from html.parser import HTMLParser
+                  class Meta(HTMLParser):
+                      def __init__(self): super().__init__(); self.image=''
+                      def handle_starttag(self,tag,attrs):
+                          a=dict(attrs)
+                          if tag=='meta' and (a.get('property','').lower() in ('og:image','og:image:url') or a.get('name','').lower()=='twitter:image'):
+                              u=a.get('content','')
+                              if u.startswith('https://') and not self.image: self.image=u
+                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=8) as response:
+                      page=response.read(350000).decode('utf-8','replace')
+                  parser=Meta(); parser.feed(page)
+                  return parser.image
+              except Exception: return ''
           out=[]; seen=set()
           for category,label,limit,query in groups:
               candidates=[]
@@ -97,6 +113,8 @@ jobs:
                   except Exception as e:
                       print('Translation failed',e);continue
                   seen.add(key)
+                  if not item['image']:
+                      item['image']=article_image(item['url'])
                   item.update(title=title,country=('نړیوال' if category in ('health','economy_world') else 'افغانستان'),category=category,categoryLabel=label)
                   out.append(item);count+=1
                   if count>=limit: break

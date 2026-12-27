@@ -542,46 +542,125 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
 </section>
 <script id="sarwan-voice-agent-script">
 (function(){
- const $=id=>document.getElementById(id),launcher=$('sarwanVoiceLauncher'),panel=$('sarwanVoicePanel');if(!launcher||!panel)return;
+ const $=id=>document.getElementById(id),launcher=$('sarwanVoiceLauncher'),panel=$('sarwanVoicePanel');
+ if(!launcher||!panel)return;
  const messages=$('sarwanVoiceMessages'),question=$('sarwanVoiceQuestion'),status=$('sarwanVoiceStatus'),mic=$('sarwanVoiceMic');
- let data={},docs=[],loaded=false,recognition=null,listening=false,lang='ps';
+ let data={},docs=[],loaded=false,loading=null,recognition=null,listening=false,lang='ps';
  const locale=()=>({ps:'ps-AF',fa:'fa-IR',en:'en-US'}[lang]||'ps-AF');
  function clean(s){return String(s||'').toLocaleLowerCase().normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[^\p{L}\p{N}\s@.+-]/gu,' ').replace(/\s+/g,' ').trim();}
- const stop=new Set(['څه','څنګه','کوم','کومه','د','په','کې','ته','له','سره','راکړه','وکړم','ده','دی','ایا','زه','تاسو','ستاسو','مونږ','زموږ','the','is','are','how','what','where','when','can','i','you','your','do','does','a','an','to','of','for','and','in','on','with','please','چی','چې','را','می','من','از','برای','چه','چطور','کدام','است','در','به','شما']);
- function add(title,text){text=String(text||'').trim();if(text.length>8)docs.push({title,text,all:clean(title+' '+text)});}
- function walk(v,path){if(v==null)return;if(typeof v==='string'||typeof v==='number'||typeof v==='boolean'){add(path,v);return;}if(Array.isArray(v)){v.forEach((x,i)=>walk(x,path+' '+(i+1)));return;}if(typeof v==='object')for(const [k,x] of Object.entries(v)){if(['image','video','banner','url','url1','url2','id'].includes(k))continue;walk(x,path+' '+k);}}
- function build(){docs=[];const labels={hero:'د کورپاڼې معلومات',about:'زموږ په اړه',courses:'کورسونه',announcements:'اعلانات',programs:'پروګرامونه',events:'فعالیتونه',exam:'آنلاین امتحان',lottery:'لاټري',register:'نوملیکنه',enrollments:'د نوملیکنې پروګرامونه',apps:'اپلېکېشنونه',books:'کتابونه',gallery:'عکسونه',videos:'ویډیوګانې',sections:'د ویب‌سایټ برخې',featuredCards:'ځانګړي معلومات',homeMessage:'د کورپاڼې اعلان'};for(const [k,v] of Object.entries(data))walk(v,labels[k]||k);
- document.querySelectorAll('main .panel').forEach(p=>add(p.querySelector('h1,h2')?.textContent||p.id,p.textContent));
- add('اړیکې او د تماس معلومات','د تلیفون شمېره 0779089738. ایمیل matiullahsarwan0@gmail.com. واټساپ 0779089738. کابل افغانستان.');
- add('آنلاین لاټري','د آنلاین لاټري سیستم لینک https://sarwanacademy.mooo.com/');add('آنلاین امتحان','د آنلاین امتحانونو سیستم د اکاډمۍ په ویب‌سایټ کې شته.');}
- async function load(){if(loaded)return;status.textContent='د ویب‌سایټ معلومات لوستل کېږي...';try{const r=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/rest/v1/academy_content?id=eq.1&select=data',{headers:{apikey:'sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s'}});if(r.ok){const rows=await r.json();data=rows?.[0]?.data||{};}}catch(e){}build();const disabled=data.voiceAgentSettings?.enabled===false;launcher.hidden=disabled;if(disabled)panel.classList.remove('open');loaded=true;status.textContent='چمتو دی. خپله پوښتنه وکړئ.';}
- function reply(q){const query=clean(q),terms=query.split(' ').filter(x=>x.length>1&&!stop.has(x));if(!terms.length)return 'مهرباني وکړئ خپله پوښتنه لږ روښانه ولیکئ.';
- const extra=[];const groups=[
- [['تلیفون','شمېره','موبایل','phone','number','contact','تماس','واټساپ','whatsapp'],['اړیکې','0779089738','matiullahsarwan0@gmail.com']],
- [['کورس','کورسونه','course','courses','درس','زده','تعلیم'],['courses','کورسونه']],
- [['لاټري','lottery','قرعه','قرعهکشي'],['lottery','لاټري']],
- [['امتحان','ازموینه','exam','test'],['exam','امتحان']],
- [['نوملیکنه','ثبت','راجستر','register','registration','داخلې'],['register','نوملیکنه','enrollments']],
- [['اپلېکېشن','اپلیکیشن','app','apps','apk'],['apps','اپلېکېشن']],
- [['کتاب','کتابونه','book','books'],['books','کتابونه']],
- [['اعلان','خبرتیا','خبرونه','announcement'],['announcements','اعلان']],
- [['زموږ په اړه','about','اکاډمي'],['about','زموږ په اړه']]
- ];for(const [tr,ex] of groups)if(tr.some(x=>query.includes(clean(x))))extra.push(...ex);
- const words=[...new Set([...terms,...extra])];const hits=docs.map((d,i)=>({d,i,score:words.reduce((n,w)=>n+(d.all.includes(w)?(w.length>5?2.5:1.5):0)+(clean(d.title).includes(w)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
- if(!hits.length||hits[0].score<2.2)return 'بښنه غواړم، د دې پوښتنې کره ځواب د ویب‌سایټ په موجودو معلوماتو کې ونه موندل شو. د نورو معلوماتو لپاره په 0779089738 یا matiullahsarwan0@gmail.com اړیکه ونیسئ.';
- const chosen=hits.slice(0,3).filter(x=>x.score>=Math.max(2.2,hits[0].score*.48));const lines=[];for(const h of chosen){const t=h.d.text.replace(/\s+/g,' ').trim();if(t&&!lines.includes(t))lines.push(t);}
- let out=lines.slice(0,3).join('\n\n');return out.length>950?out.slice(0,947)+'...':out||'د دې پوښتنې لپاره بشپړ معلومات نشته.';}
- function speak(t){if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=locale();u.rate=.94;speechSynthesis.speak(u);}catch(e){}}
- function add(t,who){const el=document.createElement('div');el.className='sarwan-voice-msg '+who;el.textContent=t;messages.append(el);messages.scrollTop=messages.scrollHeight;}
- async function ask(q){q=String(q||'').trim();if(!q)return;add(q,'user');question.value='';await load();const ans=reply(q);add(ans,'bot');status.textContent='ځواب د ویب‌سایټ له معلوماتو څخه دی.';speak(ans);}
+ const stop=new Set(['څه','څنګه','کوم','کومه','د','په','کې','ته','له','سره','راکړه','وکړم','ده','دی','ایا','زه','تاسو','ستاسو','مونږ','زموږ','لرئ','لري','the','is','are','how','what','where','when','can','i','you','your','do','does','a','an','to','of','for','and','in','on','with','please','چی','چې','را','می','من','از','برای','چه','چطور','کدام','است','در','به','شما']);
+ function add(title,text){text=String(text||'').trim();if(text.length>2)docs.push({title,text,all:clean(title+' '+text)});}
+ function walk(v,path){
+  if(v==null)return;
+  if(typeof v==='string'||typeof v==='number'||typeof v==='boolean'){add(path,v);return;}
+  if(Array.isArray(v)){v.forEach((x,i)=>walk(x,path+' '+(i+1)));return;}
+  if(typeof v==='object')for(const [k,x] of Object.entries(v)){
+   if(['image','video','banner','url','url1','url2','id'].includes(k))continue;
+   walk(x,path+' '+k);
+  }
+ }
+ function build(){
+  docs=[];
+  const labels={hero:'د کورپاڼې معلومات',about:'زموږ په اړه',courses:'کورسونه تعلیمي کورسونه',announcements:'اعلانات خبرتیاوې',programs:'پروګرامونه',events:'فعالیتونه',exam:'آنلاین امتحان ازموینه',lottery:'لاټري قرعه کشي',register:'نوملیکنه ثبت نام',enrollments:'د نوملیکنې پروګرامونه',apps:'اپلېکېشنونه موبایل اپلیکیشن',books:'کتابونه',gallery:'عکسونه',videos:'ویډیوګانې',sections:'د ویب‌سایټ برخې',featuredCards:'ځانګړي معلومات',homeMessage:'د کورپاڼې اعلان',contact:'اړیکې تماس'};
+  for(const [k,v] of Object.entries(data))walk(v,labels[k]||k);
+  document.querySelectorAll('main .panel, main section, main article').forEach(p=>{
+   const t=p.innerText||p.textContent||'';if(t.trim().length>12)add(p.querySelector('h1,h2,h3')?.textContent||p.id||'د ویب‌سایټ معلومات',t);
+  });
+  add('اړیکې تماس تلیفون شمېره واټساپ','د تلیفون او واټساپ شمېره 0779089738. ایمیل matiullahsarwan0@gmail.com. کابل افغانستان.');
+  add('آنلاین لاټري','د آنلاین لاټري سیستم لینک https://sarwanacademy.mooo.com/');
+  add('آنلاین امتحان ازموینه','د آنلاین امتحانونو سیستم د اکاډمۍ په ویب‌سایټ کې شته.');
+ }
+ async function load(){
+  if(loaded)return true;if(loading)return loading;
+  loading=(async()=>{
+   status.textContent='د ویب‌سایټ معلومات لوستل کېږي...';
+   try{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    const r=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/rest/v1/academy_content?id=eq.1&select=data',{
+     headers:{apikey:'sb_publishable_YHTVx4D1UmveEENhEGQGfQ_HIeU6z-s',Accept:'application/json'},cache:'no-store',signal:controller.signal
+    });clearTimeout(timer);
+    if(!r.ok)throw Error('د معلوماتو سرور ځواب ورنه کړ ('+r.status+')');
+    const rows=await r.json();if(!Array.isArray(rows)||!rows[0]||!rows[0].data)throw Error('د اکاډمۍ معلومات تش دي.');
+    data=rows[0].data;build();loaded=true;
+    launcher.hidden=data.voiceAgentSettings?.enabled===false;
+    status.textContent='معلومات ولوستل شول. اوس پوښتنه وکړئ.';
+    return true;
+   }catch(e){
+    build();status.textContent='د ویب‌سایټ معلومات نه شول لوستل کېدای. انټرنېټ وګورئ او بیا هڅه وکړئ.';
+    console.error('Sarwan voice data load:',e);return false;
+   }finally{loading=null;}
+  })();return loading;
+ }
+ function reply(q){
+  const query=clean(q);
+  const groups=[
+   {terms:['کورس','کورسونه','course','courses','درس','زده کړه','تعلیم','تریننګ','training','meal'],keys:['کورسونه','courses'],fallback:'اوس د اکاډمۍ په معلوماتو کې دا کورس ثبت دی: MEAL آنلاین ټرېنینګ. د کورس د نوم او تازه اعلانونو لپاره د کورسونو برخه وګورئ.'},
+   {terms:['لاټري','lottery','قرعه','ګټونکی'],keys:['lottery','لاټري'],fallback:'د اکاډمۍ په وېب‌سایټ کې د آنلاین لاټرۍ برخه شته.'},
+   {terms:['امتحان','ازموینه','exam','test','نتیجه','پایله'],keys:['exam','امتحان'],fallback:'د آنلاین امتحانونو برخه د اکاډمۍ په وېب‌سایټ کې شته. د امتحانونو برخه پرانیزئ.'},
+   {terms:['نوملیکنه','ثبت نام','راجستر','register','registration','داخلې'],keys:['register','نوملیکنه','enrollments'],fallback:'د نوملیکنې لپاره د وېب‌سایټ د نوملیکنې برخه وګورئ. هلته د شته پروګرامونو معلومات او فورمه موندل کېږي.'},
+   {terms:['اپلېکېشن','اپلیکیشن','app','apps','apk'],keys:['apps','اپلېکېشن'],fallback:'د موبایل اپلېکېشنونو لپاره د وېب‌سایټ د اپلېکېشنونو برخه وګورئ.'},
+   {terms:['کتاب','کتابونه','book','books'],keys:['books','کتابونه'],fallback:'د کتابونو معلومات د وېب‌سایټ په کتابونو برخه کې خپرېږي.'},
+   {terms:['اعلان','خبرتیا','خبرونه','announcement'],keys:['announcements','اعلان'],fallback:'د اکاډمۍ تازه اعلانونه د اعلاناتو په برخه کې وګورئ.'},
+   {terms:['زموږ په اړه','about','اکاډمي','موخه','خدمتونه'],keys:['about','زموږ په اړه'],fallback:'ساروان اکاډمي یوه انلاین تعلیمي، معلوماتي او ټکنالوژیکه وېب‌پاڼه ده. د لاټرۍ، انلاین ازموینو، انلاین درسونو، معلوماتو او موبایل اپلېکېشنونو خدمتونه وړاندې کوي.'},
+   {terms:['تلیفون','شمېره','موبایل','phone','number','contact','تماس','واټساپ','whatsapp','ایمیل','email'],keys:['اړیکې','contact'],fallback:'د اړیکې شمېره: 0779089738. ایمیل: matiullahsarwan0@gmail.com.'}
+  ];
+  const matched=groups.filter(g=>g.terms.some(t=>query.includes(clean(t))));
+  const terms=query.split(' ').filter(x=>x.length>1&&!stop.has(x));
+  const candidates=docs.map(d=>({d,score:terms.reduce((n,w)=>n+(d.all.includes(w)?(w.length>4?2:1):0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  const lines=[];
+  for(const g of matched){
+   const relevant=docs.filter(d=>g.keys.some(k=>d.all.includes(clean(k))||clean(d.title).includes(clean(k))));
+   const sorted=relevant.map(d=>({d,score:terms.reduce((n,w)=>n+(d.all.includes(w)?2:0),0)})).sort((a,b)=>b.score-a.score);
+   const useful=sorted.filter(x=>x.d.text.length>3).slice(0,4);
+   if(useful.length)useful.forEach(x=>{if(!lines.includes(x.d.text))lines.push(x.d.text);});
+   else lines.push(g.fallback);
+  }
+  if(!lines.length&&candidates.length)candidates.slice(0,3).forEach(x=>{if(!lines.includes(x.d.text))lines.push(x.d.text);});
+  if(!lines.length)return 'بښنه غواړم، د دې پوښتنې په اړه په وېب‌سایټ کې کره معلومات ونه موندل شول. د نورو معلوماتو لپاره 0779089738 ته زنګ ووهئ یا matiullahsarwan0@gmail.com ته ایمیل واستوئ.';
+  let out=lines.join('\n\n');return out.length>1100?out.slice(0,1097)+'...':out;
+ }
+ function speak(t){
+  if(!('speechSynthesis'in window))return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=locale();u.rate=.94;speechSynthesis.speak(u);}catch(e){console.warn(e);}
+ }
+ function addMessage(t,who){const el=document.createElement('div');el.className='sarwan-voice-msg '+who;el.textContent=t;messages.append(el);messages.scrollTop=messages.scrollHeight;}
+ async function ask(q){
+  q=String(q||'').trim();if(!q)return;addMessage(q,'user');question.value='';
+  const ok=await load();if(!ok){addMessage('اوس د وېب‌سایټ معلوماتو سرور ته لاسرسی نشته. مهرباني وکړئ لږ وروسته بیا هڅه وکړئ.','bot');return;}
+  const ans=reply(q);addMessage(ans,'bot');status.textContent='ځواب د وېب‌سایټ له معلوماتو برابر شو.';speak(ans);
+ }
  launcher.onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')){question.focus();load();}};
  $('sarwanVoiceClose').onclick=()=>{panel.classList.remove('open');if(listening&&recognition)recognition.stop();};
- $('sarwanVoiceSend').onclick=()=>ask(question.value);question.onkeydown=e=>{if(e.key==='Enter')ask(question.value);};
+ $('sarwanVoiceSend').onclick=()=>ask(question.value);
+ question.onkeydown=e=>{if(e.key==='Enter')ask(question.value);};
  $('sarwanVoiceSuggestions').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent);};
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;}));
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){recognition=new SR();recognition.continuous=false;recognition.interimResults=true;recognition.maxAlternatives=1;recognition.onstart=()=>{listening=true;mic.classList.add('listening');status.textContent='اورم... خپله پوښتنه ووایئ.';};recognition.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;if(t)question.value=t;if(e.results[e.results.length-1].isFinal)ask(t);};recognition.onerror=e=>{status.textContent=e.error==='not-allowed'?'مایکروفون ته اجازه ورکړئ.':'غږ ونه پېژندل شو. پوښتنه ولیکئ.';};recognition.onend=()=>{listening=false;mic.classList.remove('listening');};}
- else{mic.disabled=true;mic.title='دا براوزر د غږ پېژندنه نه ملاتړ کوي؛ پوښتنه ولیکئ.';status.textContent='دا براوزر غږ نه پېژني. پوښتنه ولیکئ.';}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){
+  recognition=new SR();recognition.continuous=false;recognition.interimResults=true;recognition.maxAlternatives=1;
+  recognition.onstart=()=>{listening=true;mic.classList.add('listening');status.textContent='اورم... خپله پوښتنه ووایئ.';};
+  recognition.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;if(t)question.value=t;if(e.results[e.results.length-1].isFinal)ask(t);};
+  recognition.onerror=e=>{const msgs={'not-allowed':'مایکروفون ته اجازه نشته. د براوزر د وېب‌سایټ تنظیماتو کې Microphone فعال کړئ.','service-not-allowed':'دا براوزر د غږ پېژندنې اجازه نه ورکوي. Chrome وکاروئ.','no-speech':'غږ ونه اورېدل شو. بیا هڅه وکړئ.','audio-capture':'میکروفون ونه موندل شو.','network':'د غږ پېژندنې لپاره انټرنېټ ته اړتیا ده.'};status.textContent=msgs[e.error]||('د مایکروفون ستونزه: '+e.error);};
+  recognition.onend=()=>{listening=false;mic.classList.remove('listening');};
+ }else{
+  mic.title='دا براوزر د غږ پېژندنې ملاتړ نه کوي؛ Chrome وکاروئ.';
+ }
+ mic.onclick=async()=>{
+  if(!recognition){status.textContent='ستاسو براوزر غږ نه پېژني. په Android کې Google Chrome وکاروئ او پوښتنه ولیکئ.';return;}
+  if(listening){recognition.stop();return;}
+  lang=document.documentElement.lang==='en'?'en':document.documentElement.lang==='fa'?'fa':'ps';
+  recognition.lang=locale();
+  try{
+   if(!window.isSecureContext){status.textContent='د مایکروفون لپاره وېب‌پاڼه باید HTTPS وي.';return;}
+   if(navigator.mediaDevices?.getUserMedia){
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    stream.getTracks().forEach(t=>t.stop());
+   }
+   recognition.start();
+  }catch(e){
+   status.textContent=e.name==='NotAllowedError'?'د مایکروفون اجازه ورکړئ: د ادرس تر څنګ د قلف نښه، Site settings، Microphone، Allow.':e.name==='NotFoundError'?'په موبایل کې مایکروفون ونه موندل شو.':'مایکروفون فعال نه شو. د وېب‌سایټ اجازه وګورئ او بیا هڅه وکړئ.';
+  }
+ };
  load();
- mic.onclick=()=>{if(!recognition){status.textContent='د غږ پېژندنې لپاره Chrome وکاروئ.';return;}if(listening){recognition.stop();return;}lang=document.documentElement.lang==='en'?'en':document.documentElement.lang==='fa'?'fa':'ps';recognition.lang=locale();try{recognition.start();}catch(e){status.textContent='مایکروفون بوخت دی، لږ وروسته بیا هڅه وکړئ.';}};
 })();
 </script></body></html>

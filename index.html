@@ -748,32 +748,39 @@ header nav button.active{outline:2px solid #ffffffb0;outline-offset:1px}
  question.onkeydown=e=>{if(e.key==='Enter')ask(question.value);};
  $('sarwanVoiceSuggestions').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent);};
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;}));
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(SR){
-  recognition=new SR();recognition.continuous=false;recognition.interimResults=true;recognition.maxAlternatives=1;
-  recognition.onstart=()=>{listening=true;mic.classList.add('listening');status.textContent='اورم... خپله پوښتنه ووایئ.';};
-  recognition.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;if(t)question.value=t;if(e.results[e.results.length-1].isFinal)status.textContent='خبرې ولیکل شوې. متن وګورئ، که اړتیا وي سم یې کړئ، بیا «ولېږه» کېکاږئ.';};
-  recognition.onerror=e=>{const msgs={'not-allowed':'مایکروفون ته اجازه نشته. د براوزر د وېب‌سایټ تنظیماتو کې Microphone فعال کړئ.','service-not-allowed':'دا براوزر د غږ پېژندنې اجازه نه ورکوي. Chrome وکاروئ.','no-speech':'غږ ونه اورېدل شو. بیا هڅه وکړئ.','audio-capture':'میکروفون ونه موندل شو.','network':'د غږ پېژندنې لپاره انټرنېټ ته اړتیا ده.'};status.textContent=msgs[e.error]||('د مایکروفون ستونزه: '+e.error);};
-  recognition.onend=()=>{listening=false;mic.classList.remove('listening');};
- }else{
-  mic.title='دا براوزر د غږ پېژندنې ملاتړ نه کوي؛ Chrome وکاروئ.';
- }
+
+ let recorder=null,stream=null,chunks=[],recording=false,busy=false,limitTimer=null;
+ function stopTracks(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
+ function stopRecording(){if(recorder&&recorder.state==='recording')recorder.stop();}
  mic.onclick=async()=>{
-  if(!recognition){status.textContent='ستاسو براوزر غږ نه پېژني. په Android کې Google Chrome وکاروئ او پوښتنه ولیکئ.';return;}
-  if(listening){recognition.stop();return;}
-  lang=document.documentElement.lang==='en'?'en':document.documentElement.lang==='fa'?'fa':'ps';
-  recognition.lang='ps-AF';
+  if(recording){stopRecording();return;}
+  if(busy)return;
+  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='د غږ ثبتولو لپاره HTTPS او د مایکروفون اجازه اړینه ده. Chrome وکاروئ.';return;}
+  busy=true;
   try{
-   if(!window.isSecureContext){status.textContent='د مایکروفون لپاره وېب‌پاڼه باید HTTPS وي.';return;}
-   if(navigator.mediaDevices?.getUserMedia){
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    stream.getTracks().forEach(t=>t.stop());
-   }
-   recognition.start();
-  }catch(e){
-   status.textContent=e.name==='NotAllowedError'?'د مایکروفون اجازه ورکړئ: د ادرس تر څنګ د قلف نښه، Site settings، Microphone، Allow.':e.name==='NotFoundError'?'په موبایل کې مایکروفون ونه موندل شو.':'مایکروفون فعال نه شو. د وېب‌سایټ اجازه وګورئ او بیا هڅه وکړئ.';
-  }
+   stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const type=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
+   recorder=type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream);
+   chunks=[];
+   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+   recorder.onstop=async()=>{
+    clearTimeout(limitTimer);recording=false;mic.classList.remove('listening');stopTracks();busy=true;
+    status.textContent='غږ په پښتو لیکل کېږي...';
+    try{
+     const mime=recorder.mimeType||'audio/webm';
+     const blob=new Blob(chunks,{type:mime});
+     const form=new FormData();form.append('audio',blob,mime.includes('mp4')?'speech.m4a':'speech.webm');
+     const res=await fetch('https://enyugqflhacnfhfedkyh.supabase.co/functions/v1/sarwan-ai-assistant',{method:'POST',body:form});
+     const result=await res.json();if(!res.ok)throw Error(result.error||'غږ ونه پېژندل شو.');
+     if(!result.text)throw Error('غږ تش و. بیا خبرې وکړئ.');
+     question.value=result.text;status.textContent='خبرې په پښتو ولیکل شوې. متن وګورئ، بیا «ولېږه» کېکاږئ.';
+    }catch(e){status.textContent=e.message||'د غږ پېژندنې ستونزه.';}finally{busy=false;}
+   };
+   recorder.start();recording=true;busy=false;mic.classList.add('listening');status.textContent='خبرې وکړئ. د ختمېدو وروسته مایکروفون بیا کېکاږئ.';limitTimer=setTimeout(stopRecording,20000);
+  }catch(e){stopTracks();busy=false;status.textContent='مایکروفون ته اجازه ورکړئ او بیا هڅه وکړئ.';}
  };
+ $('sarwanVoiceClose').onclick=()=>{panel.classList.remove('open');if(recording)stopRecording();};
+
  load();
 })();
 </script></body></html>
